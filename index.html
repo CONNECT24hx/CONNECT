@@ -37,7 +37,7 @@
       box-shadow: 0 0 60px rgba(88, 28, 135, 0.25);
     }
 
-    /* Loading & Download Gate Screen */
+    /* Loading & Browser Download Gate */
     .center-screen {
       width: 100%; max-width: 430px; min-height: 100vh;
       background:
@@ -314,11 +314,11 @@
       </svg>
     </div>
     <div class="gate-id-pill" id="gateUserId">Account Ready</div>
-    <h2 id="gateTitle">Download CONNECT App</h2>
+    <h2>Download CONNECT App</h2>
     <p>
       Your free registration is complete! All dashboard features, network matrix, and earning tools are available exclusively inside the <b>CONNECT Android App</b>.
     </p>
-    <a href="https://github.com/connect24hx/CONNECT/releases/download/v1.0/CONNECT.apk" class="btn-download">
+    <a href="https://github.com/CONNECT24hx/CONNECT/releases/download/v1.0/app-debug.apk" class="btn-download">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
@@ -502,14 +502,12 @@
 
     currentProfile = data;
 
-    // ব্রাউজার থেকে ঢুকলে ড্যাশবোর্ডের বদলে Download App স্ক্রিন দেখাবে
     if (!isAndroidApp) {
       document.getElementById('gateUserId').innerText = `MY ID #${data.id} • ${data.full_name}`;
       document.getElementById('downloadGate').style.display = 'flex';
       return;
     }
 
-    // আসল CONNECT Android App থেকে ঢুকলে ড্যাশবোর্ড দেখাবে
     document.getElementById('dashboardShell').style.display = 'block';
     renderDashboard();
   }
