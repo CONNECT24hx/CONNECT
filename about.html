@@ -1,354 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CONNECT - About Us</title>
-    <style>
-        :root {
-          --bg-deep: #050511;
-          --bg-card: rgba(16, 18, 42, 0.86);
-          --blue: #3b82f6;
-          --cyan: #00d2ff;
-          --purple: #8b5cf6;
-          --violet: #a855f7;
-          --green: #10b981;
-          --green-bright: #34d399;
-          --amber: #fbbf24;
-          --border: rgba(139, 92, 246, 0.3);
-          --text: #f8fafc;
-          --muted: #94a3b8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body { background: #020208; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
-        .app {
-          width: 100%; max-width: 430px;
-          background:
-            radial-gradient(circle at 12% 0%, rgba(0, 210, 255, 0.18), transparent 38%),
-            radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.22), transparent 44%),
-            var(--bg-deep);
-          min-height: 100vh; padding-bottom: 92px; position: relative;
-          box-shadow: 0 0 60px rgba(88, 28, 135, 0.25);
-        }
-        .header {
-          display: flex; justify-content: space-between; align-items: center;
-          padding: 13px 16px; background: rgba(9, 10, 26, 0.9); backdrop-filter: blur(14px);
-          border-bottom: 1px solid rgba(99, 102, 241, 0.25); position: sticky; top: 0; z-index: 40;
-        }
-        .logo { display: flex; align-items: center; gap: 10px; }
-        .logo-icon {
-          width: 34px; height: 34px; border-radius: 10px;
-          background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
-          display: flex; align-items: center; justify-content: center;
-          font-weight: 900; font-size: 18px; color: white; box-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
-        }
-        .logo-text {
-          font-size: 18px; font-weight: 900; letter-spacing: 1.5px;
-          background: linear-gradient(90deg, #e0f2fe, #60a5fa, #c084fc);
-          -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .header-pill {
-          display: flex; align-items: center; gap: 5px; font-size: 11px; color: #c4b5fd;
-          background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.42);
-          padding: 5px 11px; border-radius: 20px; font-weight: 700;
-        }
-        .content { padding: 14px 14px 20px; display: flex; flex-direction: column; gap: 14px; }
-        .hero-banner {
-          position: relative; border-radius: 22px; padding: 20px 18px;
-          background: linear-gradient(135deg, rgba(22, 28, 70, 0.95), rgba(46, 18, 86, 0.92));
-          border: 1px solid rgba(129, 140, 248, 0.45);
-          box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-          overflow: hidden;
-        }
-        .hero-badge {
-          display: inline-flex; align-items: center; gap: 6px;
-          background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.45);
-          color: var(--green-bright); font-size: 10px; font-weight: 800; letter-spacing: 0.6px;
-          text-transform: uppercase; padding: 5px 11px; border-radius: 20px; margin-bottom: 12px;
-        }
-        .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-bright); box-shadow: 0 0 8px var(--green-bright); }
-        .hero-banner h1 { font-size: 21px; font-weight: 900; color: #ffffff; line-height: 1.3; margin-bottom: 8px; }
-        .hero-banner h1 span { background: linear-gradient(90deg, var(--cyan), #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-banner p { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
-        .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 0 2px; }
-        .sec-title-wrap { display: flex; align-items: center; gap: 8px; }
-        .sec-icon {
-          width: 30px; height: 30px; border-radius: 9px;
-          background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(168, 85, 247, 0.25));
-          border: 1px solid rgba(129, 140, 248, 0.4);
-          display: flex; align-items: center; justify-content: center; color: #60a5fa;
-        }
-        .sec-title { font-size: 15px; font-weight: 800; color: #f8fafc; }
-        .sec-sub-pill {
-          font-size: 10px; font-weight: 700; color: #93c5fd;
-          background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.3);
-          padding: 3px 8px; border-radius: 8px;
-        }
-        .reward-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .reward-card {
-          background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--border);
-          border-radius: 16px; padding: 14px 12px; position: relative; overflow: hidden;
-          display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-        }
-        .reward-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2.5px; }
-        .rc-cyan::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); }
-        .rc-green::before { background: linear-gradient(90deg, var(--green), #34d399); }
-        .rc-amber::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-        .rc-purple::before { background: linear-gradient(90deg, var(--purple), #ec4899); }
-        .rc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-        .rc-icon { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .rc-cyan .rc-icon { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
-        .rc-green .rc-icon { background: rgba(16, 185, 129, 0.15); color: var(--green-bright); }
-        .rc-amber .rc-icon { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
-        .rc-purple .rc-icon { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
-        .rc-val { font-size: 16px; font-weight: 900; color: #ffffff; }
-        .rc-val small { font-size: 10px; color: var(--green-bright); font-weight: 700; }
-        .rc-name { font-size: 12.5px; font-weight: 700; color: #e2e8f0; line-height: 1.3; }
-        .rc-desc { font-size: 10.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
-        .glass-card {
-          background: var(--bg-card); backdrop-filter: blur(12px);
-          border: 1px solid var(--border); border-radius: 18px; padding: 15px;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
-        .rotation-box {
-          background: linear-gradient(135deg, rgba(88, 28, 135, 0.25), rgba(30, 27, 75, 0.5));
-          border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 14px; padding: 12px 13px; margin-top: 10px;
-          display: flex; gap: 10px; align-items: flex-start;
-        }
-        .rot-icon { color: #d8b4fe; flex-shrink: 0; margin-top: 2px; }
-        .rot-text { font-size: 12px; color: #e9d5ff; line-height: 1.55; }
-        .est-banner {
-          margin-top: 10px; background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.28);
-          border-radius: 12px; padding: 10px 12px; display: flex; gap: 9px; align-items: center;
-          font-size: 11.5px; color: #fde68a; line-height: 1.5;
-        }
-        .feature-list { display: flex; flex-direction: column; gap: 11px; }
-        .feat-item {
-          display: flex; gap: 11px; align-items: flex-start;
-          background: rgba(9, 10, 26, 0.6); border: 1px solid rgba(99, 102, 241, 0.2);
-          padding: 12px; border-radius: 14px;
-        }
-        .feat-ico {
-          width: 32px; height: 32px; border-radius: 10px;
-          background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.35);
-          color: #38bdf8; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-        }
-        .feat-text h4 { font-size: 13px; font-weight: 800; color: #f1f5f9; margin-bottom: 3px; }
-        .feat-text p { font-size: 12px; color: var(--muted); line-height: 1.55; }
-        .community-card {
-          background: linear-gradient(145deg, rgba(16, 23, 56, 0.94), rgba(38, 16, 68, 0.94));
-          border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 20px; padding: 18px 16px; text-align: center;
-        }
-        .community-card h3 { font-size: 16px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
-        .community-card p { font-size: 12px; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; }
-        .social-stack { display: flex; flex-direction: column; gap: 10px; }
-        .btn-tg, .btn-fb {
-          display: flex; align-items: center; justify-content: center; gap: 9px;
-          width: 100%; padding: 12px 16px; border-radius: 13px;
-          color: white; font-size: 13.5px; font-weight: 800; text-decoration: none;
-        }
-        .btn-tg { background: linear-gradient(135deg, #00b4d8, #2563eb); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4); }
-        .btn-fb { background: linear-gradient(135deg, #4f46e5, #9333ea); box-shadow: 0 6px 18px rgba(147, 51, 234, 0.4); }
-        .bottom-nav {
-          position: fixed; bottom: 0; width: 100%; max-width: 430px;
-          background: rgba(10, 11, 28, 0.95); backdrop-filter: blur(14px);
-          border-top: 1px solid rgba(139, 92, 246, 0.3);
-          display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 40;
-        }
-        .nav-btn {
-          display: flex; flex-direction: column; align-items: center; gap: 4px;
-          font-size: 12px; color: var(--muted); background: none; border: none; cursor: pointer; padding: 2px 24px; text-decoration: none;
-        }
-        .nav-btn.active { color: #60a5fa; font-weight: 700; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONNECT - About Us</title>
+  <style>
+    :root {
+      --bg-deep: #050511;
+      --bg-card: rgba(16, 18, 42, 0.9);
+      --blue: #3b82f6;
+      --cyan: #00d2ff;
+      --purple: #8b5cf6;
+      --violet: #a855f7;
+      --green: #10b981;
+      --green-bright: #34d399;
+      --amber: #fbbf24;
+      --border: rgba(139, 92, 246, 0.3);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body { background: #020208; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
+
+    .app {
+      width: 100%; max-width: 430px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(0, 210, 255, 0.18), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.22), transparent 44%),
+        var(--bg-deep);
+      min-height: 100vh; padding-bottom: 92px; position: relative;
+      box-shadow: 0 0 60px rgba(88, 28, 135, 0.25);
+    }
+
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 16px; background: rgba(9, 10, 26, 0.96);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.25); position: sticky; top: 0; z-index: 40;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; color: white; box-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
+    }
+    .logo-text {
+      font-size: 18px; font-weight: 900; letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #e0f2fe, #60a5fa, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .header-pill {
+      display: flex; align-items: center; gap: 5px; font-size: 11px; color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.42);
+      padding: 5px 11px; border-radius: 20px; font-weight: 700;
+    }
+
+    .content { padding: 14px 14px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+    .hero-banner {
+      position: relative; border-radius: 22px; padding: 20px 18px;
+      background: linear-gradient(135deg, rgba(22, 28, 70, 0.95), rgba(46, 18, 86, 0.92));
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--green-bright); font-size: 10px; font-weight: 800; letter-spacing: 0.6px;
+      text-transform: uppercase; padding: 5px 11px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-bright); box-shadow: 0 0 8px var(--green-bright); }
+    .hero-banner h1 { font-size: 21px; font-weight: 900; color: #ffffff; line-height: 1.3; margin-bottom: 8px; }
+    .hero-banner h1 span { background: linear-gradient(90deg, var(--cyan), #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-banner p { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 0 2px; }
+    .sec-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .sec-icon {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      display: flex; align-items: center; justify-content: center; color: #60a5fa;
+    }
+    .sec-title { font-size: 15px; font-weight: 800; color: #f8fafc; }
+    .sec-sub-pill {
+      font-size: 10px; font-weight: 700; color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 3px 8px; border-radius: 8px;
+    }
+
+    .reward-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .reward-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 12px; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .reward-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2.5px; }
+    .rc-cyan::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+    .rc-green::before { background: linear-gradient(90deg, var(--green), #34d399); }
+    .rc-amber::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .rc-purple::before { background: linear-gradient(90deg, var(--purple), #ec4899); }
+    .rc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .rc-icon { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rc-cyan .rc-icon { background: rgba(0, 210, 255, 0.15); color: var(--cyan); }
+    .rc-green .rc-icon { background: rgba(16, 185, 129, 0.15); color: var(--green-bright); }
+    .rc-amber .rc-icon { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+    .rc-purple .rc-icon { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+    .rc-val { font-size: 16px; font-weight: 900; color: #ffffff; }
+    .rc-val small { font-size: 10px; color: var(--green-bright); font-weight: 700; }
+    .rc-name { font-size: 12.5px; font-weight: 700; color: #e2e8f0; line-height: 1.3; }
+    .rc-desc { font-size: 10.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 18px; padding: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .rotation-box {
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.25), rgba(30, 27, 75, 0.5));
+      border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 14px; padding: 12px 13px; margin-top: 10px;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .rot-icon { color: #d8b4fe; flex-shrink: 0; margin-top: 2px; }
+    .rot-text { font-size: 12px; color: #e9d5ff; line-height: 1.55; }
+
+    .est-banner {
+      margin-top: 10px; background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 12px; padding: 10px 12px; display: flex; gap: 9px; align-items: center;
+      font-size: 11.5px; color: #fde68a; line-height: 1.5;
+    }
+
+    .feature-list { display: flex; flex-direction: column; gap: 11px; }
+    .feat-item {
+      display: flex; gap: 11px; align-items: flex-start;
+      background: rgba(9, 10, 26, 0.6); border: 1px solid rgba(99, 102, 241, 0.2);
+      padding: 12px; border-radius: 14px;
+    }
+    .feat-ico {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #38bdf8; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .feat-text h4 { font-size: 13px; font-weight: 800; color: #f1f5f9; margin-bottom: 3px; }
+    .feat-text p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+    .community-card {
+      background: linear-gradient(145deg, rgba(16, 23, 56, 0.94), rgba(38, 16, 68, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 20px; padding: 18px 16px; text-align: center;
+    }
+    .community-card h3 { font-size: 16px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+    .community-card p { font-size: 12px; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; }
+    .social-stack { display: flex; flex-direction: column; gap: 10px; }
+    .btn-tg, .btn-fb {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      width: 100%; padding: 12px 16px; border-radius: 13px;
+      color: white; font-size: 13.5px; font-weight: 800; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-tg { background: linear-gradient(135deg, #00b4d8, #2563eb); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4); }
+    .btn-fb { background: linear-gradient(135deg, #4f46e5, #9333ea); box-shadow: 0 6px 18px rgba(147, 51, 234, 0.4); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; width: 100%; max-width: 430px;
+      background: rgba(10, 11, 28, 0.98);
+      border-top: 1px solid rgba(139, 92, 246, 0.3);
+      display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 40;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 12px; color: var(--muted); background: none; border: none; cursor: pointer; padding: 2px 24px; text-decoration: none;
+    }
+    .nav-btn.active { color: #60a5fa; font-weight: 700; }
+
+    .toast {
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--blue), var(--violet));
+      color: white; font-weight: 700; padding: 8px 18px; border-radius: 20px;
+      font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 120; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
 </head>
 <body>
 
 <div class="app">
-    <header class="header">
-        <div class="logo">
-            <div class="logo-icon">C</div>
-            <div class="logo-text">CONNECT</div>
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">C</div>
+      <div class="logo-text">CONNECT</div>
+    </div>
+    <div class="header-pill">
+      <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span>About Us</span>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="hero-banner">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        100% Free &bull; Zero Investment
+      </div>
+      <h1>Welcome to <span>CONNECT</span> Ecosystem</h1>
+      <p>
+        CONNECT is completely free to use with zero investment required. Anyone can join, build a strong community team, and earn rewards without spending a single penny.
+      </p>
+    </section>
+
+    <section class="glass-card">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <div class="sec-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <span class="sec-title">Estimated Reward System</span>
         </div>
-        <div class="header-pill">
-            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-            <span>About Us</span>
+        <span class="sec-sub-pill">USDT</span>
+      </div>
+
+      <div class="reward-grid">
+        <div class="reward-card rc-cyan">
+          <div class="rc-top">
+            <div class="rc-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="rc-val">0.10 <small>USDT</small></div>
+          </div>
+          <div>
+            <div class="rc-name">Free Activation</div>
+            <div class="rc-desc">Bonus upon free account activation launch</div>
+          </div>
         </div>
-    </header>
 
-    <main class="content">
-        <section class="hero-banner">
-            <div class="hero-badge">
-                <span class="pulse-dot"></span>
-                100% Free &bull; Zero Investment
+        <div class="reward-card rc-green">
+          <div class="rc-top">
+            <div class="rc-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
             </div>
-            <h1>Welcome to <span>CONNECT</span> Ecosystem</h1>
-            <p>
-                CONNECT is completely free to use with zero investment required. Anyone can join, build a strong community team, and earn rewards without spending a single penny.
-            </p>
-        </section>
+            <div class="rc-val">0.10 <small>USDT</small></div>
+          </div>
+          <div>
+            <div class="rc-name">Direct Refer</div>
+            <div class="rc-desc">Earned for every direct referral partner</div>
+          </div>
+        </div>
 
-        <section class="glass-card">
-            <div class="sec-head">
-                <div class="sec-title-wrap">
-                    <div class="sec-icon">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                    </div>
-                    <span class="sec-title">Estimated Reward System</span>
-                </div>
-                <span class="sec-sub-pill">USDT</span>
+        <div class="reward-card rc-amber">
+          <div class="rc-top">
+            <div class="rc-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
+            <div class="rc-val">0.05 <small>USDT</small></div>
+          </div>
+          <div>
+            <div class="rc-name">Global Pool</div>
+            <div class="rc-desc">Each time a global member fills a slot</div>
+          </div>
+        </div>
 
-            <div class="reward-grid">
-                <div class="reward-card rc-cyan">
-                    <div class="rc-top">
-                        <div class="rc-icon">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        </div>
-                        <div class="rc-val">0.10 <small>USDT</small></div>
-                    </div>
-                    <div>
-                        <div class="rc-name">Free Activation</div>
-                        <div class="rc-desc">Bonus upon free account activation launch</div>
-                    </div>
-                </div>
-
-                <div class="reward-card rc-green">
-                    <div class="rc-top">
-                        <div class="rc-icon">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-                        </div>
-                        <div class="rc-val">0.10 <small>USDT</small></div>
-                    </div>
-                    <div>
-                        <div class="rc-name">Direct Refer</div>
-                        <div class="rc-desc">Earned for every direct referral partner</div>
-                    </div>
-                </div>
-
-                <div class="reward-card rc-amber">
-                    <div class="rc-top">
-                        <div class="rc-icon">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        </div>
-                        <div class="rc-val">0.05 <small>USDT</small></div>
-                    </div>
-                    <div>
-                        <div class="rc-name">Global Pool</div>
-                        <div class="rc-desc">Each time a global member fills a slot</div>
-                    </div>
-                </div>
-
-                <div class="reward-card rc-purple">
-                    <div class="rc-top">
-                        <div class="rc-icon">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-                        </div>
-                        <div class="rc-val">0.05 <small>USDT</small></div>
-                    </div>
-                    <div>
-                        <div class="rc-name">Upline Team</div>
-                        <div class="rc-desc">Fair turn-by-turn team rotation bonus</div>
-                    </div>
-                </div>
+        <div class="reward-card rc-purple">
+          <div class="rc-top">
+            <div class="rc-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             </div>
+            <div class="rc-val">0.05 <small>USDT</small></div>
+          </div>
+          <div>
+            <div class="rc-name">Upline Team</div>
+            <div class="rc-desc">Fair turn-by-turn team rotation bonus</div>
+          </div>
+        </div>
+      </div>
 
-            <div class="rotation-box">
-                <svg class="rot-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                <div class="rot-text">
-                    <b>Upline Rotation Rule:</b> The <b>0.05 USDT</b> Upline Team reward is distributed sequentially one member at a time. Once a member receives it, their turn comes back again after all eligible members receive their share.
-                </div>
-            </div>
+      <div class="rotation-box">
+        <svg class="rot-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <div class="rot-text">
+          <b>Upline Rotation Rule:</b> The <b>0.05 USDT</b> Upline Team reward is distributed sequentially one member at a time. Once a member receives it, their turn comes back again after all eligible members receive their share.
+        </div>
+      </div>
 
-            <div class="est-banner">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>
+      <div class="est-banner">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>
           <b>Note:</b> All reward amounts listed above are <b>estimated values</b>. Members may earn even higher rewards as the platform expands.
         </span>
-            </div>
-        </section>
+      </div>
+    </section>
 
-        <section class="glass-card">
-            <div class="sec-head">
-                <div class="sec-title-wrap">
-                    <div class="sec-icon">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    </div>
-                    <span class="sec-title">Free Jobs &amp; Team Power</span>
-                </div>
-                <span class="sec-sub-pill">Upcoming</span>
-            </div>
+    <section class="glass-card">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <div class="sec-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <span class="sec-title">Free Jobs &amp; Team Power</span>
+        </div>
+        <span class="sec-sub-pill">Upcoming</span>
+      </div>
 
-            <div class="feature-list">
-                <div class="feat-item">
-                    <div class="feat-ico">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                    </div>
-                    <div class="feat-text">
-                        <h4>Upcoming Free Microjobs &amp; Offers</h4>
-                        <p>Zero-investment microjobs and daily free task offers are launching soon. Complete simple tasks and earn freely without investing.</p>
-                    </div>
-                </div>
+      <div class="feature-list">
+        <div class="feat-item">
+          <div class="feat-ico">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="feat-text">
+            <h4>Upcoming Free Microjobs &amp; Offers</h4>
+            <p>Zero-investment microjobs and daily free task offers are launching soon. Complete simple tasks and earn freely without investing.</p>
+          </div>
+        </div>
 
-                <div class="feat-item">
-                    <div class="feat-ico">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                    </div>
-                    <div class="feat-text">
-                        <h4>Build Your Team Early for Monthly Income</h4>
-                        <p>The bigger your team, the greater your earning potential. Now is the best time to build your free team and unlock strong monthly team income.</p>
-                    </div>
-                </div>
+        <div class="feat-item">
+          <div class="feat-ico">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="feat-text">
+            <h4>Build Your Team Early for Monthly Income</h4>
+            <p>The bigger your team, the greater your earning potential. Now is the best time to build your free team and unlock strong monthly team income.</p>
+          </div>
+        </div>
 
-                <div class="feat-item">
-                    <div class="feat-ico">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </div>
-                    <div class="feat-text">
-                        <h4>Team Leaders &amp; Regular Meetings</h4>
-                        <p>Keep inviting new members for free. Team Leaders should conduct regular meetings with their team members to keep everyone active, guided, and motivated.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div class="feat-item">
+          <div class="feat-ico">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="feat-text">
+            <h4>Team Leaders &amp; Regular Meetings</h4>
+            <p>Keep inviting new members for free. Team Leaders should conduct regular meetings with their team members to keep everyone active, guided, and motivated.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section class="community-card">
-            <h3>Join Official Community</h3>
-            <p>
-                Stay connected for upcoming free job updates, activation announcements, and team leader meetings on Telegram and our official Facebook Page.
-            </p>
+    <section class="community-card">
+      <h3>Join Official Community</h3>
+      <p>
+        Stay connected for upcoming free job updates, activation announcements, and team leader meetings on Telegram and our official Facebook Page.
+      </p>
 
-            <div class="social-stack">
-                <!-- আপনার টেলিগ্রাম লিংক বসাবেন -->
-                <a href="#" target="_blank" class="btn-tg">
-                    <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                    </svg>
-                    <span>Join Telegram</span>
-                </a>
-
-                <!-- আপনার ফেসবুক পেজের লিংক বসাবেন -->
-                <a href="#" target="_blank" class="btn-fb">
-                    <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
-                    <span>Join Facebook Page</span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <nav class="bottom-nav">
-        <a href="index.html" class="nav-btn">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-            <span>Dashboard</span>
+      <div class="social-stack">
+        <a href="https://t.me/connect_official_24h" target="_blank" rel="noopener noreferrer" class="btn-tg">
+          <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Join Telegram</span>
         </a>
-        <button class="nav-btn active" type="button">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-            <span>About Us</span>
+
+        <button type="button" class="btn-fb" onclick="showToast('Facebook Page Coming Soon!')">
+          <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          <span>Join Facebook Page</span>
         </button>
-    </nav>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-btn">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Dashboard</span>
+    </a>
+    <button class="nav-btn active" type="button">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span>About Us</span>
+    </button>
+  </nav>
 </div>
+
+<div class="toast" id="toast">Message</div>
+
+<script>
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+</script>
 
 </body>
 </html>
