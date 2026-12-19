@@ -196,14 +196,12 @@
       color: white; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Income Card (Unlocked + Today + Locked) */
+    /* Income Card */
     .income-card {
       background: linear-gradient(135deg, rgba(16, 22, 52, 0.94), rgba(29, 18, 58, 0.92));
       border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 18px; padding: 15px 16px; margin-bottom: 12px;
     }
-    .inc-top-row {
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .inc-top-row { display: flex; justify-content: space-between; align-items: center; }
     .inc-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
     .inc-total { font-size: 23px; font-weight: 900; color: #fff; display: flex; align-items: baseline; gap: 6px; margin-top: 3px; }
     .inc-usdt { font-size: 12px; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.14); padding: 2px 7px; border-radius: 6px; }
@@ -216,10 +214,7 @@
       border-top: 1px solid rgba(139, 92, 246, 0.25);
       display: flex; justify-content: space-between; align-items: center;
     }
-    .locked-left {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 11.5px; color: #fde68a; font-weight: 600;
-    }
+    .locked-left { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #fde68a; font-weight: 600; }
     .locked-val {
       font-size: 13px; font-weight: 800; color: var(--amber);
       background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3);
@@ -357,7 +352,7 @@
     <p>
       Your free registration is complete! All dashboard features, network matrix, and earning tools are available exclusively inside the <b>CONNECT Android App</b>.
     </p>
-    <a href="https://github.com/CONNECT24hx/CONNECT/releases/download/v1.0/app-debug.apk" class="btn-download">
+    <a href="https://connect24hx.github.io/CONNECT/CONNECT.apk" download="CONNECT.apk" class="btn-download">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
@@ -523,7 +518,6 @@
 <div class="toast" id="toast">Done!</div>
 
 <script>
-  // Copy & Inspect Protection
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('keydown', e => {
     if (e.key === 'F12' || (e.ctrlKey && ['u', 'U', 's', 'S', 'c', 'C'].includes(e.key))) {
@@ -538,7 +532,6 @@
   let currentProfile = null;
   let copyValue = '';
 
-  // 0.1s Instant Cache Load inside Android App
   if (isAndroidApp) {
     try {
       const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
