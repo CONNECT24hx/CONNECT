@@ -50,7 +50,7 @@
     .center-screen {
       width: 100%; max-width: 430px; min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 10%, rgba(0, 210, 255, 0.2), transparent 40%),
+        radial-gradient(circle at 15% 10%, rgba(0, 210, 255, 0.22), transparent 42%),
         radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.24), transparent 45%),
         var(--bg-deep);
       display: flex; align-items: center; justify-content: center; padding: 20px;
@@ -82,7 +82,24 @@
       color: var(--green-bright); font-size: 12px; font-weight: 800; padding: 5px 14px; border-radius: 20px;
     }
     .gate-card h2 { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 8px; }
-    .gate-card p { font-size: 13px; color: #cbd5e1; line-height: 1.6; margin-bottom: 20px; }
+    .gate-card p { font-size: 13px; color: #cbd5e1; line-height: 1.6; margin-bottom: 18px; }
+
+    /* Full Screen Update Features List */
+    .upd-features {
+      text-align: left; background: rgba(7, 9, 24, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .upd-feat-item {
+      display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #e2e8f0; font-weight: 600;
+    }
+    .upd-dot {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--green-bright); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900;
+    }
+
     .btn-download {
       display: flex; align-items: center; justify-content: center; gap: 9px;
       width: 100%; padding: 14px 16px; border-radius: 14px;
@@ -349,6 +366,7 @@
   </div>
 </div>
 
+<!-- Browser Download Gate -->
 <div class="center-screen" id="downloadGate" style="display:none;">
   <div class="gate-card">
     <div class="gate-icon">
@@ -372,6 +390,48 @@
       <span>Download CONNECT App (.apk)</span>
     </a>
     <button class="gate-sub-btn" onclick="logout()">Sign Out / Register Another Account</button>
+  </div>
+</div>
+
+<!-- FULL-SCREEN BEAUTIFUL APP UPDATE PAGE -->
+<div class="center-screen" id="updateScreen" style="display:none;">
+  <div class="gate-card">
+    <div class="gate-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4,#3b82f6); box-shadow:0 0 28px rgba(16,185,129,0.5);">
+      <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path d="M12 19V5"/>
+        <polyline points="5 12 12 5 19 12"/>
+      </svg>
+    </div>
+    <div class="gate-id-pill" id="updateVerPill">Version 2.0 &bull; Update Required</div>
+    <h2>New Update Available!</h2>
+    <p style="margin-bottom:14px;">
+      আপনার CONNECT অ্যাপের নতুন আপডেট এসেছে। নতুন সব ফিচার ও নিরাপত্তা পেতে নিচের বাটনে চাপ দিয়ে আপডেট করুন:
+    </p>
+
+    <div class="upd-features">
+      <div class="upd-feat-item">
+        <span class="upd-dot">&#10003;</span>
+        <span>নতুন Microjobs ও Tasks পেজ (প্রতিদিন আয়)</span>
+      </div>
+      <div class="upd-feat-item">
+        <span class="upd-dot">&#10003;</span>
+        <span>অটো নোটিশ ও অফিশিয়াল টেলিগ্রাম সাপোর্ট</span>
+      </div>
+      <div class="upd-feat-item">
+        <span class="upd-dot">&#10003;</span>
+        <span>সুপার ফাস্ট স্পিড ও উন্নত সিকিউরিটি</span>
+      </div>
+    </div>
+
+    <a id="updateApkBtn" href="#" target="_blank" class="btn-download">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>Update Now (Download APK)</span>
+    </a>
+    <button id="updateLaterBtn" class="gate-sub-btn" style="display:none;" onclick="closeUpdateScreen()">Skip for now</button>
   </div>
 </div>
 
@@ -556,25 +616,6 @@
   </div>
 </div>
 
-<!-- App Update Available Modal -->
-<div class="modal-bg" id="updateModalBg">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <div class="notice-badge-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4);">
-      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-    </div>
-    <h3 style="color:#34d399;">New Update Available!</h3>
-    <p id="updateDesc">CONNECT-এর নতুন ভার্সন এসেছে! Microjobs ও নতুন ফিচার পেতে এখনই অ্যাপটি আপডেট করুন।</p>
-    <a id="updateApkBtn" href="#" target="_blank" class="btn-download" style="margin-bottom:10px;">
-      <span>Update Now (.apk)</span>
-    </a>
-    <button id="updateLaterBtn" class="btn-close-soft" style="display:none;" onclick="closeUpdateModal()">Later</button>
-  </div>
-</div>
-
 <div class="toast" id="toast">Done!</div>
 
 <script>
@@ -655,7 +696,6 @@
       return;
     }
 
-    // পুরনো ইউজারদের জন্য ডিভাইস বাইন্ড করা (v2 অ্যাপে)
     const devId = getDeviceId();
     if (devId && !data.device_id) {
       sb.rpc('bind_device_id', { p_device_id: devId });
@@ -672,15 +712,17 @@
     if (!s) return;
 
     const myVer = getAppVersion();
-    // ১. ভার্সন আপডেট চেক
+    // ১. ফুল-স্ক্রিন ভার্সন আপডেট পেজ
     if (s.latest_version && myVer < s.latest_version) {
+      document.getElementById('dashboardShell').style.display = 'none';
+      document.getElementById('updateScreen').style.display = 'flex';
       document.getElementById('updateApkBtn').href = s.apk_url || 'https://connect24hx.github.io/CONNECT/CONNECT.apk';
-      document.getElementById('updateLaterBtn').style.display = s.force_update ? 'none' : 'block';
-      document.getElementById('updateModalBg').style.display = 'flex';
+      document.getElementById('updateVerPill').innerText = `Version ${s.latest_version}.0 • Update Required`;
+      document.getElementById('updateLaterBtn').style.display = s.force_update ? 'none' : 'inline-block';
       return;
     }
 
-    // ২. অটো নোটিশ + টেলিগ্রাম বাটন চেক
+    // ২. অটো নোটিশ + টেলিগ্রাম বাটন
     if (s.notice_active && !sessionStorage.getItem('connect_notice_seen')) {
       document.getElementById('noticeTitle').innerText = s.notice_title || 'Important Notice';
       document.getElementById('noticeMessage').innerText = s.notice_message || '';
@@ -695,13 +737,14 @@
     }
   }
 
+  function closeUpdateScreen() {
+    document.getElementById('updateScreen').style.display = 'none';
+    document.getElementById('dashboardShell').style.display = 'block';
+  }
+
   function closeNoticeModal() {
     sessionStorage.setItem('connect_notice_seen', '1');
     document.getElementById('noticeModalBg').style.display = 'none';
-  }
-
-  function closeUpdateModal() {
-    document.getElementById('updateModalBg').style.display = 'none';
   }
 
   function renderDashboard() {
