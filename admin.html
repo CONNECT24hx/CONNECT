@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONNECT - Admin Panel</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <style>
+    :root { --bg:#050511; --card:rgba(18,19,42,0.95); --cyan:#00d2ff; --blue:#3b82f6; --violet:#a855f7; --green:#34d399; --amber:#fbbf24; --rose:#fb7185; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:#020208; color:#f8fafc; display:flex; justify-content:center; min-height:100vh; }
+    .app { width:100%; max-width:440px; min-height:100vh; background:var(--bg); padding-bottom:40px; }
+    .header { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:#090a1a; border-bottom:1px solid rgba(139,92,246,0.3); position:sticky; top:0; z-index:30; }
+    .header h2 { font-size:16px; font-weight:900; color:#7dd3fc; }
+    .back-btn { background:rgba(255,255,255,0.08); color:#fff; padding:6px 12px; border-radius:9px; font-size:12px; font-weight:700; text-decoration:none; }
+    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; padding:12px 14px 0; }
+    .tab { padding:9px 4px; border:none; border-radius:10px; background:#121430; color:#94a3b8; font-size:11px; font-weight:800; cursor:pointer; }
+    .tab.active { background:linear-gradient(135deg,var(--blue),var(--violet)); color:#fff; }
+    .pane { display:none; padding:14px; }
+    .pane.active { display:block; }
+    .card { background:var(--card); border:1px solid rgba(139,92,246,0.32); border-radius:16px; padding:14px; margin-bottom:12px; }
+    label { display:block; font-size:11px; font-weight:700; color:#93c5fd; margin-bottom:5px; }
+    input, select, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(99,102,241,0.35); background:#080a1a; color:#fff; font-size:13px; margin-bottom:11px; outline:none; }
+    .btn { width:100%; padding:11px; border:none; border-radius:11px; background:linear-gradient(135deg,var(--cyan),var(--blue),var(--violet)); color:#fff; font-size:13px; font-weight:800; cursor:pointer; }
+    .row-btns { display:flex; gap:8px; margin-top:10px; }
+    .btn-ok { flex:1; padding:9px; border:none; border-radius:9px; background:#10b981; color:#022c22; font-weight:800; font-size:12px; cursor:pointer; }
+    .btn-no { flex:1; padding:9px; border:none; border-radius:9px; background:rgba(244,63,94,0.2); border:1px solid rgba(244,63,94,0.45); color:#fda4af; font-weight:800; font-size:12px; cursor:pointer; }
+    .proof-img { width:100%; max-height:180px; object-fit:contain; background:#000; border-radius:10px; margin-top:8px; cursor:pointer; }
+    .chk-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; font-size:13px; font-weight:600; }
+    .chk-row input { width:auto; margin:0; }
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:linear-gradient(90deg,var(--blue),var(--violet)); color:#fff; padding:9px 18px; border-radius:20px; font-size:12px; font-weight:700; opacity:0; pointer-events:none; transition:0.25s; z-index:99; }
+    .toast.show { opacity:1; }
+  </style>
+</head>
+<body>
+<div class="app" id="adminApp" style="display:none;">
+  <header class="header">
+    <h2>CONNECT Admin (ID #1)</h2>
+    <a href="index.html" class="back-btn">&larr; Dashboard</a>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('proofs', this)">Proofs (<span id="pBadge">0</span>)</button>
+    <button class="tab" onclick="openTab('tasks', this)">Jobs</button>
+    <button class="tab" onclick="openTab('settings', this)">Notice/APK</button>
+    <button class="tab" onclick="openTab('members', this)">Members</button>
+  </div>
+
+  <!-- ১. প্রুফ রিভিউ -->
+  <div id="pane-proofs" class="pane active">
+    <div id="proofsList"><div class="card">Loading...</div></div>
+  </div>
+
+  <!-- ২. নতুন কাজ যোগ ও ম্যানেজ -->
+  <div id="pane-tasks" class="pane">
+    <form class="card" onsubmit="addTask(event)">
+      <h3 style="font-size:14px; margin-bottom:12px; color:#fff;">+ নতুন Microjob যোগ করুন</h3>
+      <label>কাজের নাম (Title)</label>
+      <input type="text" id="tTitle" required placeholder="যেমন: Subscribe YouTube Channel" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label>ক্যাটাগরি</label>
+          <select id="tCat">
+            <option value="Telegram">Telegram</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Social">Other</option>
+          </select>
+        </div>
+        <div>
+          <label>রিওয়ার্ড (USDT)</label>
+          <input type="number" id="tReward" step="0.01" value="0.10" required />
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label>মোট স্লট (Slots)</label>
+          <input type="number" id="tSlots" value="100" required />
+        </div>
+        <div>
+          <label>কাজের লিংক (Link)</label>
+          <input type="url" id="tLink" placeholder="https://..." />
+        </div>
+      </div>
+      <label>কাজের নিয়ম (Instructions)</label>
+      <textarea id="tInst" rows="3" required placeholder="১. লিংকে যান...&#10;২. স্ক্রিনশট দিন..."></textarea>
+      <button type="submit" class="btn">Publish Job</button>
+    </form>
+    <div id="adminTasksList"></div>
+  </div>
+
+  <!-- ৩. Auto Notice + Telegram + App Update -->
+  <div id="pane-settings" class="pane">
+    <form class="card" onsubmit="saveSettings(event)">
+      <h3 style="font-size:14px; margin-bottom:12px; color:#fff;">Auto Notice &amp; Telegram</h3>
+      <div class="chk-row">
+        <input type="checkbox" id="sNoticeActive" />
+        <span>অ্যাপ খুললেই Notice দেখাবে</span>
+      </div>
+      <label>Notice Title</label>
+      <input type="text" id="sNoticeTitle" />
+      <label>Notice Message</label>
+      <textarea id="sNoticeMsg" rows="3"></textarea>
+      <label>Telegram Group Link</label>
+      <input type="url" id="sTgUrl" placeholder="https://t.me/..." />
+
+      <hr style="border-color:rgba(255,255,255,0.1); margin:14px 0;" />
+      <h3 style="font-size:14px; margin-bottom:12px; color:#34d399;">App Update System</h3>
+      <label>Latest App Version (Number)</label>
+      <input type="number" id="sVer" value="2" />
+      <div class="chk-row">
+        <input type="checkbox" id="sForce" />
+        <span>Force Update (আপডেট ছাড়া ঢুকতে পারবে না)</span>
+      </div>
+      <label>New APK Download URL</label>
+      <input type="url" id="sApkUrl" />
+      <button type="submit" class="btn">Save Settings</button>
+    </form>
+  </div>
+
+  <!-- ৪. মেম্বার ভেরিফাই -->
+  <div id="pane-members" class="pane">
+    <input type="text" id="mSearch" placeholder="ID বা নাম দিয়ে খুঁজুন..." oninput="renderMembers()" />
+    <div id="membersList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved!</div>
+
+<script>
+  let members = [];
+
+  async function initAdmin() {
+    if (!sb) return;
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return window.location.href = 'login.html';
+
+    const { data: p } = await sb.from('profiles').select('id').eq('auth_id', session.user.id).single();
+    if (!p || Number(p.id) !== 1) {
+      alert('Only Admin (ID #1) can access this page!');
+      return window.location.href = 'index.html';
+    }
+
+    document.getElementById('adminApp').style.display = 'block';
+    loadProofs();
+    loadAdminTasks();
+    loadSettings();
+    loadMembers();
+  }
+
+  function openTab(name, btn) {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + name).classList.add('active');
+  }
+
+  async function loadProofs() {
+    const { data } = await sb.from('task_submissions').select('*').eq('status', 'pending').order('id', { ascending: true });
+    const list = data || [];
+    document.getElementById('pBadge').innerText = list.length;
+    const box = document.getElementById('proofsList');
+    if (list.length === 0) {
+      box.innerHTML = `<div class="card" style="text-align:center;color:#94a3b8;">কোনো Pending প্রুফ নেই!</div>`;
+      return;
+    }
+    box.innerHTML = list.map(s => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+          <b>ID #${s.user_id} (${esc(s.account_name || '')})</b>
+          <span style="color:#34d399;font-weight:800;">+${Number(s.reward).toFixed(2)} USDT</span>
+        </div>
+        <p style="font-size:12px;color:#cbd5e1;">Task ID: #${s.task_id} &bull; Proof: <b>${esc(s.proof_text)}</b></p>
+        ${s.proof_image ? `<img src="${s.proof_image}" class="proof-img" onclick="window.open(this.src)" />` : ''}
+        <div class="row-btns">
+          <button class="btn-ok" onclick="reviewSub(${s.id}, 'approve')">Approve (+USDT)</button>
+          <button class="btn-no" onclick="reviewSub(${s.id}, 'reject')">Reject</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function reviewSub(id, action) {
+    const { data } = await sb.rpc('admin_review_submission', { p_sub_id: id, p_action: action });
+    showToast(data || 'Updated');
+    loadProofs();
+    loadAdminTasks();
+  }
+
+  async function loadAdminTasks() {
+    const { data } = await sb.from('tasks').select('*').order('id', { ascending: false });
+    document.getElementById('adminTasksList').innerHTML = (data || []).map(t => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <b style="font-size:13px;">${esc(t.title)}</b>
+            <p style="font-size:11px;color:#94a3b8;margin-top:3px;">${t.category} &bull; +${Number(t.reward).toFixed(2)} USDT &bull; ${t.completed_slots}/${t.total_slots}</p>
+          </div>
+          <button class="btn-no" style="flex:0;padding:6px 10px;" onclick="delTask(${t.id})">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function addTask(e) {
+    e.preventDefault();
+    const { error } = await sb.from('tasks').insert({
+      title: document.getElementById('tTitle').value.trim(),
+      category: document.getElementById('tCat').value,
+      reward: Number(document.getElementById('tReward').value),
+      total_slots: Number(document.getElementById('tSlots').value),
+      task_link: document.getElementById('tLink').value.trim(),
+      instructions: document.getElementById('tInst').value.trim()
+    });
+    if (error) return showToast(error.message);
+    e.target.reset();
+    showToast('New Job Published!');
+    loadAdminTasks();
+  }
+
+  async function delTask(id) {
+    await sb.from('tasks').delete().eq('id', id);
+    showToast('Deleted');
+    loadAdminTasks();
+  }
+
+  async function loadSettings() {
+    const { data: s } = await sb.from('app_settings').select('*').eq('id', 1).single();
+    if (!s) return;
+    document.getElementById('sNoticeActive').checked = !!s.notice_active;
+    document.getElementById('sNoticeTitle').value = s.notice_title || '';
+    document.getElementById('sNoticeMsg').value = s.notice_message || '';
+    document.getElementById('sTgUrl').value = s.telegram_url || '';
+    document.getElementById('sVer').value = s.latest_version || 2;
+    document.getElementById('sForce').checked = !!s.force_update;
+    document.getElementById('sApkUrl').value = s.apk_url || '';
+  }
+
+  async function saveSettings(e) {
+    e.preventDefault();
+    const { error } = await sb.from('app_settings').update({
+      notice_active: document.getElementById('sNoticeActive').checked,
+      notice_title: document.getElementById('sNoticeTitle').value.trim(),
+      notice_message: document.getElementById('sNoticeMsg').value.trim(),
+      telegram_url: document.getElementById('sTgUrl').value.trim(),
+      latest_version: Number(document.getElementById('sVer').value),
+      force_update: document.getElementById('sForce').checked,
+      apk_url: document.getElementById('sApkUrl').value.trim()
+    }).eq('id', 1);
+    showToast(error ? error.message : 'Settings Saved!');
+  }
+
+  async function loadMembers() {
+    const { data } = await sb.rpc('admin_get_members');
+    members = data || [];
+    renderMembers();
+  }
+
+  function renderMembers() {
+    const q = document.getElementById('mSearch').value.toLowerCase();
+    const filtered = members.filter(m => String(m.id).includes(q) || (m.full_name || '').toLowerCase().includes(q));
+    document.getElementById('membersList').innerHTML = filtered.map(m => `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <b style="font-size:13px;">#${m.id} — ${esc(m.full_name)}</b>
+          <p style="font-size:11px;color:#94a3b8;margin-top:2px;">Income: ${Number(m.total_income).toFixed(2)} USDT &bull; ${m.is_verified ? '<span style="color:#34d399;">Verified</span>' : '<span style="color:#fbbf24;">Unverified</span>'}</p>
+        </div>
+        <button onclick="toggleVerify(${m.id}, ${!m.is_verified})" style="padding:7px 11px;border-radius:9px;border:none;font-size:11px;font-weight:800;cursor:pointer;background:${m.is_verified ? '#334155' : '#10b981'};color:${m.is_verified ? '#fff' : '#022c22'};">
+          ${m.is_verified ? 'Unverify' : 'Verify'}
+        </button>
+      </div>
+    `).join('');
+  }
+
+  async function toggleVerify(id, status) {
+    await sb.rpc('admin_toggle_verify', { p_profile_id: id, p_status: status });
+    showToast(status ? 'Member Verified!' : 'Unverified');
+    loadMembers();
+  }
+
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function showToast(msg) {
+    const t = document.getElementById('toast'); t.innerText = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+  initAdmin();
+</script>
+</body>
+</html>
