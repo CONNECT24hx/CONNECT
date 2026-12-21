@@ -34,10 +34,7 @@
       user-select: none;
       -webkit-touch-callout: none;
     }
-    input, textarea {
-      -webkit-user-select: text;
-      user-select: text;
-    }
+    input, textarea { -webkit-user-select: text; user-select: text; }
     body { background: #020208; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
 
     .app {
@@ -61,10 +58,8 @@
 
     .spinner {
       width: 36px; height: 36px; border-radius: 50%;
-      border: 3px solid rgba(56, 189, 248, 0.2);
-      border-top-color: var(--cyan);
-      animation: spin 0.7s linear infinite;
-      margin: 0 auto 12px;
+      border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: var(--cyan);
+      animation: spin 0.7s linear infinite; margin: 0 auto 12px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -84,8 +79,7 @@
     .gate-id-pill {
       display: inline-block; margin-bottom: 12px;
       background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--green-bright); font-size: 12px; font-weight: 800;
-      padding: 5px 14px; border-radius: 20px;
+      color: var(--green-bright); font-size: 12px; font-weight: 800; padding: 5px 14px; border-radius: 20px;
     }
     .gate-card h2 { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 8px; }
     .gate-card p { font-size: 13px; color: #cbd5e1; line-height: 1.6; margin-bottom: 20px; }
@@ -97,8 +91,7 @@
       box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45); margin-bottom: 14px;
     }
     .gate-sub-btn {
-      background: none; border: none; color: #93c5fd; font-size: 12px;
-      font-weight: 600; cursor: pointer; text-decoration: underline;
+      background: none; border: none; color: #93c5fd; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline;
     }
 
     /* Header */
@@ -118,6 +111,11 @@
       font-size: 18px; font-weight: 900; letter-spacing: 1.5px;
       background: linear-gradient(90deg, #e0f2fe, #60a5fa, #c084fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .admin-pill {
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc; padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 800; text-decoration: none;
     }
     .logout-btn {
       background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
@@ -162,16 +160,9 @@
       background: linear-gradient(90deg, #ffffff, #38bdf8);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .verify-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 10px;
-    }
-    .verify-pill.verified {
-      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--green-bright);
-    }
-    .verify-pill.unverified {
-      background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.4); color: var(--amber);
-    }
+    .verify-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 10px; }
+    .verify-pill.verified { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--green-bright); }
+    .verify-pill.unverified { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.4); color: var(--amber); }
 
     .hero-divider {
       height: 1px;
@@ -210,15 +201,13 @@
     .today-val { font-size: 15px; font-weight: 900; color: var(--green-bright); }
 
     .locked-strip {
-      margin-top: 12px; padding-top: 10px;
-      border-top: 1px solid rgba(139, 92, 246, 0.25);
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(139, 92, 246, 0.25);
       display: flex; justify-content: space-between; align-items: center;
     }
     .locked-left { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #fde68a; font-weight: 600; }
     .locked-val {
       font-size: 13px; font-weight: 800; color: var(--amber);
-      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3);
-      padding: 3px 9px; border-radius: 8px;
+      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); padding: 3px 9px; border-radius: 8px;
     }
 
     /* Partners & Team */
@@ -263,8 +252,7 @@
     .circle-node {
       width: 64px; height: 64px; border-radius: 50%; background: #101229;
       border: 2px dashed rgba(139, 92, 246, 0.45);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative;
     }
     .pos-tag {
       position: absolute; top: -6px; right: -3px; background: #1e1b4b;
@@ -298,23 +286,46 @@
     }
     .nav-btn {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 12px; color: var(--muted); background: none; border: none; cursor: pointer; padding: 2px 24px; text-decoration: none;
+      font-size: 11.5px; color: var(--muted); background: none; border: none; cursor: pointer; padding: 2px 14px; text-decoration: none;
     }
     .nav-btn.active { color: #60a5fa; font-weight: 700; }
 
+    /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(3, 3, 12, 0.85);
+      position: fixed; inset: 0; background: rgba(3, 3, 12, 0.85); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
     }
     .modal-card {
-      background: #121430; border: 1px solid rgba(139, 92, 246, 0.55); border-radius: 20px;
-      padding: 20px; width: 100%; max-width: 350px; text-align: center;
+      background: linear-gradient(155deg, #16183b, #0e1026);
+      border: 1px solid rgba(139, 92, 246, 0.55); border-radius: 22px;
+      padding: 22px 20px; width: 100%; max-width: 350px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
     }
-    .modal-card h3 { color: #93c5fd; margin-bottom: 8px; }
-    .modal-card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    .modal-card h3 { color: #93c5fd; margin-bottom: 8px; font-size: 17px; }
+    .modal-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.55; white-space: pre-line; }
+
+    .notice-badge-icon {
+      width: 58px; height: 58px; border-radius: 18px; margin: 0 auto 14px;
+      background: linear-gradient(135deg, #00d2ff, #3b82f6, #8b5cf6);
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.45);
+    }
+    .btn-telegram {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      width: 100%; padding: 13px 16px; border-radius: 13px;
+      background: linear-gradient(135deg, #0088cc, #00b2ff);
+      color: #fff; font-size: 13.5px; font-weight: 800; text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 136, 204, 0.45); margin-bottom: 10px;
+    }
+    .btn-close-soft {
+      width: 100%; padding: 10px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
     .btn-neon {
       background: linear-gradient(135deg, var(--blue), var(--violet)); color: white; border: none;
-      padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .name-input {
       width: 100%; padding: 10px 12px; border-radius: 10px;
@@ -370,7 +381,10 @@
       <div class="logo-icon">C</div>
       <div class="logo-text">CONNECT</div>
     </div>
-    <button class="logout-btn" onclick="logout()">Logout</button>
+    <div class="header-actions">
+      <a href="admin.html" id="adminBtn" class="admin-pill" style="display:none;">Admin</a>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
   </header>
 
   <main class="dashboard">
@@ -488,6 +502,10 @@
       <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
       <span>Dashboard</span>
     </button>
+    <a href="tasks.html" class="nav-btn">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span>Tasks</span>
+    </a>
     <a href="about.html" class="nav-btn">
       <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
       <span>About Us</span>
@@ -495,6 +513,7 @@
   </nav>
 </div>
 
+<!-- Circle Modal -->
 <div class="modal-bg" id="modalBg" onclick="closeModal()">
   <div class="modal-card" onclick="event.stopPropagation()">
     <h3 id="modalTitle">Circle #1</h3>
@@ -503,6 +522,7 @@
   </div>
 </div>
 
+<!-- Edit Name Modal -->
 <div class="modal-bg" id="nameModalBg" onclick="closeNameModal()">
   <div class="modal-card" onclick="event.stopPropagation()">
     <h3>Change Account Name</h3>
@@ -512,6 +532,46 @@
       <button class="btn-neon" style="flex:1; background:#1e1b4b;" onclick="closeNameModal()">Cancel</button>
       <button class="btn-neon" style="flex:1;" onclick="saveName()">Save</button>
     </div>
+  </div>
+</div>
+
+<!-- Auto Notice + Telegram Group Modal -->
+<div class="modal-bg" id="noticeModalBg" onclick="closeNoticeModal()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="notice-badge-icon">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </div>
+    <h3 id="noticeTitle">Important Notice</h3>
+    <p id="noticeMessage">আমাদের অফিশিয়াল টেলিগ্রাম গ্রুপে জয়েন করুন!</p>
+    <a id="noticeTgBtn" href="https://t.me" target="_blank" class="btn-telegram">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      <span>Join Telegram Group</span>
+    </a>
+    <button class="btn-close-soft" onclick="closeNoticeModal()">বুঝেছি / Close</button>
+  </div>
+</div>
+
+<!-- App Update Available Modal -->
+<div class="modal-bg" id="updateModalBg">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="notice-badge-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4);">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+    </div>
+    <h3 style="color:#34d399;">New Update Available!</h3>
+    <p id="updateDesc">CONNECT-এর নতুন ভার্সন এসেছে! Microjobs ও নতুন ফিচার পেতে এখনই অ্যাপটি আপডেট করুন।</p>
+    <a id="updateApkBtn" href="#" target="_blank" class="btn-download" style="margin-bottom:10px;">
+      <span>Update Now (.apk)</span>
+    </a>
+    <button id="updateLaterBtn" class="btn-close-soft" style="display:none;" onclick="closeUpdateModal()">Later</button>
   </div>
 </div>
 
@@ -531,6 +591,24 @@
   const CACHE_KEY = "connect_cached_profile_v1";
   let currentProfile = null;
   let copyValue = '';
+
+  function getAppVersion() {
+    try {
+      if (window.ConnectApp && typeof window.ConnectApp.getAppVersion === 'function') {
+        return Number(window.ConnectApp.getAppVersion()) || 1;
+      }
+    } catch (e) {}
+    return 1;
+  }
+
+  function getDeviceId() {
+    try {
+      if (window.ConnectApp && typeof window.ConnectApp.getDeviceId === 'function') {
+        return window.ConnectApp.getDeviceId() || '';
+      }
+    } catch (e) {}
+    return '';
+  }
 
   if (isAndroidApp) {
     try {
@@ -577,13 +655,58 @@
       return;
     }
 
+    // পুরনো ইউজারদের জন্য ডিভাইস বাইন্ড করা (v2 অ্যাপে)
+    const devId = getDeviceId();
+    if (devId && !data.device_id) {
+      sb.rpc('bind_device_id', { p_device_id: devId });
+    }
+
     localStorage.setItem(CACHE_KEY, JSON.stringify(data));
     document.getElementById('dashboardShell').style.display = 'block';
     renderDashboard();
+    checkAppSettings();
+  }
+
+  async function checkAppSettings() {
+    const { data: s } = await sb.from('app_settings').select('*').eq('id', 1).single();
+    if (!s) return;
+
+    const myVer = getAppVersion();
+    // ১. ভার্সন আপডেট চেক
+    if (s.latest_version && myVer < s.latest_version) {
+      document.getElementById('updateApkBtn').href = s.apk_url || 'https://connect24hx.github.io/CONNECT/CONNECT.apk';
+      document.getElementById('updateLaterBtn').style.display = s.force_update ? 'none' : 'block';
+      document.getElementById('updateModalBg').style.display = 'flex';
+      return;
+    }
+
+    // ২. অটো নোটিশ + টেলিগ্রাম বাটন চেক
+    if (s.notice_active && !sessionStorage.getItem('connect_notice_seen')) {
+      document.getElementById('noticeTitle').innerText = s.notice_title || 'Important Notice';
+      document.getElementById('noticeMessage').innerText = s.notice_message || '';
+      const tgBtn = document.getElementById('noticeTgBtn');
+      if (s.telegram_url) {
+        tgBtn.href = s.telegram_url;
+        tgBtn.style.display = 'flex';
+      } else {
+        tgBtn.style.display = 'none';
+      }
+      document.getElementById('noticeModalBg').style.display = 'flex';
+    }
+  }
+
+  function closeNoticeModal() {
+    sessionStorage.setItem('connect_notice_seen', '1');
+    document.getElementById('noticeModalBg').style.display = 'none';
+  }
+
+  function closeUpdateModal() {
+    document.getElementById('updateModalBg').style.display = 'none';
   }
 
   function renderDashboard() {
     const p = currentProfile;
+    document.getElementById('adminBtn').style.display = (p.id === 1) ? 'inline-flex' : 'none';
     document.getElementById('accName').innerText = p.full_name;
     document.getElementById('avatarLetter').innerText = p.full_name.charAt(0).toUpperCase();
     document.getElementById('myIdText').innerText = `#${p.id}`;
