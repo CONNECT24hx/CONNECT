@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CONNECT - Tasks</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <style>
+    :root {
+      --bg-deep: #050511;
+      --bg-card: rgba(18, 19, 42, 0.92);
+      --blue: #3b82f6;
+      --cyan: #00d2ff;
+      --purple: #8b5cf6;
+      --violet: #a855f7;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #020208; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
+    .app {
+      width: 100%; max-width: 430px; min-height: 100vh; padding-bottom: 88px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.2), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.22), transparent 45%),
+        var(--bg-deep);
+    }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 16px; background: rgba(9, 10, 26, 0.96);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.25); position: sticky; top: 0; z-index: 40;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: white;
+    }
+    .logo-text {
+      font-size: 18px; font-weight: 900; letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #e0f2fe, #60a5fa, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .bal-pill {
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--green); padding: 5px 11px; border-radius: 12px; font-size: 12px; font-weight: 800;
+    }
+
+    .content { padding: 14px; }
+    .banner {
+      background: linear-gradient(135deg, rgba(23, 27, 66, 0.95), rgba(40, 18, 74, 0.92));
+      border: 1px solid rgba(129, 140, 248, 0.4); border-radius: 20px; padding: 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .banner h2 { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .banner p { font-size: 12px; color: #cbd5e1; }
+    .banner-badge {
+      background: rgba(0, 210, 255, 0.15); border: 1px solid rgba(0, 210, 255, 0.4);
+      color: #7dd3fc; padding: 8px 12px; border-radius: 14px; text-align: center; font-size: 11px; font-weight: 800;
+    }
+    .banner-badge b { display: block; font-size: 18px; color: #fff; }
+
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(10, 12, 28, 0.9); border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 14px; padding: 4px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 10px; border: none; border-radius: 10px; background: transparent;
+      color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; }
+
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      padding: 6px 14px; border-radius: 20px; font-size: 11.5px; font-weight: 700;
+      background: rgba(18, 20, 44, 0.9); border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #cbd5e1; white-space: nowrap; cursor: pointer;
+    }
+    .cat-pill.active { background: #fff; color: #050511; border-color: #fff; }
+
+    .task-list { display: flex; flex-direction: column; gap: 11px; }
+    .task-card {
+      background: var(--bg-card); border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 18px; padding: 14px; cursor: pointer; transition: 0.2s;
+    }
+    .task-card:active { transform: scale(0.985); }
+    .task-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .cat-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 3px 8px; border-radius: 7px; margin-bottom: 6px;
+    }
+    .task-title { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.35; }
+    .reward-pill {
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--green); font-size: 12px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap;
+    }
+    .task-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .slots-txt { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .start-btn {
+      background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff;
+      border: none; padding: 6px 14px; border-radius: 9px; font-size: 11.5px; font-weight: 800;
+    }
+    .status-pill { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+    .status-pending { background: rgba(251, 191, 36, 0.14); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .status-approved { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .status-rejected { background: rgba(244, 63, 94, 0.15); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.35); }
+
+    .empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; background: var(--bg-card); border-radius: 18px; border: 1px solid rgba(255,255,255,0.07); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; width: 100%; max-width: 430px;
+      background: rgba(10, 11, 28, 0.98); border-top: 1px solid rgba(139, 92, 246, 0.3);
+      display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 40;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11.5px; color: var(--muted); text-decoration: none; padding: 2px 14px;
+    }
+    .nav-btn.active { color: #60a5fa; font-weight: 700; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(3, 3, 12, 0.85); backdrop-filter: blur(6px);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
+    }
+    .sheet {
+      width: 100%; max-width: 430px; background: #11132c; border-top: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 24px 24px 0 0; padding: 20px 18px 26px; max-height: 90vh; overflow-y: auto;
+    }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-x { background: rgba(255,255,255,0.08); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .inst-box {
+      background: #080a1a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px;
+      padding: 13px; font-size: 12.5px; color: #cbd5e1; line-height: 1.6; white-space: pre-line; margin: 12px 0;
+    }
+    .link-btn {
+      display: block; text-align: center; width: 100%; padding: 11px; border-radius: 11px;
+      background: rgba(0, 210, 255, 0.14); border: 1px solid rgba(0, 210, 255, 0.4);
+      color: #7dd3fc; font-size: 13px; font-weight: 800; text-decoration: none; margin-bottom: 14px;
+    }
+    .inp {
+      width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid rgba(139, 92, 246, 0.35);
+      background: #080a1a; color: #fff; font-size: 13px; margin-bottom: 12px; outline: none;
+    }
+    .upload-box {
+      display: block; border: 1.5px dashed rgba(139, 92, 246, 0.45); border-radius: 14px;
+      background: #080a1a; padding: 16px; text-align: center; cursor: pointer; margin-bottom: 14px;
+    }
+    .upload-box img { max-width: 100%; max-height: 150px; border-radius: 10px; margin-top: 8px; }
+    .submit-btn {
+      width: 100%; padding: 13px; border: none; border-radius: 13px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
+      color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.6; }
+    .toast {
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--blue), var(--violet)); color: #fff;
+      font-weight: 700; padding: 8px 18px; border-radius: 20px; font-size: 12px;
+      opacity: 0; pointer-events: none; transition: 0.25s; z-index: 120; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">C</div>
+      <div class="logo-text">CONNECT</div>
+    </a>
+    <div class="bal-pill" id="balPill">0.00 USDT</div>
+  </header>
+
+  <main class="content">
+    <section class="banner">
+      <div>
+        <h2>Microjobs &amp; Tasks</h2>
+        <p>সহজ কাজ করুন এবং USDT আয় করুন</p>
+      </div>
+      <div class="banner-badge">
+        <b id="liveCount">0</b>
+        Live Jobs
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabAvail" onclick="switchTab('available')">Available Jobs</button>
+      <button class="tab-btn" id="tabHist" onclick="switchTab('history')">My History</button>
+    </div>
+
+    <div class="cats" id="catBar">
+      <button class="cat-pill active" onclick="setCat('all', this)">All</button>
+      <button class="cat-pill" onclick="setCat('Telegram', this)">Telegram</button>
+      <button class="cat-pill" onclick="setCat('YouTube', this)">YouTube</button>
+      <button class="cat-pill" onclick="setCat('Facebook', this)">Facebook</button>
+      <button class="cat-pill" onclick="setCat('Social', this)">Other</button>
+    </div>
+
+    <div class="task-list" id="taskList">
+      <div class="empty">Loading tasks...</div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-btn">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="tasks.html" class="nav-btn active">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span>Tasks</span>
+    </a>
+    <a href="about.html" class="nav-btn">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span>About Us</span>
+    </a>
+  </nav>
+</div>
+
+<!-- Proof Submit Modal -->
+<div class="modal-bg" id="taskModal" onclick="closeSheet()">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-head">
+      <span class="reward-pill" id="mReward">+0.00 USDT</span>
+      <button class="close-x" onclick="closeSheet()">&times;</button>
+    </div>
+    <h3 id="mTitle" style="font-size:16px; color:#fff;">Task Title</h3>
+    <div class="inst-box" id="mInst">Instructions</div>
+    <a id="mLink" href="#" target="_blank" class="link-btn">Open Task Link &rarr;</a>
+
+    <form onsubmit="submitProof(event)">
+      <input type="hidden" id="mTaskId" />
+      <input type="text" id="proofText" class="inp" required placeholder="আপনার Username / Profile Name লিখুন..." />
+      <label class="upload-box" for="proofFile">
+        <span id="upTxt" style="font-size:12px; color:#c4b5fd; font-weight:700;">স্ক্রিনশট আপলোড করতে এখানে চাপুন</span>
+        <img id="previewImg" style="display:none;" />
+        <input type="file" id="proofFile" accept="image/*" required style="display:none;" onchange="compressImage(this)" />
+      </label>
+      <button type="submit" id="subBtn" class="submit-btn">Submit Proof</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast">Done</div>
+
+<script>
+  let profile = null;
+  let allTasks = [];
+  let mySubs = [];
+  let currentTab = 'available';
+  let currentCat = 'all';
+  let compressedBase64 = '';
+
+  async function initTasks() {
+    if (!sb) return;
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return window.location.href = 'login.html';
+
+    const { data: p } = await sb.from('profiles').select('*').eq('auth_id', session.user.id).single();
+    if (!p) return window.location.href = 'index.html';
+    profile = p;
+    document.getElementById('balPill').innerText = `${Number(p.total_income || 0).toFixed(2)} USDT`;
+
+    await loadData();
+  }
+
+  async function loadData() {
+    const [{ data: tData }, { data: sData }] = await Promise.all([
+      sb.from('tasks').select('*').eq('is_active', true).order('id', { ascending: false }),
+      sb.from('task_submissions').select('*').eq('user_id', profile.id).order('id', { ascending: false })
+    ]);
+    allTasks = tData || [];
+    mySubs = sData || [];
+    render();
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById('tabAvail').classList.toggle('active', tab === 'available');
+    document.getElementById('tabHist').classList.toggle('active', tab === 'history');
+    document.getElementById('catBar').style.display = tab === 'available' ? 'flex' : 'none';
+    render();
+  }
+
+  function setCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const list = document.getElementById('taskList');
+    const submittedTaskIds = new Set(mySubs.map(s => s.task_id));
+
+    const availableList = allTasks.filter(t => {
+      const hasSlots = (t.completed_slots || 0) < (t.total_slots || 100);
+      const notDone = !submittedTaskIds.has(t.id);
+      const catOk = currentCat === 'all' || t.category === currentCat;
+      return hasSlots && notDone && catOk;
+    });
+
+    document.getElementById('liveCount').innerText = allTasks.filter(t => !submittedTaskIds.has(t.id) && (t.completed_slots || 0) < (t.total_slots || 100)).length;
+
+    if (currentTab === 'available') {
+      if (availableList.length === 0) {
+        list.innerHTML = `<div class="empty">এই মুহূর্তে কোনো নতুন কাজ নেই। কিছুক্ষণ পর আবার চেক করুন!</div>`;
+        return;
+      }
+      list.innerHTML = availableList.map(t => `
+        <div class="task-card" onclick="openSheet(${t.id})">
+          <div class="task-top">
+            <div>
+              <span class="cat-tag">${t.category}</span>
+              <div class="task-title">${escapeHtml(t.title)}</div>
+            </div>
+            <span class="reward-pill">+${Number(t.reward).toFixed(2)} USDT</span>
+          </div>
+          <div class="task-foot">
+            <span class="slots-txt">Slots: ${t.completed_slots || 0} / ${t.total_slots || 100}</span>
+            <button class="start-btn">Start Job</button>
+          </div>
+        </div>
+      `).join('');
+    } else {
+      if (mySubs.length === 0) {
+        list.innerHTML = `<div class="empty">আপনি এখনো কোনো কাজ সাবমিট করেননি।</div>`;
+        return;
+      }
+      list.innerHTML = mySubs.map(s => {
+        const task = allTasks.find(t => t.id === s.task_id);
+        const title = task ? task.title : `Task #${s.task_id}`;
+        const stClass = s.status === 'approved' ? 'status-approved' : (s.status === 'rejected' ? 'status-rejected' : 'status-pending');
+        return `
+          <div class="task-card" style="cursor:default;">
+            <div class="task-top">
+              <div class="task-title">${escapeHtml(title)}</div>
+              <span class="reward-pill">+${Number(s.reward).toFixed(2)} USDT</span>
+            </div>
+            <div class="task-foot">
+              <span class="slots-txt">Proof: ${escapeHtml(s.proof_text)}</span>
+              <span class="status-pill ${stClass}">${s.status.toUpperCase()}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  function openSheet(taskId) {
+    const t = allTasks.find(x => x.id === taskId);
+    if (!t) return;
+    document.getElementById('mTaskId').value = t.id;
+    document.getElementById('mReward').innerText = `+${Number(t.reward).toFixed(2)} USDT`;
+    document.getElementById('mTitle').innerText = t.title;
+    document.getElementById('mInst').innerText = t.instructions;
+    const linkEl = document.getElementById('mLink');
+    if (t.task_link) {
+      linkEl.href = t.task_link;
+      linkEl.style.display = 'block';
+    } else {
+      linkEl.style.display = 'none';
+    }
+    document.getElementById('proofText').value = '';
+    document.getElementById('proofFile').value = '';
+    document.getElementById('previewImg').style.display = 'none';
+    document.getElementById('upTxt').innerText = 'স্ক্রিনশট আপলোড করতে এখানে চাপুন';
+    compressedBase64 = '';
+    document.getElementById('taskModal').style.display = 'flex';
+  }
+
+  function closeSheet() { document.getElementById('taskModal').style.display = 'none'; }
+
+  function compressImage(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 650;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        compressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
+        const prev = document.getElementById('previewImg');
+        prev.src = compressedBase64;
+        prev.style.display = 'inline-block';
+        document.getElementById('upTxt').innerText = 'স্ক্রিনশট রেডি ✓ (পরিবর্তন করতে চাপুন)';
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function submitProof(e) {
+    e.preventDefault();
+    const taskId = Number(document.getElementById('mTaskId').value);
+    const t = allTasks.find(x => x.id === taskId);
+    const proofText = document.getElementById('proofText').value.trim();
+    if (!t || !proofText || !compressedBase64) return showToast('দয়া করে প্রুফ ও স্ক্রিনশট দিন!');
+
+    const btn = document.getElementById('subBtn');
+    btn.disabled = true;
+    btn.innerText = 'Submitting...';
+
+    const { error } = await sb.from('task_submissions').insert({
+      task_id: t.id,
+      user_id: profile.id,
+      account_name: profile.full_name,
+      proof_text: proofText,
+      proof_image: compressedBase64,
+      reward: t.reward
+    });
+
+    btn.disabled = false;
+    btn.innerText = 'Submit Proof';
+
+    if (error) {
+      showToast('Error: ' + error.message);
+      return;
+    }
+
+    closeSheet();
+    showToast('প্রুফ সাবমিট হয়েছে! অ্যাডমিন চেক করে ব্যালেন্স দেবেন।');
+    await loadData();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  initTasks();
+</script>
+</body>
+</html>
