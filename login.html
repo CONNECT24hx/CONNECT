@@ -118,6 +118,7 @@
       background: linear-gradient(90deg, var(--blue), var(--violet));
       color: white; font-weight: 700; padding: 9px 18px; border-radius: 20px;
       font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 120; white-space: nowrap;
+      max-width: 90%; text-align: center;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -252,6 +253,15 @@
   let loginWidgetId = null;
   let regWidgetId = null;
 
+  function getDeviceId() {
+    try {
+      if (window.ConnectApp && typeof window.ConnectApp.getDeviceId === 'function') {
+        return window.ConnectApp.getDeviceId() || '';
+      }
+    } catch (e) {}
+    return '';
+  }
+
   window.initTurnstile = function () {
     if (!window.turnstile) return;
     loginWidgetId = turnstile.render('#cf-login', {
@@ -330,6 +340,11 @@
       return;
     }
 
+    const deviceId = getDeviceId();
+    if (deviceId) {
+      await sb.rpc('bind_device_id', { p_device_id: deviceId });
+    }
+
     showToast('Login Successful!');
     window.location.href = 'index.html';
   }
@@ -341,6 +356,19 @@
 
     const btn = document.getElementById('regBtn');
     btn.disabled = true;
+    btn.innerText = 'Checking device...';
+
+    const deviceId = getDeviceId();
+    if (deviceId) {
+      const { data: canRegister } = await sb.rpc('check_device_available', { p_device_id: deviceId });
+      if (canRegister === false) {
+        btn.disabled = false;
+        btn.innerText = 'Create Free Account';
+        showToast('এই ফোনে ইতিমধ্যেই একটি অ্যাকাউন্ট খোলা আছে!');
+        return;
+      }
+    }
+
     btn.innerText = 'Creating Account...';
 
     const full_name = document.getElementById('regName').value.trim();
@@ -373,6 +401,10 @@
       return;
     }
 
+    if (deviceId) {
+      await sb.rpc('bind_device_id', { p_device_id: deviceId });
+    }
+
     showToast('Account Created!');
     window.location.href = 'index.html';
   }
@@ -381,7 +413,7 @@
     const t = document.getElementById('toast');
     t.innerText = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2600);
+    setTimeout(() => t.classList.remove('show'), 3000);
   }
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initTurnstile&render=explicit" async defer></script>
