@@ -29,64 +29,53 @@
       padding: 0;
     }
 
-    body {
-      display: flex;
-      justify-content: center;
-    }
+    body { display: flex; justify-content: center; }
 
-    input, textarea {
-      user-select: text;
-      -webkit-user-select: text;
-    }
+    input, textarea { user-select: text; -webkit-user-select: text; }
 
-    .script-font {
-      font-family: 'Kaushan Script', cursive;
-    }
+    .script-font { font-family: 'Kaushan Script', cursive; }
 
     .app-container {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
+      width: 100%; max-width: 430px; min-height: 100vh;
       background:
         radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
         radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
         radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
         linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
-      position: relative;
-      padding-bottom: 92px;
-      overflow-x: hidden;
+      position: relative; padding-bottom: 92px; overflow-x: hidden;
     }
 
     .connect-brand {
       background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
     .gold-text {
       background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    .header-waves {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 155px;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+    .header-waves { position: absolute; top: 0; left: 0; right: 0; height: 155px; pointer-events: none; z-index: 0; overflow: hidden; }
 
     .header-icon-btn {
       background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
-      border: 1.5px solid rgba(139, 92, 246, 0.65);
-      box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+      border: 1.5px solid rgba(139, 92, 246, 0.65); box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
     }
 
-    /* Hero Profile VIP Card */
+    /* Eye-Catching Glowing RANK Button */
+    @keyframes rankGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.55), 0 0 22px rgba(168, 85, 247, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.85); }
+      50% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.9), 0 0 32px rgba(168, 85, 247, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.95); }
+    }
+    .rank-hero-btn {
+      background: linear-gradient(135deg, #fff5a8 0%, #ffc414 48%, #e69500 100%);
+      border: 1.5px solid #fff8cc;
+      color: #1c0f00;
+      animation: rankGlow 2.4s ease-in-out infinite;
+      transition: transform 0.15s ease;
+    }
+    .rank-hero-btn:active { transform: scale(0.94); }
+
     .vip-card {
       border: 1.6px solid transparent;
       background-image:
@@ -100,54 +89,19 @@
       box-shadow: 0 10px 30px rgba(88, 28, 135, 0.35);
     }
 
-    .vip-pill {
-      background: linear-gradient(180deg, #fff085 0%, #ffc414 55%, #d98200 100%);
-      color: #291500;
-      border: 1.2px solid #fff7c2;
-      box-shadow: 0 3px 12px rgba(255, 196, 20, 0.65);
-    }
-
-    .verify-now-btn {
-      background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%);
-      color: #1a0f00;
-      border: 1px solid #fff6b3;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.55), inset 0 1px 1px #ffffff;
-    }
-
-    .gold-verified-tick {
-      background: linear-gradient(180deg, #fff3a1 0%, #ffc414 55%, #c97800 100%);
-      color: #1c1000;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
-      border: 1px solid #fff7c2;
-    }
-
-    .gold-verified-label {
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.12));
-      border: 1px solid rgba(251, 191, 36, 0.7);
-      color: #fde047;
-      text-shadow: 0 0 6px rgba(251, 191, 36, 0.5);
-    }
+    .vip-pill { background: linear-gradient(180deg, #fff085 0%, #ffc414 55%, #d98200 100%); color: #291500; border: 1.2px solid #fff7c2; box-shadow: 0 3px 12px rgba(255, 196, 20, 0.65); }
+    .verify-now-btn { background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%); color: #1a0f00; border: 1px solid #fff6b3; box-shadow: 0 0 12px rgba(250, 204, 21, 0.55), inset 0 1px 1px #ffffff; }
+    .gold-verified-tick { background: linear-gradient(180deg, #fff3a1 0%, #ffc414 55%, #c97800 100%); color: #1c1000; box-shadow: 0 0 10px rgba(251, 191, 36, 0.85); border: 1px solid #fff7c2; }
+    .gold-verified-label { background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.12)); border: 1px solid rgba(251, 191, 36, 0.7); color: #fde047; text-shadow: 0 0 6px rgba(251, 191, 36, 0.5); }
 
     #vipProfileCard .verified-only { display: none; }
     #vipProfileCard .unverified-only { display: inline-flex; }
     #vipProfileCard.is-verified .verified-only { display: inline-flex; }
     #vipProfileCard.is-verified .unverified-only { display: none; }
 
-    .ref-input-box {
-      background: rgba(24, 14, 48, 0.85);
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
-      user-select: text;
-      -webkit-user-select: text;
-    }
+    .ref-input-box { background: rgba(24, 14, 48, 0.85); border: 1px solid rgba(168, 85, 247, 0.4); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5); user-select: text; -webkit-user-select: text; }
+    .copy-btn-purple { background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); border: 1px solid rgba(216, 180, 254, 0.65); box-shadow: 0 0 14px rgba(168, 85, 247, 0.6); }
 
-    .copy-btn-purple {
-      background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
-      border: 1px solid rgba(216, 180, 254, 0.65);
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.6);
-    }
-
-    /* Row 2: Total Income & Today Earning */
     .income-gold-card {
       border: 1.5px solid transparent;
       background-image:
@@ -171,42 +125,14 @@
       box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
     }
 
-    /* Row 3: Partners & Total Team */
-    .partners-card {
-      background: radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.26) 0%, transparent 55%), linear-gradient(135deg, #1a0a38 0%, #070412 100%);
-      border: 1.4px solid #9333ea;
-      box-shadow: 0 0 16px rgba(147, 51, 234, 0.28);
-    }
+    .partners-card { background: radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.26) 0%, transparent 55%), linear-gradient(135deg, #1a0a38 0%, #070412 100%); border: 1.4px solid #9333ea; box-shadow: 0 0 16px rgba(147, 51, 234, 0.28); }
+    .total-team-card { background: radial-gradient(circle at 85% 65%, rgba(34, 197, 94, 0.28) 0%, transparent 60%), linear-gradient(135deg, #052e16 0%, #03150b 100%); border: 1.4px solid #22c55e; box-shadow: 0 0 16px rgba(34, 197, 94, 0.28); }
 
-    .total-team-card {
-      background: radial-gradient(circle at 85% 65%, rgba(34, 197, 94, 0.28) 0%, transparent 60%), linear-gradient(135deg, #052e16 0%, #03150b 100%);
-      border: 1.4px solid #22c55e;
-      box-shadow: 0 0 16px rgba(34, 197, 94, 0.28);
-    }
+    .card-team { background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 60%), linear-gradient(180deg, #071940 0%, #03091a 100%); border: 1.4px solid #2563eb; box-shadow: 0 0 14px rgba(37, 99, 235, 0.25), inset 0 0 12px rgba(56, 189, 248, 0.12); }
+    .card-pool { background: radial-gradient(circle at 50% 15%, rgba(192, 132, 252, 0.24) 0%, transparent 60%), linear-gradient(180deg, #230945 0%, #0b031a 100%); border: 1.4px solid #9333ea; box-shadow: 0 0 14px rgba(147, 51, 234, 0.25), inset 0 0 12px rgba(192, 132, 252, 0.12); }
+    .card-sell { background: radial-gradient(circle at 50% 15%, rgba(74, 222, 128, 0.24) 0%, transparent 60%), linear-gradient(180deg, #042e16 0%, #021208 100%); border: 1.4px solid #16a34a; box-shadow: 0 0 14px rgba(22, 163, 74, 0.25), inset 0 0 12px rgba(74, 222, 128, 0.12); }
+    .card-task { background: radial-gradient(circle at 50% 15%, rgba(251, 146, 60, 0.26) 0%, transparent 60%), linear-gradient(180deg, #3b1702 0%, #140701 100%); border: 1.4px solid #ea580c; box-shadow: 0 0 14px rgba(234, 88, 12, 0.25), inset 0 0 12px rgba(251, 146, 60, 0.12); }
 
-    /* Row 4: 4 Income Stat Cards */
-    .card-team {
-      background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 60%), linear-gradient(180deg, #071940 0%, #03091a 100%);
-      border: 1.4px solid #2563eb;
-      box-shadow: 0 0 14px rgba(37, 99, 235, 0.25), inset 0 0 12px rgba(56, 189, 248, 0.12);
-    }
-    .card-pool {
-      background: radial-gradient(circle at 50% 15%, rgba(192, 132, 252, 0.24) 0%, transparent 60%), linear-gradient(180deg, #230945 0%, #0b031a 100%);
-      border: 1.4px solid #9333ea;
-      box-shadow: 0 0 14px rgba(147, 51, 234, 0.25), inset 0 0 12px rgba(192, 132, 252, 0.12);
-    }
-    .card-sell {
-      background: radial-gradient(circle at 50% 15%, rgba(74, 222, 128, 0.24) 0%, transparent 60%), linear-gradient(180deg, #042e16 0%, #021208 100%);
-      border: 1.4px solid #16a34a;
-      box-shadow: 0 0 14px rgba(22, 163, 74, 0.25), inset 0 0 12px rgba(74, 222, 128, 0.12);
-    }
-    .card-task {
-      background: radial-gradient(circle at 50% 15%, rgba(251, 146, 60, 0.26) 0%, transparent 60%), linear-gradient(180deg, #3b1702 0%, #140701 100%);
-      border: 1.4px solid #ea580c;
-      box-shadow: 0 0 14px rgba(234, 88, 12, 0.25), inset 0 0 12px rgba(251, 146, 60, 0.12);
-    }
-
-    /* Row 5: Works / Job Options */
     .works-banner {
       border: 1.5px solid transparent;
       background-image:
@@ -219,14 +145,8 @@
       box-shadow: 0 6px 20px rgba(88, 28, 135, 0.25);
     }
 
-    .go-now-btn {
-      background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%);
-      color: #140c00;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55), inset 0 1px 1px #ffffff;
-      border: 1px solid #fff6b3;
-    }
+    .go-now-btn { background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%); color: #140c00; box-shadow: 0 0 16px rgba(250, 204, 21, 0.55), inset 0 1px 1px #ffffff; border: 1px solid #fff6b3; }
 
-    /* Row 6: Grow Your Team Banner */
     .grow-banner {
       border: 1.5px solid transparent;
       background-image:
@@ -239,56 +159,26 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
     }
 
-    /* Row 7: Notice & Support/Channel */
-    .notice-bar {
-      background: linear-gradient(90deg, rgba(88, 28, 135, 0.35) 0%, rgba(20, 10, 40, 0.9) 55%, rgba(146, 64, 14, 0.28) 100%);
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      box-shadow: 0 4px 14px rgba(88, 28, 135, 0.2);
-    }
+    .notice-bar { background: linear-gradient(90deg, rgba(88, 28, 135, 0.35) 0%, rgba(20, 10, 40, 0.9) 55%, rgba(146, 64, 14, 0.28) 100%); border: 1px solid rgba(168, 85, 247, 0.45); box-shadow: 0 4px 14px rgba(88, 28, 135, 0.2); }
+    .support-mini-card { background: linear-gradient(145deg, rgba(24, 12, 48, 0.85) 0%, rgba(10, 6, 20, 0.95) 100%); border: 1px solid rgba(139, 92, 246, 0.4); }
+    .channel-mini-card { background: linear-gradient(145deg, rgba(38, 24, 6, 0.85) 0%, rgba(15, 10, 4, 0.95) 100%); border: 1px solid rgba(251, 191, 36, 0.4); }
 
-    .support-mini-card {
-      background: linear-gradient(145deg, rgba(24, 12, 48, 0.85) 0%, rgba(10, 6, 20, 0.95) 100%);
-      border: 1px solid rgba(139, 92, 246, 0.4);
-    }
+    .bottom-nav { background: linear-gradient(180deg, #140c26 0%, #07040d 100%); border-top: 1.5px solid rgba(168, 85, 247, 0.4); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9); border-radius: 22px 22px 0 0; }
+    .nav-active-pill { background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%); border: 1.2px solid rgba(233, 213, 255, 0.65); box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.5); }
 
-    .channel-mini-card {
-      background: linear-gradient(145deg, rgba(38, 24, 6, 0.85) 0%, rgba(15, 10, 4, 0.95) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      background: linear-gradient(180deg, #140c26 0%, #07040d 100%);
-      border-top: 1.5px solid rgba(168, 85, 247, 0.4);
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9);
-      border-radius: 22px 22px 0 0;
-    }
-
-    .nav-active-pill {
-      background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%);
-      border: 1.2px solid rgba(233, 213, 255, 0.65);
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.5);
-    }
-
-    /* Loading & Browser Download Gate */
     .center-screen {
       width: 100%; max-width: 430px; min-height: 100vh;
       background: radial-gradient(circle at 50% 15%, rgba(124, 34, 245, 0.24), transparent 50%), #05020d;
       display: flex; align-items: center; justify-content: center; padding: 20px;
     }
-    .spinner {
-      width: 38px; height: 38px; border-radius: 50%;
-      border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: #fbbf24;
-      animation: spin 0.7s linear infinite; margin: 0 auto 12px;
-    }
+    .spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: #fbbf24; animation: spin 0.7s linear infinite; margin: 0 auto 12px; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .toast-pill {
       position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
-      background: linear-gradient(90deg, #9333ea, #f59e0b);
-      color: #fff; font-weight: 700; padding: 9px 18px; border-radius: 999px;
-      font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.22s;
-      z-index: 150; white-space: nowrap; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      background: linear-gradient(90deg, #9333ea, #f59e0b); color: #fff; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none;
+      transition: opacity 0.22s; z-index: 150; white-space: nowrap; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
     }
     .toast-pill.show { opacity: 1; }
   </style>
@@ -303,7 +193,7 @@
     </div>
   </div>
 
-  <!-- BROWSER DOWNLOAD GATE (Shown ONLY in Chrome/Browser, NOT inside Android App) -->
+  <!-- BROWSER DOWNLOAD GATE -->
   <div id="downloadGate" class="center-screen" style="display:none;">
     <div class="vip-card w-full rounded-[24px] p-6 text-center">
       <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-purple-600 to-amber-500 shadow-[0_0_24px_rgba(251,191,36,0.45)]">
@@ -326,10 +216,9 @@
     </div>
   </div>
 
-  <!-- V2 VIP DASHBOARD (100% Exact Design Preserved) -->
+  <!-- V2 VIP DASHBOARD -->
   <div id="appShell" class="app-container px-3 pt-3" style="display:none;">
 
-    <!-- Top Header Waves -->
     <div class="header-waves">
       <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
         <defs>
@@ -351,7 +240,7 @@
       </svg>
     </div>
 
-    <!-- Top App Bar -->
+    <!-- Top App Bar (Bell + Eye-Catching RANK Button) -->
     <header class="relative z-10 flex items-center justify-between mb-3.5 px-1">
       <div class="flex items-center gap-2.5">
         <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_14px_rgba(251,191,36,0.75)]">
@@ -370,13 +259,16 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <!-- Eye-catching Glowing RANK Button (No code/page attached yet) -->
+        <button type="button" class="rank-hero-btn relative h-9 px-3 rounded-full flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-trophy text-[13px] text-amber-950"></i>
+          <span class="text-[11.5px] font-black tracking-wider">RANK</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
+        </button>
+
         <button type="button" onclick="openNoticeModal()" class="header-icon-btn relative w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer">
           <i class="fa-solid fa-bell text-[17px]"></i>
           <span class="absolute -top-1 -right-0.5 bg-red-600 text-white text-[10px] font-bold w-[17px] h-[17px] rounded-full flex items-center justify-center border border-red-300/60 shadow-[0_0_8px_rgba(239,68,68,0.85)]">1</span>
-        </button>
-
-        <button type="button" onclick="openAccountModal()" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer">
-          <i class="fa-solid fa-gear text-[17px]"></i>
         </button>
       </div>
     </header>
@@ -440,7 +332,7 @@
             </svg>
 
             <div class="w-[74px] h-[74px] rounded-full p-[3px] bg-gradient-to-b from-yellow-200 via-amber-400 to-amber-700 shadow-[0_0_20px_rgba(255,196,20,0.55)]">
-              <div class="w-full h-full rounded-full bg-[#090412] flex items-center justify-center relative">
+              <div id="dashAvatarInner" class="w-full h-full rounded-full bg-[#090412] flex items-center justify-center relative overflow-hidden">
                 <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_10px_rgba(251,191,36,0.75)]">
                   <path d="M78 24 A34 34 0 1 0 78 76 L64 62 A17 17 0 1 1 64 38 Z" fill="url(#wingGold)" />
                   <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
@@ -515,7 +407,7 @@
 
     <!-- Row 2: Total Income ($) & Today Earning ($) -->
     <section class="relative z-10 grid grid-cols-12 gap-2.5 mb-3">
-      <div onclick="openWalletModal()" class="col-span-7 income-gold-card rounded-2xl p-2.5 flex items-center justify-between relative overflow-hidden cursor-pointer">
+      <a href="wallet.html" class="col-span-7 income-gold-card rounded-2xl p-2.5 flex items-center justify-between relative overflow-hidden">
         <svg viewBox="0 0 60 60" class="w-14 h-14 absolute -bottom-2 right-12 opacity-10 pointer-events-none">
           <circle cx="30" cy="30" r="22" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 3" />
           <circle cx="30" cy="30" r="15" fill="#fbbf24" />
@@ -561,9 +453,9 @@
           <path d="M6 34 Q24 28 48 6" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round" />
           <polygon points="51,3 41,6 48,13" fill="#fef08a" />
         </svg>
-      </div>
+      </a>
 
-      <div onclick="openWalletModal()" class="col-span-5 today-earning-card rounded-2xl p-2.5 flex flex-col justify-center cursor-pointer">
+      <a href="wallet.html" class="col-span-5 today-earning-card rounded-2xl p-2.5 flex flex-col justify-center">
         <div class="flex items-center gap-1.5 mb-1">
           <i class="fa-regular fa-calendar-days text-purple-200 text-sm"></i>
           <span class="text-[11.5px] font-semibold text-white">Today Earning</span>
@@ -572,12 +464,12 @@
           <span id="todayIncome" class="text-[16px] font-extrabold text-lime-400 tracking-tight">$0.00</span>
           <i class="fa-solid fa-arrow-trend-up text-lime-400 text-sm"></i>
         </div>
-      </div>
+      </a>
     </section>
 
     <!-- Row 3: Partners & Total Team -->
     <section class="relative z-10 grid grid-cols-2 gap-2.5 mb-3">
-      <button type="button" onclick="openTeamModal()" class="partners-card rounded-2xl p-3 flex items-center justify-between relative overflow-hidden cursor-pointer text-left">
+      <a href="team.html" class="partners-card rounded-2xl p-3 flex items-center justify-between relative overflow-hidden">
         <svg viewBox="0 0 80 60" class="w-16 h-12 absolute right-5 -bottom-1 opacity-10 pointer-events-none">
           <circle cx="26" cy="18" r="9" fill="#c084fc" />
           <path d="M10 54 C10 38, 42 38, 42 54 Z" fill="#c084fc" />
@@ -598,9 +490,9 @@
         <span class="w-6 h-6 rounded-full bg-purple-600/80 flex items-center justify-center text-white text-[10px] z-10 border border-purple-400/50">
           <i class="fa-solid fa-chevron-right"></i>
         </span>
-      </button>
+      </a>
 
-      <button type="button" onclick="openTeamModal()" class="total-team-card rounded-2xl p-3 flex items-center justify-between relative overflow-hidden cursor-pointer text-left">
+      <a href="team.html" class="total-team-card rounded-2xl p-3 flex items-center justify-between relative overflow-hidden">
         <svg viewBox="0 0 80 60" class="w-16 h-12 absolute right-5 -bottom-1 opacity-10 pointer-events-none">
           <circle cx="40" cy="14" r="6" fill="#4ade80" />
           <circle cx="18" cy="46" r="6" fill="#4ade80" />
@@ -622,34 +514,34 @@
         <span class="w-6 h-6 rounded-full bg-emerald-600/80 flex items-center justify-center text-white text-[10px] z-10 border border-emerald-400/50">
           <i class="fa-solid fa-chevron-right"></i>
         </span>
-      </button>
+      </a>
     </section>
 
     <!-- Row 4: 4 Income Stat Cards ($) -->
     <section class="relative z-10 grid grid-cols-4 gap-2 mb-3">
-      <div class="card-team rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
+      <a href="team.html" class="card-team rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
         <i class="fa-solid fa-users text-sky-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(56,189,248,0.65)]"></i>
         <p class="text-[10px] font-semibold text-white leading-tight mb-1">Team Income</p>
         <p id="statTeamIncome" class="text-[13px] font-extrabold text-sky-400">$0.00</p>
-      </div>
+      </a>
 
-      <div class="card-pool rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
+      <a href="team.html" class="card-pool rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
         <i class="fa-solid fa-globe text-purple-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(192,132,252,0.65)]"></i>
         <p class="text-[10px] font-semibold text-white leading-tight mb-1">Global Pool<br>Income</p>
         <p id="statPoolIncome" class="text-[13px] font-extrabold text-fuchsia-400">$0.00</p>
-      </div>
+      </a>
 
-      <div class="card-sell rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
+      <a href="sell.html" class="card-sell rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
         <i class="fa-solid fa-cart-shopping text-green-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(74,222,128,0.65)]"></i>
         <p class="text-[10px] font-semibold text-white leading-tight mb-1">Product Sell<br>Income</p>
         <p id="statSellIncome" class="text-[13px] font-extrabold text-green-400">$0.00</p>
-      </div>
+      </a>
 
-      <div class="card-task rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
+      <a href="works.html" class="card-task rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
         <i class="fa-solid fa-clipboard-list text-amber-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]"></i>
         <p class="text-[10px] font-semibold text-white leading-tight mb-1">Task Income</p>
         <p id="statTaskIncome" class="text-[13px] font-extrabold text-amber-400">$0.00</p>
-      </div>
+      </a>
     </section>
 
     <!-- Row 5: Works / Job Options Banner -->
@@ -664,10 +556,10 @@
         </div>
       </div>
 
-      <button type="button" onclick="showToast('Works & Microjobs Launching Soon!')" class="go-now-btn flex-shrink-0 text-[11px] font-extrabold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1 cursor-pointer">
+      <a href="works.html" class="go-now-btn flex-shrink-0 text-[11px] font-extrabold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1">
         <span>Go Now</span>
         <i class="fa-solid fa-chevron-right text-[9px]"></i>
-      </button>
+      </a>
     </section>
 
     <!-- Row 6: Grow Your Team Banner -->
@@ -719,7 +611,7 @@
         </span>
         <div class="min-w-0 flex-1">
           <p class="text-[11px] text-gray-100 font-medium truncate">
-            <span class="text-amber-300 font-bold">Notice:</span> Build your free team now! Microjobs &amp; Verify launching soon.
+            <span class="text-amber-300 font-bold">Notice:</span> Build your free team now! Microjobs &amp; Resell Shop live.
           </p>
         </div>
       </div>
@@ -753,114 +645,37 @@
       </div>
     </section>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- Bottom Navigation Bar (All 5 Pages Linked) -->
     <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[72px] px-2 flex items-center justify-around z-50">
       <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="nav-active-pill flex flex-col items-center justify-center w-[76px] h-[58px] rounded-2xl text-white cursor-pointer">
         <i class="fa-solid fa-house text-[19px] mb-0.5"></i>
         <span class="text-[11px] font-semibold">Dashboard</span>
       </button>
 
-      <button type="button" onclick="showToast('Works & Microjobs Launching Soon!')" class="flex flex-col items-center justify-center w-16 h-full text-gray-200 cursor-pointer bg-transparent border-0">
+      <a href="works.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
         <i class="fa-solid fa-briefcase text-[19px] mb-0.5"></i>
         <span class="text-[11px] font-medium">Works</span>
-      </button>
+      </a>
 
-      <button type="button" onclick="openTeamModal()" class="flex flex-col items-center justify-center w-16 h-full text-gray-200 cursor-pointer bg-transparent border-0">
+      <a href="team.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
         <i class="fa-solid fa-users text-[19px] mb-0.5"></i>
         <span class="text-[11px] font-medium">Team</span>
-      </button>
+      </a>
 
-      <button type="button" onclick="openWalletModal()" class="flex flex-col items-center justify-center w-16 h-full text-gray-200 cursor-pointer bg-transparent border-0">
+      <a href="wallet.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
         <i class="fa-solid fa-wallet text-[19px] mb-0.5"></i>
         <span class="text-[11px] font-medium">Wallet</span>
-      </button>
+      </a>
 
-      <button type="button" onclick="openAccountModal()" class="flex flex-col items-center justify-center w-16 h-full text-gray-200 cursor-pointer bg-transparent border-0">
+      <a href="account.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
         <i class="fa-solid fa-user text-[19px] mb-0.5"></i>
         <span class="text-[11px] font-medium">Account</span>
-      </button>
+      </a>
     </nav>
 
   </div>
 
-  <!-- NATIVE VIP MODALS -->
-  <!-- 1. Wallet Modal (Shows Unlocked + Locked Income) -->
-  <div id="walletModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
-    <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
-      <h3 class="text-lg font-extrabold gold-text mb-3">CONNECT Wallet</h3>
-      <div class="space-y-2.5 text-left mb-4">
-        <div class="flex justify-between items-center bg-black/40 border border-amber-500/30 rounded-xl px-3.5 py-2.5">
-          <span class="text-xs text-gray-300">Available (Unlocked)</span>
-          <span id="modalUnlocked" class="text-sm font-extrabold text-amber-300">$0.00</span>
-        </div>
-        <div class="flex justify-between items-center bg-black/40 border border-purple-500/30 rounded-xl px-3.5 py-2.5">
-          <span class="text-xs text-gray-300"><i class="fa-solid fa-lock text-amber-400 mr-1"></i> Locked (Pending Verify)</span>
-          <span id="modalLocked" class="text-sm font-extrabold text-purple-300">$0.00</span>
-        </div>
-        <div class="flex justify-between items-center bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5">
-          <span class="text-xs text-gray-300">Today Earning</span>
-          <span id="modalToday" class="text-sm font-extrabold text-lime-400">$0.00</span>
-        </div>
-      </div>
-      <button type="button" onclick="showToast('Withdraw Launching with Full System!')" class="go-now-btn w-full py-2.5 rounded-xl text-xs font-extrabold mb-2 cursor-pointer">
-        Withdraw (Coming Soon)
-      </button>
-      <button type="button" onclick="closeModals()" class="w-full py-2 rounded-xl text-xs font-semibold text-gray-300 bg-white/5 border border-white/10 cursor-pointer">
-        Close
-      </button>
-    </div>
-  </div>
-
-  <!-- 2. Team & Program Modal -->
-  <div id="teamModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
-    <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
-      <h3 class="text-lg font-extrabold text-purple-200 mb-3">Network &amp; Team</h3>
-      <div class="grid grid-cols-3 gap-2 mb-4">
-        <div class="bg-black/40 border border-purple-500/30 rounded-xl p-2.5">
-          <p class="text-[10px] text-gray-400">Partners</p>
-          <p id="modalPartners" class="text-lg font-extrabold text-white">0</p>
-        </div>
-        <div class="bg-black/40 border border-emerald-500/30 rounded-xl p-2.5">
-          <p class="text-[10px] text-gray-400">Total Team</p>
-          <p id="modalTeam" class="text-lg font-extrabold text-green-400">0</p>
-        </div>
-        <div class="bg-black/40 border border-amber-500/30 rounded-xl p-2.5">
-          <p class="text-[10px] text-gray-400">Cycles</p>
-          <p id="modalCycles" class="text-lg font-extrabold text-amber-300">0</p>
-        </div>
-      </div>
-      <button type="button" onclick="copyRef()" class="copy-btn-purple w-full py-2.5 rounded-xl text-xs font-bold text-white mb-2 cursor-pointer">
-        <i class="fa-regular fa-copy mr-1"></i> Copy Referral Link
-      </button>
-      <button type="button" onclick="closeModals()" class="w-full py-2 rounded-xl text-xs font-semibold text-gray-300 bg-white/5 border border-white/10 cursor-pointer">
-        Close
-      </button>
-    </div>
-  </div>
-
-  <!-- 3. Account & Settings Modal -->
-  <div id="accountModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
-    <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
-      <h3 class="text-lg font-extrabold text-white mb-1" id="modalAccName">Account</h3>
-      <p class="text-xs text-amber-300 mb-4" id="modalAccMeta">ID: 0 &bull; Unverified</p>
-      <div class="space-y-2">
-        <button type="button" onclick="openNameModal()" class="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-purple-600/40 border border-purple-400/50 cursor-pointer">
-          <i class="fa-solid fa-pen mr-1"></i> Edit Account Name
-        </button>
-        <a href="about.html" class="block w-full py-2.5 rounded-xl text-xs font-bold text-amber-200 bg-amber-500/15 border border-amber-400/40">
-          <i class="fa-solid fa-circle-info mr-1"></i> About CONNECT &amp; Rewards
-        </a>
-        <button type="button" onclick="logout()" class="w-full py-2.5 rounded-xl text-xs font-bold text-red-300 bg-red-500/15 border border-red-400/35 cursor-pointer">
-          <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
-        </button>
-        <button type="button" onclick="closeModals()" class="w-full py-2 rounded-xl text-xs font-semibold text-gray-400 bg-white/5 cursor-pointer">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. Edit Name Modal -->
+  <!-- Edit Name Modal -->
   <div id="nameModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[120]" onclick="closeModals()">
     <div class="vip-card w-full max-w-[340px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
       <h3 class="text-base font-extrabold text-amber-300 mb-2">Edit Account Name</h3>
@@ -872,12 +687,12 @@
     </div>
   </div>
 
-  <!-- 5. Notice Modal -->
+  <!-- Notice Modal -->
   <div id="noticeModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
     <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
       <h3 class="text-base font-extrabold text-amber-300 mb-2"><i class="fa-solid fa-bullhorn mr-1"></i> Official Notice</h3>
       <p class="text-xs text-gray-200 leading-relaxed mb-4">
-        Welcome to CONNECT! Build your free team early and join our official Telegram group for upcoming Microjobs, Verification, and meeting updates.
+        Welcome to CONNECT! Complete Microjobs in Works, resell wholesale products in Shop, and build your VIP Matrix team!
       </p>
       <button type="button" onclick="closeModals()" class="go-now-btn w-full py-2.5 rounded-xl text-xs font-extrabold cursor-pointer">Got It</button>
     </div>
@@ -887,9 +702,9 @@
 
   <script>
     document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('gesturestart', e => e.preventDefault());
-    document.addEventListener('gesturechange', e => e.preventDefault());
-    document.addEventListener('gestureend', e => e.preventDefault());
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); });
 
     const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
     const CACHE_KEY = "connect_cached_profile_v1";
@@ -898,14 +713,10 @@
 
     function setAccountVerified(isVerified) {
       const card = document.getElementById('vipProfileCard');
-      if (isVerified) {
-        card.classList.add('is-verified');
-      } else {
-        card.classList.remove('is-verified');
-      }
+      if (isVerified) card.classList.add('is-verified');
+      else card.classList.remove('is-verified');
     }
 
-    // Instant 0.1s Native-feel Cache inside Android App
     if (isAndroidApp) {
       try {
         const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
@@ -963,16 +774,18 @@
       document.getElementById('uplineIdText').innerText = `Upline ID: ${p.upline_id || 0}`;
       setAccountVerified(Boolean(p.is_verified));
 
+      if (p.avatar_url) {
+        document.getElementById('dashAvatarInner').innerHTML = `<img src="${p.avatar_url}" class="w-full h-full object-cover" />`;
+      }
+
       const refUrl = `https://connect24hx.github.io/CONNECT/login.html?ref=${p.id}`;
       document.getElementById('refLinkBox').innerText = refUrl;
       copyValue = refUrl;
 
       const todayStr = new Date().toISOString().slice(0, 10);
       const todayVal = p.last_income_date === todayStr ? Number(p.today_income || 0) : 0;
-      const totalVal = Number(p.total_income || 0);
-      const lockedVal = Number(p.locked_income || 0);
 
-      document.getElementById('totalIncome').innerText = `$${totalVal.toFixed(2)}`;
+      document.getElementById('totalIncome').innerText = `$${Number(p.total_income || 0).toFixed(2)}`;
       document.getElementById('todayIncome').innerText = `$${todayVal.toFixed(2)}`;
       document.getElementById('partnersCount').innerText = p.partners_count || 0;
       document.getElementById('teamCount').innerText = p.team_count || 0;
@@ -981,16 +794,6 @@
       document.getElementById('statPoolIncome').innerText = `$${Number(p.pool_income || 0).toFixed(2)}`;
       document.getElementById('statSellIncome').innerText = `$${Number(p.sell_income || 0).toFixed(2)}`;
       document.getElementById('statTaskIncome').innerText = `$${Number(p.task_income || 0).toFixed(2)}`;
-
-      // Sync Modal Values
-      document.getElementById('modalUnlocked').innerText = `$${totalVal.toFixed(2)}`;
-      document.getElementById('modalLocked').innerText = `$${lockedVal.toFixed(2)}`;
-      document.getElementById('modalToday').innerText = `$${todayVal.toFixed(2)}`;
-      document.getElementById('modalPartners').innerText = p.partners_count || 0;
-      document.getElementById('modalTeam').innerText = p.team_count || 0;
-      document.getElementById('modalCycles').innerText = p.cycles_count || 0;
-      document.getElementById('modalAccName').innerText = p.full_name || 'Member';
-      document.getElementById('modalAccMeta').innerText = `ID: ${p.id} • ${p.is_verified ? 'Verified' : 'Unverified'}`;
     }
 
     function copyRef() {
@@ -1000,29 +803,27 @@
     }
 
     function closeModals() {
-      ['walletModal', 'teamModal', 'accountModal', 'nameModal', 'noticeModal'].forEach(id => {
+      ['nameModal', 'noticeModal'].forEach(id => {
         const el = document.getElementById(id);
         el.classList.add('hidden');
         el.classList.remove('flex');
       });
     }
 
-    function openModal(id) {
+    function openNoticeModal() {
       closeModals();
-      const el = document.getElementById(id);
+      const el = document.getElementById('noticeModal');
       el.classList.remove('hidden');
       el.classList.add('flex');
     }
 
-    function openWalletModal() { openModal('walletModal'); }
-    function openTeamModal() { openModal('teamModal'); }
-    function openAccountModal() { openModal('accountModal'); }
-    function openNoticeModal() { openModal('noticeModal'); }
-
     function openNameModal() {
       if (!currentProfile) return;
+      closeModals();
       document.getElementById('nameInput').value = currentProfile.full_name || '';
-      openModal('nameModal');
+      const el = document.getElementById('nameModal');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
     }
 
     async function saveName() {
