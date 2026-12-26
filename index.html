@@ -1,885 +1,1061 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONNECT - Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CONNECT - VIP Dashboard</title>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-deep: #050511;
-      --bg-card: rgba(18, 19, 42, 0.92);
-      --blue: #3b82f6;
-      --cyan: #00d2ff;
-      --purple: #8b5cf6;
-      --violet: #a855f7;
-      --green-bright: #34d399;
-      --amber: #fbbf24;
-      --border: rgba(139, 92, 246, 0.28);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --c-myid: #00d2ff;
-      --c-direct: #10b981;
-      --c-upline: #3b82f6;
-      --c-downline: #d946ef;
-      --c-global: #fbbf24;
-    }
     * {
+      font-family: 'Outfit', sans-serif;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #030108;
+      color: #ffffff;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
     }
-    input, textarea { -webkit-user-select: text; user-select: text; }
-    body { background: #020208; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
 
-    .app {
-      width: 100%; max-width: 430px;
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .script-font {
+      font-family: 'Kaushan Script', cursive;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
       background:
-        radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.2), transparent 40%),
-        radial-gradient(circle at 90% 15%, rgba(168, 85, 247, 0.2), transparent 45%),
-        var(--bg-deep);
-      min-height: 100vh; padding-bottom: 88px; position: relative;
-      box-shadow: 0 0 60px rgba(88, 28, 135, 0.25);
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      position: relative;
+      padding-bottom: 92px;
+      overflow-x: hidden;
     }
 
+    .connect-brand {
+      background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-waves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 155px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .header-icon-btn {
+      background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.65);
+      box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+    }
+
+    /* Hero Profile VIP Card */
+    .vip-card {
+      border: 1.6px solid transparent;
+      background-image:
+        radial-gradient(circle at 55% 45%, rgba(124, 58, 237, 0.24) 0%, transparent 60%),
+        radial-gradient(circle at 8% 85%, rgba(139, 92, 246, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 90% 18%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+        linear-gradient(145deg, #170a30 0%, #0d061c 58%, #150b26 100%),
+        linear-gradient(135deg, #a855f7 0%, #ffe066 28%, #6d28d9 65%, #f59e0b 100%);
+      background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 10px 30px rgba(88, 28, 135, 0.35);
+    }
+
+    .vip-pill {
+      background: linear-gradient(180deg, #fff085 0%, #ffc414 55%, #d98200 100%);
+      color: #291500;
+      border: 1.2px solid #fff7c2;
+      box-shadow: 0 3px 12px rgba(255, 196, 20, 0.65);
+    }
+
+    .verify-now-btn {
+      background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%);
+      color: #1a0f00;
+      border: 1px solid #fff6b3;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.55), inset 0 1px 1px #ffffff;
+    }
+
+    .gold-verified-tick {
+      background: linear-gradient(180deg, #fff3a1 0%, #ffc414 55%, #c97800 100%);
+      color: #1c1000;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+      border: 1px solid #fff7c2;
+    }
+
+    .gold-verified-label {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.7);
+      color: #fde047;
+      text-shadow: 0 0 6px rgba(251, 191, 36, 0.5);
+    }
+
+    #vipProfileCard .verified-only { display: none; }
+    #vipProfileCard .unverified-only { display: inline-flex; }
+    #vipProfileCard.is-verified .verified-only { display: inline-flex; }
+    #vipProfileCard.is-verified .unverified-only { display: none; }
+
+    .ref-input-box {
+      background: rgba(24, 14, 48, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .copy-btn-purple {
+      background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+      border: 1px solid rgba(216, 180, 254, 0.65);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.6);
+    }
+
+    /* Row 2: Total Income & Today Earning */
+    .income-gold-card {
+      border: 1.5px solid transparent;
+      background-image:
+        radial-gradient(circle at 15% 50%, rgba(255, 190, 25, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 85% 70%, rgba(255, 175, 10, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg, #2e1b02 0%, #100901 65%, #241402 100%),
+        linear-gradient(125deg, #ffe066 0%, #f59e0b 55%, #ffcf33 100%);
+      background-origin: padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.22);
+    }
+
+    .today-earning-card {
+      border: 1.5px solid transparent;
+      background-image:
+        radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.2) 0%, transparent 60%),
+        linear-gradient(145deg, #261603 0%, #0f0902 100%),
+        linear-gradient(145deg, #fbbf24 0%, #d97706 50%, #fde047 100%);
+      background-origin: padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, border-box;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
+    }
+
+    /* Row 3: Partners & Total Team */
+    .partners-card {
+      background: radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.26) 0%, transparent 55%), linear-gradient(135deg, #1a0a38 0%, #070412 100%);
+      border: 1.4px solid #9333ea;
+      box-shadow: 0 0 16px rgba(147, 51, 234, 0.28);
+    }
+
+    .total-team-card {
+      background: radial-gradient(circle at 85% 65%, rgba(34, 197, 94, 0.28) 0%, transparent 60%), linear-gradient(135deg, #052e16 0%, #03150b 100%);
+      border: 1.4px solid #22c55e;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.28);
+    }
+
+    /* Row 4: 4 Income Stat Cards */
+    .card-team {
+      background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 60%), linear-gradient(180deg, #071940 0%, #03091a 100%);
+      border: 1.4px solid #2563eb;
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.25), inset 0 0 12px rgba(56, 189, 248, 0.12);
+    }
+    .card-pool {
+      background: radial-gradient(circle at 50% 15%, rgba(192, 132, 252, 0.24) 0%, transparent 60%), linear-gradient(180deg, #230945 0%, #0b031a 100%);
+      border: 1.4px solid #9333ea;
+      box-shadow: 0 0 14px rgba(147, 51, 234, 0.25), inset 0 0 12px rgba(192, 132, 252, 0.12);
+    }
+    .card-sell {
+      background: radial-gradient(circle at 50% 15%, rgba(74, 222, 128, 0.24) 0%, transparent 60%), linear-gradient(180deg, #042e16 0%, #021208 100%);
+      border: 1.4px solid #16a34a;
+      box-shadow: 0 0 14px rgba(22, 163, 74, 0.25), inset 0 0 12px rgba(74, 222, 128, 0.12);
+    }
+    .card-task {
+      background: radial-gradient(circle at 50% 15%, rgba(251, 146, 60, 0.26) 0%, transparent 60%), linear-gradient(180deg, #3b1702 0%, #140701 100%);
+      border: 1.4px solid #ea580c;
+      box-shadow: 0 0 14px rgba(234, 88, 12, 0.25), inset 0 0 12px rgba(251, 146, 60, 0.12);
+    }
+
+    /* Row 5: Works / Job Options */
+    .works-banner {
+      border: 1.5px solid transparent;
+      background-image:
+        radial-gradient(circle at 12% 50%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 50%, rgba(250, 204, 21, 0.18) 0%, transparent 45%),
+        linear-gradient(95deg, #16092e 0%, #090612 52%, #1d1504 100%),
+        linear-gradient(95deg, #c084fc 0%, #7e22ce 45%, #facc15 100%);
+      background-origin: padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 6px 20px rgba(88, 28, 135, 0.25);
+    }
+
+    .go-now-btn {
+      background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%);
+      color: #140c00;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55), inset 0 1px 1px #ffffff;
+      border: 1px solid #fff6b3;
+    }
+
+    /* Row 6: Grow Your Team Banner */
+    .grow-banner {
+      border: 1.5px solid transparent;
+      background-image:
+        radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 55%, rgba(245, 158, 11, 0.35) 0%, transparent 50%),
+        linear-gradient(95deg, #1e083d 0%, #0b0518 52%, #2b1802 100%),
+        linear-gradient(95deg, #c084fc 0%, #9333ea 42%, #fbbf24 100%);
+      background-origin: padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Row 7: Notice & Support/Channel */
+    .notice-bar {
+      background: linear-gradient(90deg, rgba(88, 28, 135, 0.35) 0%, rgba(20, 10, 40, 0.9) 55%, rgba(146, 64, 14, 0.28) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      box-shadow: 0 4px 14px rgba(88, 28, 135, 0.2);
+    }
+
+    .support-mini-card {
+      background: linear-gradient(145deg, rgba(24, 12, 48, 0.85) 0%, rgba(10, 6, 20, 0.95) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+
+    .channel-mini-card {
+      background: linear-gradient(145deg, rgba(38, 24, 6, 0.85) 0%, rgba(15, 10, 4, 0.95) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      background: linear-gradient(180deg, #140c26 0%, #07040d 100%);
+      border-top: 1.5px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9);
+      border-radius: 22px 22px 0 0;
+    }
+
+    .nav-active-pill {
+      background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%);
+      border: 1.2px solid rgba(233, 213, 255, 0.65);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Loading & Browser Download Gate */
     .center-screen {
       width: 100%; max-width: 430px; min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(0, 210, 255, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.24), transparent 45%),
-        var(--bg-deep);
+      background: radial-gradient(circle at 50% 15%, rgba(124, 34, 245, 0.24), transparent 50%), #05020d;
       display: flex; align-items: center; justify-content: center; padding: 20px;
     }
-
     .spinner {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: var(--cyan);
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: #fbbf24;
       animation: spin 0.7s linear infinite; margin: 0 auto 12px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .gate-card {
-      width: 100%;
-      background: linear-gradient(145deg, rgba(20, 23, 58, 0.96), rgba(38, 16, 68, 0.94));
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      border-radius: 24px; padding: 26px 20px; text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+    .toast-pill {
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(90deg, #9333ea, #f59e0b);
+      color: #fff; font-weight: 700; padding: 9px 18px; border-radius: 999px;
+      font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.22s;
+      z-index: 150; white-space: nowrap; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
     }
-    .gate-icon {
-      width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 16px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
-      display: flex; align-items: center; justify-content: center;
-      color: white; box-shadow: 0 0 24px rgba(59, 130, 246, 0.55);
-    }
-    .gate-id-pill {
-      display: inline-block; margin-bottom: 12px;
-      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--green-bright); font-size: 12px; font-weight: 800; padding: 5px 14px; border-radius: 20px;
-    }
-    .gate-card h2 { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 8px; }
-    .gate-card p { font-size: 13px; color: #cbd5e1; line-height: 1.6; margin-bottom: 18px; }
-
-    .upd-features {
-      text-align: left; background: rgba(7, 9, 24, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 16px;
-      padding: 14px 16px; margin-bottom: 20px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .upd-feat-item {
-      display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #e2e8f0; font-weight: 600;
-    }
-    .upd-dot {
-      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
-      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.4);
-      color: var(--green-bright); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900;
-    }
-
-    .btn-download {
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      width: 100%; padding: 14px 16px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
-      color: #ffffff; font-size: 14.5px; font-weight: 800; text-decoration: none;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45); margin-bottom: 14px;
-    }
-    .gate-sub-btn {
-      background: none; border: none; color: #93c5fd; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline;
-    }
-
-    /* Header */
-    .header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 13px 16px; background: rgba(9, 10, 26, 0.96);
-      border-bottom: 1px solid rgba(99, 102, 241, 0.25); position: sticky; top: 0; z-index: 40;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; }
-    .logo-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 18px; color: white; box-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
-    }
-    .logo-text {
-      font-size: 18px; font-weight: 900; letter-spacing: 1.5px;
-      background: linear-gradient(90deg, #e0f2fe, #60a5fa, #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .admin-pill {
-      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc; padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 800; text-decoration: none;
-    }
-    .logout-btn {
-      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5; padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .dashboard { padding: 14px 14px 20px; }
-
-    /* Hero Card */
-    .hero-card {
-      position: relative; border-radius: 22px; padding: 18px; margin-bottom: 12px;
-      background: linear-gradient(135deg, rgba(23, 27, 66, 0.95), rgba(40, 18, 74, 0.92));
-      border: 1px solid rgba(129, 140, 248, 0.4);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
-    .user-profile { display: flex; align-items: center; gap: 12px; }
-    .cyber-avatar {
-      width: 52px; height: 52px; border-radius: 16px; padding: 2px;
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      box-shadow: 0 0 18px rgba(0, 210, 255, 0.4); flex-shrink: 0;
-    }
-    .cyber-avatar-inner {
-      width: 100%; height: 100%; border-radius: 14px; background: #0d0f26;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 900; color: #e0f2fe;
-    }
-    .acc-meta { display: flex; flex-direction: column; gap: 3px; }
-    .acc-tag { font-size: 10px; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
-    .acc-name-wrap { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .acc-name { font-size: 18px; font-weight: 800; color: #ffffff; }
-    .edit-ico { font-size: 10px; color: #c4b5fd; background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 6px; }
-
-    .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-    .myid-badge {
-      background: linear-gradient(135deg, rgba(0, 210, 255, 0.2), rgba(168, 85, 247, 0.25));
-      border: 1px solid rgba(56, 189, 248, 0.55); border-radius: 12px; padding: 5px 12px; text-align: center;
-    }
-    .myid-label { font-size: 9px; color: #bae6fd; font-weight: 700; letter-spacing: 0.8px; display: block; }
-    .myid-num {
-      font-size: 17px; font-weight: 900;
-      background: linear-gradient(90deg, #ffffff, #38bdf8);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .verify-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 10px; }
-    .verify-pill.verified { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--green-bright); }
-    .verify-pill.unverified { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.4); color: var(--amber); }
-
-    .hero-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.5), rgba(56, 189, 248, 0.5), transparent);
-      margin: 13px 0 11px;
-    }
-    .hero-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .upline-pill {
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(10, 12, 30, 0.7); border: 1px solid rgba(96, 165, 250, 0.3);
-      padding: 6px 11px; border-radius: 10px; font-size: 12px; color: #cbd5e1;
-    }
-    .upline-pill b { color: #60a5fa; }
-    .ref-pill {
-      flex: 1; display: flex; justify-content: space-between; align-items: center;
-      background: rgba(10, 12, 30, 0.7); border: 1px solid rgba(168, 85, 247, 0.3);
-      padding: 5px 6px 5px 10px; border-radius: 10px; font-size: 11px; color: #cbd5e1; overflow: hidden;
-    }
-    .ref-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 6px; }
-    .copy-btn {
-      background: linear-gradient(135deg, var(--blue), var(--violet));
-      color: white; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-    }
-
-    /* Income Card */
-    .income-card {
-      background: linear-gradient(135deg, rgba(16, 22, 52, 0.94), rgba(29, 18, 58, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 18px; padding: 15px 16px; margin-bottom: 12px;
-    }
-    .inc-top-row { display: flex; justify-content: space-between; align-items: center; }
-    .inc-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .inc-total { font-size: 23px; font-weight: 900; color: #fff; display: flex; align-items: baseline; gap: 6px; margin-top: 3px; }
-    .inc-usdt { font-size: 12px; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.14); padding: 2px 7px; border-radius: 6px; }
-    .inc-right { text-align: right; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.32); padding: 8px 12px; border-radius: 12px; }
-    .today-label { font-size: 10px; color: #a7f3d0; font-weight: 600; display: block; margin-bottom: 2px; }
-    .today-val { font-size: 15px; font-weight: 900; color: var(--green-bright); }
-
-    .locked-strip {
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(139, 92, 246, 0.25);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .locked-left { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #fde68a; font-weight: 600; }
-    .locked-val {
-      font-size: 13px; font-weight: 800; color: var(--amber);
-      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); padding: 3px 9px; border-radius: 8px;
-    }
-
-    /* Partners & Team */
-    .pt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .pt-card { background: var(--bg-card); border-radius: 16px; padding: 15px 14px; position: relative; overflow: hidden; }
-    .pt-card.partners { border: 1px solid rgba(59, 130, 246, 0.4); }
-    .pt-card.team { border: 1px solid rgba(168, 85, 247, 0.4); }
-    .pt-watermark { position: absolute; right: -8px; bottom: -10px; width: 78px; height: 78px; opacity: 0.09; pointer-events: none; transform: rotate(-10deg); }
-    .pt-card.partners .pt-watermark { color: #60a5fa; }
-    .pt-card.team .pt-watermark { color: #c084fc; }
-    .pt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; position: relative; z-index: 2; }
-    .pt-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .pt-icon { width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-    .pt-card.partners .pt-icon { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
-    .pt-card.team .pt-icon { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
-    .pt-num { font-size: 26px; font-weight: 900; color: #fff; position: relative; z-index: 2; }
-    .pt-sub { font-size: 10px; color: var(--green-bright); margin-top: 2px; display: block; position: relative; z-index: 2; }
-
-    /* Program Matrix */
-    .program-box {
-      background: linear-gradient(180deg, rgba(20, 22, 52, 0.94) 0%, rgba(11, 12, 30, 0.98) 100%);
-      border: 1px solid rgba(139, 92, 246, 0.4); border-radius: 22px; padding: 16px 10px 20px;
-    }
-    .prog-header { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; margin-bottom: 12px; }
-    .prog-title {
-      font-size: 16px; font-weight: 800;
-      background: linear-gradient(90deg, #93c5fd, #e9d5ff);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .cycle-badge {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(168, 85, 247, 0.25));
-      border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 12px;
-    }
-    .legend {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 11px;
-      margin: 0 4px 18px; padding: 8px 10px; background: rgba(7, 8, 20, 0.55); border-radius: 12px; border: 1px solid rgba(99, 102, 241, 0.2);
-    }
-    .leg-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #e2e8f0; }
-    .leg-dot { width: 9px; height: 9px; border-radius: 50%; }
-    .pyramid { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    .p-row { display: flex; justify-content: center; gap: 14px; width: 100%; }
-    .circle-node {
-      width: 64px; height: 64px; border-radius: 50%; background: #101229;
-      border: 2px dashed rgba(139, 92, 246, 0.45);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative;
-    }
-    .pos-tag {
-      position: absolute; top: -6px; right: -3px; background: #1e1b4b;
-      border: 1px solid rgba(139, 92, 246, 0.6); color: #e0e7ff;
-      font-size: 10px; font-weight: 800; min-width: 20px; height: 20px; padding: 0 4px;
-      border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    }
-    .circle-id { font-size: 13px; font-weight: 900; color: #94a3b8; }
-    .circle-type { font-size: 8px; text-transform: uppercase; margin-top: 1px; color: #64748b; font-weight: 700; }
-
-    .circle-node.type-myid { background: radial-gradient(circle at 30% 30%, rgba(0, 210, 255, 0.35), rgba(88, 28, 135, 0.7)); border: 2.5px solid var(--c-myid); box-shadow: 0 0 20px rgba(0, 210, 255, 0.5); }
-    .circle-node.type-myid .circle-id { color: #fff; font-size: 15px; }
-    .circle-node.type-myid .circle-type { color: #7dd3fc; }
-    .circle-node.type-direct { background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.35), #06241b); border: 2.5px solid var(--c-direct); }
-    .circle-node.type-direct .circle-id { color: #d1fae5; }
-    .circle-node.type-direct .circle-type { color: #34d399; }
-    .circle-node.type-upline { background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.4), #0c1b3a); border: 2.5px solid var(--c-upline); }
-    .circle-node.type-upline .circle-id { color: #dbeafe; }
-    .circle-node.type-downline { background: radial-gradient(circle at 30% 30%, rgba(217, 70, 239, 0.38), #290b36); border: 2.5px solid var(--c-downline); }
-    .circle-node.type-downline .circle-id { color: #fae8ff; }
-    .circle-node.type-global { background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.35), #291c05); border: 2.5px solid var(--c-global); }
-    .circle-node.type-global .circle-id { color: #fef3c7; }
-    .circle-node.is-recycle { border-style: dashed; border-color: #a855f7; }
-    .circle-node.is-recycle .pos-tag { background: linear-gradient(90deg, var(--blue), var(--purple)); border-color: #e9d5ff; color: white; }
-
-    .bottom-nav {
-      position: fixed; bottom: 0; width: 100%; max-width: 430px;
-      background: rgba(10, 11, 28, 0.98);
-      border-top: 1px solid rgba(139, 92, 246, 0.3);
-      display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 40;
-    }
-    .nav-btn {
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 11.5px; color: var(--muted); background: none; border: none; cursor: pointer; padding: 2px 14px; text-decoration: none;
-    }
-    .nav-btn.active { color: #60a5fa; font-weight: 700; }
-
-    /* Modals */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(3, 3, 12, 0.85); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
-    }
-    .modal-card {
-      background: linear-gradient(155deg, #16183b, #0e1026);
-      border: 1px solid rgba(139, 92, 246, 0.55); border-radius: 22px;
-      padding: 22px 20px; width: 100%; max-width: 350px; text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
-    }
-    .modal-card h3 { color: #93c5fd; margin-bottom: 8px; font-size: 17px; }
-    .modal-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.55; white-space: pre-line; }
-
-    .notice-badge-icon {
-      width: 58px; height: 58px; border-radius: 18px; margin: 0 auto 14px;
-      background: linear-gradient(135deg, #00d2ff, #3b82f6, #8b5cf6);
-      display: flex; align-items: center; justify-content: center; color: #fff;
-      box-shadow: 0 0 24px rgba(0, 210, 255, 0.45);
-    }
-    .btn-telegram {
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      width: 100%; padding: 13px 16px; border-radius: 13px;
-      background: linear-gradient(135deg, #0088cc, #00b2ff);
-      color: #fff; font-size: 13.5px; font-weight: 800; text-decoration: none;
-      box-shadow: 0 8px 20px rgba(0, 136, 204, 0.45); margin-bottom: 10px;
-    }
-    .btn-close-soft {
-      width: 100%; padding: 10px; border-radius: 11px;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-
-    .btn-neon {
-      background: linear-gradient(135deg, var(--blue), var(--violet)); color: white; border: none;
-      padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .name-input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid rgba(99, 102, 241, 0.45); background: #090a1c; color: white; margin-bottom: 12px; font-size: 14px;
-    }
-    .toast {
-      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
-      background: linear-gradient(90deg, var(--blue), var(--violet));
-      color: white; font-weight: 700; padding: 8px 18px; border-radius: 20px;
-      font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 120; white-space: nowrap;
-    }
-    .toast.show { opacity: 1; }
+    .toast-pill.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-<div class="center-screen" id="loadingScreen">
-  <div style="text-align:center;">
-    <div class="spinner"></div>
-    <p style="font-size:13px; color:#94a3b8;">Loading CONNECT...</p>
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen" class="center-screen">
+    <div class="text-center">
+      <div class="spinner"></div>
+      <p class="text-xs text-purple-200/80 font-medium">Loading CONNECT...</p>
+    </div>
   </div>
-</div>
 
-<!-- Browser Download Gate -->
-<div class="center-screen" id="downloadGate" style="display:none;">
-  <div class="gate-card">
-    <div class="gate-icon">
-      <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
+  <!-- BROWSER DOWNLOAD GATE (Shown ONLY in Chrome/Browser, NOT inside Android App) -->
+  <div id="downloadGate" class="center-screen" style="display:none;">
+    <div class="vip-card w-full rounded-[24px] p-6 text-center">
+      <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-purple-600 to-amber-500 shadow-[0_0_24px_rgba(251,191,36,0.45)]">
+        <i class="fa-solid fa-download text-2xl text-white"></i>
+      </div>
+      <div id="gateUserId" class="inline-block mb-3 px-3.5 py-1 rounded-full text-xs font-extrabold vip-pill">
+        Account Ready
+      </div>
+      <h2 class="text-xl font-black text-white mb-2">Download CONNECT App</h2>
+      <p class="text-xs text-gray-300 leading-relaxed mb-5">
+        Your free registration is complete! All dashboard features, works, and earning tools are available inside the <b class="text-amber-300">CONNECT Android App</b>.
+      </p>
+      <a href="https://connect24hx.github.io/CONNECT/CONNECT.apk" download="CONNECT.apk" class="go-now-btn w-full py-3.5 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2 mb-3.5">
+        <i class="fa-solid fa-download"></i>
+        <span>Download CONNECT App (.apk)</span>
+      </a>
+      <button type="button" onclick="logout()" class="text-xs text-purple-300 underline font-semibold bg-transparent border-0 cursor-pointer">
+        Sign Out / Register Another Account
+      </button>
     </div>
-    <div class="gate-id-pill" id="gateUserId">Account Ready</div>
-    <h2>Download CONNECT App</h2>
-    <p>
-      Your free registration is complete! All dashboard features, network matrix, and earning tools are available exclusively inside the <b>CONNECT Android App</b>.
-    </p>
-    <a href="https://connect24hx.github.io/CONNECT/CONNECT.apk" download="CONNECT.apk" class="btn-download">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      <span>Download CONNECT App (.apk)</span>
-    </a>
-    <button class="gate-sub-btn" onclick="logout()">Sign Out / Register Another Account</button>
   </div>
-</div>
 
-<!-- FULL-SCREEN BEAUTIFUL APP UPDATE PAGE -->
-<div class="center-screen" id="updateScreen" style="display:none;">
-  <div class="gate-card">
-    <div class="gate-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4,#3b82f6); box-shadow:0 0 28px rgba(16,185,129,0.5);">
-      <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-        <path d="M12 19V5"/>
-        <polyline points="5 12 12 5 19 12"/>
+  <!-- V2 VIP DASHBOARD (100% Exact Design Preserved) -->
+  <div id="appShell" class="app-container px-3 pt-3" style="display:none;">
+
+    <!-- Top Header Waves -->
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWave" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.85" />
+          </linearGradient>
+          <linearGradient id="purpleWave" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.55" />
+            <stop offset="60%" stop-color="#9333ea" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.5" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+        <path d="M-10 100 C95 160, 220 135, 440 85" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.8" />
+        <path d="M-10 112 C120 165, 290 140, 440 105" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.7" />
       </svg>
     </div>
-    <div class="gate-id-pill" id="updateVerPill">Version 2.0 &bull; Update Required</div>
-    <h2>New Update Available!</h2>
-    <p style="margin-bottom:14px;">
-      আপনার CONNECT অ্যাপের নতুন আপডেট এসেছে। নতুন সব ফিচার ও নিরাপত্তা পেতে নিচের বাটনে চাপ দিয়ে আপডেট করুন:
-    </p>
 
-    <div class="upd-features">
-      <div class="upd-feat-item">
-        <span class="upd-dot">&#10003;</span>
-        <span>নতুন Microjobs ও Tasks পেজ (প্রতিদিন আয়)</span>
-      </div>
-      <div class="upd-feat-item">
-        <span class="upd-dot">&#10003;</span>
-        <span>অটো নোটিশ ও অফিশিয়াল টেলিগ্রাম সাপোর্ট</span>
-      </div>
-      <div class="upd-feat-item">
-        <span class="upd-dot">&#10003;</span>
-        <span>সুপার ফাস্ট স্পিড ও উন্নত সিকিউরিটি</span>
-      </div>
-    </div>
+    <!-- Top App Bar -->
+    <header class="relative z-10 flex items-center justify-between mb-3.5 px-1">
+      <div class="flex items-center gap-2.5">
+        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_14px_rgba(251,191,36,0.75)]">
+          <defs>
+            <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff5a8" />
+              <stop offset="45%" stop-color="#ffc114" />
+              <stop offset="100%" stop-color="#cc7700" />
+            </linearGradient>
+          </defs>
+          <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+          <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+        </svg>
 
-    <a id="updateApkBtn" href="#" class="btn-download">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
+        <h1 class="text-[28px] font-black italic tracking-wide connect-brand drop-shadow-[0_2px_10px_rgba(255,200,40,0.3)] leading-none">CONNECT</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openNoticeModal()" class="header-icon-btn relative w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer">
+          <i class="fa-solid fa-bell text-[17px]"></i>
+          <span class="absolute -top-1 -right-0.5 bg-red-600 text-white text-[10px] font-bold w-[17px] h-[17px] rounded-full flex items-center justify-center border border-red-300/60 shadow-[0_0_8px_rgba(239,68,68,0.85)]">1</span>
+        </button>
+
+        <button type="button" onclick="openAccountModal()" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer">
+          <i class="fa-solid fa-gear text-[17px]"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Row 1: Hero Profile & VIP Card -->
+    <section id="vipProfileCard" class="relative z-10 vip-card rounded-[20px] p-3 mb-3 overflow-hidden">
+      <svg viewBox="0 0 400 180" class="w-full h-full absolute inset-0 pointer-events-none z-0">
+        <defs>
+          <pattern id="luxDots" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#c084fc" opacity="0.14" />
+          </pattern>
+          <linearGradient id="wmWave" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.22" />
+            <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.05" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="180" fill="url(#luxDots)" />
+        <path d="M90 165 Q210 105 395 140" fill="none" stroke="url(#wmWave)" stroke-width="2" />
+        <path d="M110 180 Q240 125 400 160" fill="none" stroke="url(#wmWave)" stroke-width="1.5" />
+        <g transform="translate(205, 32) rotate(-8)" opacity="0.085">
+          <path d="M10 44 L4 16 L24 30 L42 6 L60 30 L80 16 L74 44 Z" fill="#fbbf24" />
+          <rect x="10" y="47" width="64" height="5" rx="2.5" fill="#c084fc" />
+          <circle cx="42" cy="3" r="3.5" fill="#fbbf24" />
+        </g>
+        <polygon points="345,10 365,22 365,46 345,58 325,46 325,22" fill="none" stroke="#a855f7" stroke-width="1.2" opacity="0.12" />
       </svg>
-      <span>Update Now (Download APK)</span>
-    </a>
-    <button id="updateLaterBtn" class="gate-sub-btn" style="display:none;" onclick="closeUpdateScreen()">Skip for now</button>
-  </div>
-</div>
 
-<div class="app" id="dashboardShell" style="display:none;">
-  <header class="header">
-    <div class="logo">
-      <div class="logo-icon">C</div>
-      <div class="logo-text">CONNECT</div>
-    </div>
-    <div class="header-actions">
-      <a href="admin.html" id="adminBtn" class="admin-pill" style="display:none;">Admin</a>
-      <button class="logout-btn" onclick="logout()">Logout</button>
-    </div>
-  </header>
+      <div class="relative z-10 flex items-start gap-2.5">
+        <div class="relative flex-shrink-0 w-[90px] pt-2 pb-2 flex flex-col items-center">
+          <svg viewBox="0 0 64 38" class="w-10 h-6 absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_2px_8px_rgba(255,204,25,0.85)]">
+            <defs>
+              <linearGradient id="vipCrown" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff6b3" />
+                <stop offset="55%" stop-color="#ffbf14" />
+                <stop offset="100%" stop-color="#b86b00" />
+              </linearGradient>
+            </defs>
+            <path d="M10 30 L5 10 L20 19 L32 4 L44 19 L59 10 L54 30 Z" fill="url(#vipCrown)" stroke="#fff3b0" stroke-width="1" />
+            <rect x="10" y="31" width="44" height="3.5" rx="1.5" fill="#e69100" />
+            <circle cx="5" cy="9" r="2.2" fill="#fff6b3" />
+            <circle cx="32" cy="3.5" r="2.5" fill="#fff6b3" />
+            <circle cx="59" cy="9" r="2.2" fill="#fff6b3" />
+          </svg>
 
-  <main class="dashboard">
-    <section class="hero-card">
-      <div class="hero-top">
-        <div class="user-profile">
-          <div class="cyber-avatar">
-            <div class="cyber-avatar-inner" id="avatarLetter">-</div>
-          </div>
-          <div class="acc-meta">
-            <span class="acc-tag">Account Name</span>
-            <div class="acc-name-wrap" onclick="openNameModal()">
-              <span class="acc-name" id="accName">Loading...</span>
-              <span class="edit-ico">Edit</span>
+          <div class="relative w-[80px] h-[80px] flex items-center justify-center">
+            <svg viewBox="0 0 110 100" class="w-[100px] h-[92px] absolute -inset-2.5 pointer-events-none">
+              <path d="M26 84 C8 68, 7 40, 20 22" fill="none" stroke="#f5b300" stroke-width="2" />
+              <ellipse cx="14" cy="72" rx="4.5" ry="2" transform="rotate(-35 14 72)" fill="#ffd23f" />
+              <ellipse cx="10" cy="61" rx="4.5" ry="2" transform="rotate(-20 10 61)" fill="#ffd23f" />
+              <ellipse cx="9" cy="49" rx="4.5" ry="2" transform="rotate(-5 9 49)" fill="#ffd23f" />
+              <ellipse cx="11" cy="37" rx="4.5" ry="2" transform="rotate(15 11 37)" fill="#ffd23f" />
+              <ellipse cx="16" cy="27" rx="4.5" ry="2" transform="rotate(35 16 27)" fill="#ffd23f" />
+
+              <path d="M84 84 C102 68, 103 40, 90 22" fill="none" stroke="#f5b300" stroke-width="2" />
+              <ellipse cx="96" cy="72" rx="4.5" ry="2" transform="rotate(35 96 72)" fill="#ffd23f" />
+              <ellipse cx="100" cy="61" rx="4.5" ry="2" transform="rotate(20 100 61)" fill="#ffd23f" />
+              <ellipse cx="101" cy="49" rx="4.5" ry="2" transform="rotate(5 101 49)" fill="#ffd23f" />
+              <ellipse cx="99" cy="37" rx="4.5" ry="2" transform="rotate(-15 99 37)" fill="#ffd23f" />
+              <ellipse cx="94" cy="27" rx="4.5" ry="2" transform="rotate(-35 94 27)" fill="#ffd23f" />
+            </svg>
+
+            <div class="w-[74px] h-[74px] rounded-full p-[3px] bg-gradient-to-b from-yellow-200 via-amber-400 to-amber-700 shadow-[0_0_20px_rgba(255,196,20,0.55)]">
+              <div class="w-full h-full rounded-full bg-[#090412] flex items-center justify-center relative">
+                <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_10px_rgba(251,191,36,0.75)]">
+                  <path d="M78 24 A34 34 0 1 0 78 76 L64 62 A17 17 0 1 1 64 38 Z" fill="url(#wingGold)" />
+                  <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+                </svg>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="hero-right">
-          <div class="myid-badge">
-            <span class="myid-label">MY ID</span>
-            <span class="myid-num" id="myIdText">#0</span>
+
+          <div class="vip-pill -mt-3.5 z-20 px-3.5 py-[2px] rounded-full text-[11px] font-black tracking-wider flex items-center gap-1">
+            <i class="fa-solid fa-star text-[9px]"></i>
+            <span>VIP</span>
           </div>
-          <span class="verify-pill unverified" id="verifyBadge">Unverified</span>
         </div>
-      </div>
 
-      <div class="hero-divider"></div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-1.5">
+            <div class="min-w-0">
+              <div class="flex items-center flex-wrap gap-1 mb-1.5 cursor-pointer" onclick="openNameModal()">
+                <span id="accName" class="text-[17px] font-extrabold tracking-wide text-white leading-none">Loading...</span>
+                <span class="verified-only gold-verified-tick w-[17px] h-[17px] rounded-full items-center justify-center text-[9.5px]">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="verified-only gold-verified-label text-[9px] font-bold px-1.5 py-[1px] rounded-full leading-tight">
+                  Verified
+                </span>
+              </div>
 
-      <div class="hero-bottom">
-        <div class="upline-pill">
-          <span>Upline ID:</span>
-          <b id="uplineIdText">#0</b>
-        </div>
-        <div class="ref-pill">
-          <span id="refLink">Loading...</span>
-          <button class="copy-btn" onclick="copyRef()">Copy</button>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-950/75 border border-purple-500/45 mb-1">
+                <span class="w-4 h-4 rounded-full bg-purple-400/25 flex items-center justify-center text-purple-300 text-[9px]">
+                  <i class="fa-solid fa-user"></i>
+                </span>
+                <span id="myIdText" class="text-[11.5px] font-bold text-gray-100">ID: 0</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 text-[11.5px] text-gray-200 font-medium mb-1 pl-0.5">
+                <i class="fa-solid fa-crown text-amber-400 text-[10px]"></i>
+                <span id="uplineIdText">Upline ID: 0</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end flex-shrink-0 text-right">
+              <p class="script-font text-[13.5px] leading-tight gold-text -rotate-6 drop-shadow-[0_2px_6px_rgba(255,190,25,0.45)]">
+                Dream Big...<br>Earn More...
+              </p>
+              <svg viewBox="0 0 90 12" class="w-16 h-2 -mt-0.5 -rotate-6 mb-1.5">
+                <path d="M5 10 Q45 2 85 5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+              </svg>
+
+              <button type="button" onclick="showToast('Verification Launching Soon!')" class="unverified-only verify-now-btn text-[10px] font-extrabold px-2.5 py-1 rounded-full items-center gap-1 cursor-pointer">
+                <i class="fa-solid fa-shield-halved text-[9px]"></i>
+                <span>Verify Now</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-[11px] text-gray-200 font-semibold mb-1 pl-0.5">
+            <i class="fa-solid fa-link text-gray-300 text-[10px]"></i>
+            <span>Referral Link:</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <div id="refLinkBox" class="ref-input-box flex-1 rounded-lg px-2.5 py-1.5 text-[10.5px] text-gray-200 truncate font-medium">
+              Loading...
+            </div>
+            <button type="button" onclick="copyRef()" class="copy-btn-purple w-8 h-8 rounded-lg flex items-center justify-center text-white flex-shrink-0 cursor-pointer">
+              <i class="fa-regular fa-copy text-sm"></i>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="income-card">
-      <div class="inc-top-row">
-        <div>
-          <span class="inc-label">Total Income</span>
-          <div class="inc-total">
-            <span id="totalIncome">0.00</span>
-            <span class="inc-usdt">USDT</span>
-          </div>
-        </div>
-        <div class="inc-right">
-          <span class="today-label">Today Income</span>
-          <span class="today-val" id="todayIncome">0.00 USDT</span>
-        </div>
-      </div>
-
-      <div class="locked-strip">
-        <div class="locked-left">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>Locked Income (Pending Verify)</span>
-        </div>
-        <span class="locked-val" id="lockedIncome">0.00 USDT</span>
-      </div>
-    </section>
-
-    <section class="pt-grid">
-      <div class="pt-card partners">
-        <svg class="pt-watermark" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+    <!-- Row 2: Total Income ($) & Today Earning ($) -->
+    <section class="relative z-10 grid grid-cols-12 gap-2.5 mb-3">
+      <div onclick="openWalletModal()" class="col-span-7 income-gold-card rounded-2xl p-2.5 flex items-center justify-between relative overflow-hidden cursor-pointer">
+        <svg viewBox="0 0 60 60" class="w-14 h-14 absolute -bottom-2 right-12 opacity-10 pointer-events-none">
+          <circle cx="30" cy="30" r="22" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 3" />
+          <circle cx="30" cy="30" r="15" fill="#fbbf24" />
+          <text x="30" y="36" text-anchor="middle" font-size="18" font-weight="900" fill="#1a1000">$</text>
         </svg>
-        <div class="pt-head">
-          <span class="pt-label">Partners</span>
-          <div class="pt-icon">
-            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+
+        <div class="flex items-center gap-2 z-10">
+          <svg viewBox="0 0 54 54" class="w-10 h-10 flex-shrink-0 drop-shadow-[0_3px_8px_rgba(255,190,20,0.6)]">
+            <defs>
+              <linearGradient id="walletBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe77a" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="13" r="8" fill="#fef08a" stroke="#d97706" stroke-width="1.5" />
+            <text x="24" y="16.5" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">$</text>
+            <path d="M8 17 L37 11 C40 10.5 42 12 42 15 L42 18 L8 18 Z" fill="#d97706" />
+            <rect x="6" y="16" width="38" height="28" rx="6" fill="url(#walletBody)" stroke="#fff3b0" stroke-width="1" />
+            <rect x="30" y="24" width="16" height="11" rx="4" fill="#fff3b0" stroke="#b45309" stroke-width="1.2" />
+            <circle cx="36.5" cy="29.5" r="2.3" fill="#78350f" />
+            <line x1="13" y1="26" x2="22" y2="26" stroke="#78350f" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+            <line x1="13" y1="31" x2="19" y2="31" stroke="#78350f" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+          </svg>
+
+          <div>
+            <p class="text-[12px] font-bold text-white leading-tight">Total Income</p>
+            <p id="totalIncome" class="text-[19px] font-extrabold gold-text tracking-tight leading-tight mt-0.5">$0.00</p>
           </div>
         </div>
-        <div class="pt-num" id="partnersCount">0</div>
-        <span class="pt-sub">Direct Referrals</span>
-      </div>
 
-      <div class="pt-card team">
-        <svg class="pt-watermark" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/>
+        <svg viewBox="0 0 65 55" class="w-14 h-12 flex-shrink-0 -mr-1 -mb-2 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]">
+          <defs>
+            <linearGradient id="barGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="100%" stop-color="#b45309" stop-opacity="0.4" />
+            </linearGradient>
+          </defs>
+          <rect x="8" y="38" width="7" height="16" rx="1.5" fill="url(#barGold)" />
+          <rect x="19" y="31" width="7" height="23" rx="1.5" fill="url(#barGold)" />
+          <rect x="30" y="23" width="7" height="31" rx="1.5" fill="url(#barGold)" />
+          <rect x="41" y="15" width="7" height="39" rx="1.5" fill="url(#barGold)" />
+          <path d="M6 34 Q24 28 48 6" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round" />
+          <polygon points="51,3 41,6 48,13" fill="#fef08a" />
         </svg>
-        <div class="pt-head">
-          <span class="pt-label">Total Team</span>
-          <div class="pt-icon">
-            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+      </div>
+
+      <div onclick="openWalletModal()" class="col-span-5 today-earning-card rounded-2xl p-2.5 flex flex-col justify-center cursor-pointer">
+        <div class="flex items-center gap-1.5 mb-1">
+          <i class="fa-regular fa-calendar-days text-purple-200 text-sm"></i>
+          <span class="text-[11.5px] font-semibold text-white">Today Earning</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span id="todayIncome" class="text-[16px] font-extrabold text-lime-400 tracking-tight">$0.00</span>
+          <i class="fa-solid fa-arrow-trend-up text-lime-400 text-sm"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Partners & Total Team -->
+    <section class="relative z-10 grid grid-cols-2 gap-2.5 mb-3">
+      <button type="button" onclick="openTeamModal()" class="partners-card rounded-2xl p-3 flex items-center justify-between relative overflow-hidden cursor-pointer text-left">
+        <svg viewBox="0 0 80 60" class="w-16 h-12 absolute right-5 -bottom-1 opacity-10 pointer-events-none">
+          <circle cx="26" cy="18" r="9" fill="#c084fc" />
+          <path d="M10 54 C10 38, 42 38, 42 54 Z" fill="#c084fc" />
+          <circle cx="54" cy="20" r="8" fill="#e9d5ff" />
+          <path d="M40 54 C40 40, 68 40, 68 54 Z" fill="#e9d5ff" />
+        </svg>
+
+        <div class="flex items-center gap-2.5 z-10">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300 text-lg shadow-[0_0_12px_rgba(168,85,247,0.4)]">
+            <i class="fa-solid fa-handshake"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-purple-200 font-medium leading-tight">Partners</p>
+            <p id="partnersCount" class="text-[19px] font-extrabold text-white leading-tight mt-0.5">0</p>
           </div>
         </div>
-        <div class="pt-num" id="teamCount">0</div>
-        <span class="pt-sub">All Network</span>
+
+        <span class="w-6 h-6 rounded-full bg-purple-600/80 flex items-center justify-center text-white text-[10px] z-10 border border-purple-400/50">
+          <i class="fa-solid fa-chevron-right"></i>
+        </span>
+      </button>
+
+      <button type="button" onclick="openTeamModal()" class="total-team-card rounded-2xl p-3 flex items-center justify-between relative overflow-hidden cursor-pointer text-left">
+        <svg viewBox="0 0 80 60" class="w-16 h-12 absolute right-5 -bottom-1 opacity-10 pointer-events-none">
+          <circle cx="40" cy="14" r="6" fill="#4ade80" />
+          <circle cx="18" cy="46" r="6" fill="#4ade80" />
+          <circle cx="40" cy="46" r="6" fill="#4ade80" />
+          <circle cx="62" cy="46" r="6" fill="#4ade80" />
+          <path d="M40 20 L40 32 M40 32 L18 40 M40 32 L62 40 M40 32 L40 40" stroke="#4ade80" stroke-width="2.5" fill="none" />
+        </svg>
+
+        <div class="flex items-center gap-2.5 z-10">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-lg shadow-[0_0_12px_rgba(34,197,94,0.4)]">
+            <i class="fa-solid fa-sitemap"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-emerald-200 font-medium leading-tight">Total Team</p>
+            <p id="teamCount" class="text-[19px] font-extrabold text-green-400 leading-tight mt-0.5">0</p>
+          </div>
+        </div>
+
+        <span class="w-6 h-6 rounded-full bg-emerald-600/80 flex items-center justify-center text-white text-[10px] z-10 border border-emerald-400/50">
+          <i class="fa-solid fa-chevron-right"></i>
+        </span>
+      </button>
+    </section>
+
+    <!-- Row 4: 4 Income Stat Cards ($) -->
+    <section class="relative z-10 grid grid-cols-4 gap-2 mb-3">
+      <div class="card-team rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
+        <i class="fa-solid fa-users text-sky-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(56,189,248,0.65)]"></i>
+        <p class="text-[10px] font-semibold text-white leading-tight mb-1">Team Income</p>
+        <p id="statTeamIncome" class="text-[13px] font-extrabold text-sky-400">$0.00</p>
+      </div>
+
+      <div class="card-pool rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
+        <i class="fa-solid fa-globe text-purple-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(192,132,252,0.65)]"></i>
+        <p class="text-[10px] font-semibold text-white leading-tight mb-1">Global Pool<br>Income</p>
+        <p id="statPoolIncome" class="text-[13px] font-extrabold text-fuchsia-400">$0.00</p>
+      </div>
+
+      <div class="card-sell rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
+        <i class="fa-solid fa-cart-shopping text-green-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(74,222,128,0.65)]"></i>
+        <p class="text-[10px] font-semibold text-white leading-tight mb-1">Product Sell<br>Income</p>
+        <p id="statSellIncome" class="text-[13px] font-extrabold text-green-400">$0.00</p>
+      </div>
+
+      <div class="card-task rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
+        <i class="fa-solid fa-clipboard-list text-amber-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]"></i>
+        <p class="text-[10px] font-semibold text-white leading-tight mb-1">Task Income</p>
+        <p id="statTaskIncome" class="text-[13px] font-extrabold text-amber-400">$0.00</p>
       </div>
     </section>
 
-    <section class="program-box">
-      <div class="prog-header">
-        <div class="prog-title">CONNECT Program</div>
-        <div class="cycle-badge">Recycle: <span id="cycleCount">0</span></div>
+    <!-- Row 5: Works / Job Options Banner -->
+    <section class="relative z-10 works-banner rounded-2xl px-3 py-2.5 mb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center">
+          <i class="fa-solid fa-briefcase text-3xl text-purple-400 drop-shadow-[0_0_10px_rgba(168,85,247,0.75)]"></i>
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-[15px] font-bold text-white leading-tight">Works / Job Options</h2>
+          <p class="text-[9.5px] text-gray-200 font-medium truncate mt-0.5">Do Jobs • Post Job • Sell Product • View Orders</p>
+        </div>
       </div>
 
-      <div class="legend">
-        <div class="leg-item"><span class="leg-dot" style="background:var(--c-myid)"></span>My ID</div>
-        <div class="leg-item"><span class="leg-dot" style="background:var(--c-direct)"></span>Direct Refer</div>
-        <div class="leg-item"><span class="leg-dot" style="background:var(--c-upline)"></span>Upline</div>
-        <div class="leg-item"><span class="leg-dot" style="background:var(--c-downline)"></span>Downline</div>
-        <div class="leg-item"><span class="leg-dot" style="background:var(--c-global)"></span>Global</div>
-      </div>
-
-      <div class="pyramid" id="pyramidGrid"></div>
+      <button type="button" onclick="showToast('Works & Microjobs Launching Soon!')" class="go-now-btn flex-shrink-0 text-[11px] font-extrabold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1 cursor-pointer">
+        <span>Go Now</span>
+        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      </button>
     </section>
-  </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active">
-      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      <span>Dashboard</span>
-    </button>
-    <a href="tasks.html" class="nav-btn">
-      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      <span>Tasks</span>
-    </a>
-    <a href="about.html" class="nav-btn">
-      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-      <span>About Us</span>
-    </a>
-  </nav>
-</div>
+    <!-- Row 6: Grow Your Team Banner -->
+    <section class="relative z-10 grow-banner rounded-2xl px-3 py-2 mb-3 flex items-center justify-between overflow-hidden">
+      <svg viewBox="0 0 130 80" class="w-28 h-20 absolute right-0 bottom-0 pointer-events-none">
+        <defs>
+          <linearGradient id="bigArrow" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0.95" />
+          </linearGradient>
+        </defs>
+        <path d="M15 72 Q65 45 98 16 L88 10 L118 4 L112 34 L104 24 Q72 56 28 78 Z" fill="url(#bigArrow)" />
+        <g fill="#0b0602" opacity="0.9">
+          <circle cx="46" cy="56" r="4" /><path d="M38 80 L41 62 L51 62 L54 80 Z" /><path d="M41 62 L35 48 M51 62 L57 49" stroke="#0b0602" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="65" cy="52" r="4.5" /><path d="M56 80 L59 58 L71 58 L74 80 Z" /><path d="M59 58 L53 42 M71 58 L77 42" stroke="#0b0602" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="85" cy="55" r="4" /><path d="M77 80 L80 61 L90 61 L93 80 Z" /><path d="M80 61 L75 46 M90 61 L96 47" stroke="#0b0602" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="104" cy="57" r="4" /><path d="M96 80 L99 63 L109 63 L112 80 Z" /><path d="M99 63 L95 49 M109 63 L115 50" stroke="#0b0602" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+      </svg>
 
-<!-- Circle Modal -->
-<div class="modal-bg" id="modalBg" onclick="closeModal()">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <h3 id="modalTitle">Circle #1</h3>
-    <p id="modalDesc">Details</p>
-    <button class="btn-neon" style="width:100%;" onclick="closeModal()">Close</button>
+      <svg viewBox="0 0 90 80" class="w-16 h-14 flex-shrink-0 drop-shadow-[0_0_12px_rgba(255,204,25,0.65)] z-10">
+        <path d="M22 62 C10 52, 9 32, 19 18" fill="none" stroke="#d97706" stroke-width="2" />
+        <ellipse cx="14" cy="52" rx="3.5" ry="1.8" transform="rotate(-30 14 52)" fill="#fbbf24" opacity="0.7" />
+        <ellipse cx="12" cy="40" rx="3.5" ry="1.8" transform="rotate(-15 12 40)" fill="#fbbf24" opacity="0.7" />
+        <ellipse cx="14" cy="28" rx="3.5" ry="1.8" transform="rotate(20 14 28)" fill="#fbbf24" opacity="0.7" />
+        <path d="M68 62 C80 52, 81 32, 71 18" fill="none" stroke="#d97706" stroke-width="2" />
+        <ellipse cx="76" cy="52" rx="3.5" ry="1.8" transform="rotate(30 76 52)" fill="#fbbf24" opacity="0.7" />
+        <ellipse cx="78" cy="40" rx="3.5" ry="1.8" transform="rotate(15 78 40)" fill="#fbbf24" opacity="0.7" />
+        <ellipse cx="76" cy="28" rx="3.5" ry="1.8" transform="rotate(-20 76 28)" fill="#fbbf24" opacity="0.7" />
+        <path d="M28 18 L62 18 L57 44 C55 51, 35 51, 33 44 Z" fill="url(#vipCrown)" />
+        <path d="M28 22 C19 22, 19 37, 29 37" fill="none" stroke="#fbbf24" stroke-width="3" />
+        <path d="M62 22 C71 22, 71 37, 61 37" fill="none" stroke="#fbbf24" stroke-width="3" />
+        <polygon points="45,25 47,30 52,30 48,33 50,38 45,35 40,38 42,33 38,30 43,30" fill="#fff3b0" opacity="0.85" />
+        <rect x="42" y="48" width="6" height="10" fill="#d97706" />
+        <path d="M32 64 L58 64 L55 58 L35 58 Z" fill="url(#vipCrown)" />
+      </svg>
+
+      <div class="flex-1 pl-1 z-10 pr-12">
+        <h3 class="text-[17px] font-extrabold italic text-white leading-tight">Grow Your Team</h3>
+        <h4 class="text-[16px] font-extrabold italic gold-text leading-tight">Earn More Together!</h4>
+      </div>
+    </section>
+
+    <!-- Row 7: Notice & Support/Channel -->
+    <section class="relative z-10 space-y-2.5 mb-2">
+      <div onclick="openNoticeModal()" class="notice-bar rounded-xl px-3 py-2 flex items-center gap-2.5 cursor-pointer">
+        <span class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-xs flex-shrink-0">
+          <i class="fa-solid fa-bullhorn"></i>
+        </span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] text-gray-100 font-medium truncate">
+            <span class="text-amber-300 font-bold">Notice:</span> Build your free team now! Microjobs &amp; Verify launching soon.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="https://t.me/connect_official_24h" target="_blank" rel="noopener noreferrer" class="support-mini-card rounded-xl px-3 py-2 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-300 text-sm">
+              <i class="fa-solid fa-headset"></i>
+            </span>
+            <div class="leading-tight">
+              <p class="text-[11.5px] font-bold text-white">Live Support</p>
+              <p class="text-[9.5px] text-purple-200/80">24/7 Help Center</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-[10px] text-purple-300"></i>
+        </a>
+
+        <a href="https://t.me/connect_official_24h" target="_blank" rel="noopener noreferrer" class="channel-mini-card rounded-xl px-3 py-2 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-300 text-sm">
+              <i class="fa-brands fa-telegram"></i>
+            </span>
+            <div class="leading-tight">
+              <p class="text-[11.5px] font-bold text-white">Official Group</p>
+              <p class="text-[9.5px] text-amber-200/80">Join Updates</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-[10px] text-amber-300"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[72px] px-2 flex items-center justify-around z-50">
+      <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="nav-active-pill flex flex-col items-center justify-center w-[76px] h-[58px] rounded-2xl text-white cursor-pointer">
+        <i class="fa-solid fa-house text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-semibold">Dashboard</span>
+      </button>
+
+      <button type="button" onclick="showToast('Works & Microjobs Launching Soon!')" class="flex flex-col items-center justify-center w-16 h-full text-gray-200 cursor-pointer bg-transparent border-0">
+        <i class="fa-solid fa-briefcase text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Works</span>
+      </button>
+
+      <button type="button" onclick="openTeamModal()" class="flex flex-col items-center justify-center w-16 h-full text-gray-200 cursor-pointer bg-transparent border-0">
+        <i class="fa-solid fa-users text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Team</span>
+      </button>
+
+      <button type="button" onclick="openWalletModal()" class="flex flex-col items-center justify-center w-16 h-full text-gray-200 cursor-pointer bg-transparent border-0">
+        <i class="fa-solid fa-wallet text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Wallet</span>
+      </button>
+
+      <button type="button" onclick="openAccountModal()" class="flex flex-col items-center justify-center w-16 h-full text-gray-200 cursor-pointer bg-transparent border-0">
+        <i class="fa-solid fa-user text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Account</span>
+      </button>
+    </nav>
+
   </div>
-</div>
 
-<!-- Edit Name Modal -->
-<div class="modal-bg" id="nameModalBg" onclick="closeNameModal()">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <h3>Change Account Name</h3>
-    <p>আপনার অ্যাকাউন্টের নাম লিখুন:</p>
-    <input type="text" id="nameInput" class="name-input" placeholder="Enter your name..." />
-    <div style="display:flex; gap:8px;">
-      <button class="btn-neon" style="flex:1; background:#1e1b4b;" onclick="closeNameModal()">Cancel</button>
-      <button class="btn-neon" style="flex:1;" onclick="saveName()">Save</button>
+  <!-- NATIVE VIP MODALS -->
+  <!-- 1. Wallet Modal (Shows Unlocked + Locked Income) -->
+  <div id="walletModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
+    <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
+      <h3 class="text-lg font-extrabold gold-text mb-3">CONNECT Wallet</h3>
+      <div class="space-y-2.5 text-left mb-4">
+        <div class="flex justify-between items-center bg-black/40 border border-amber-500/30 rounded-xl px-3.5 py-2.5">
+          <span class="text-xs text-gray-300">Available (Unlocked)</span>
+          <span id="modalUnlocked" class="text-sm font-extrabold text-amber-300">$0.00</span>
+        </div>
+        <div class="flex justify-between items-center bg-black/40 border border-purple-500/30 rounded-xl px-3.5 py-2.5">
+          <span class="text-xs text-gray-300"><i class="fa-solid fa-lock text-amber-400 mr-1"></i> Locked (Pending Verify)</span>
+          <span id="modalLocked" class="text-sm font-extrabold text-purple-300">$0.00</span>
+        </div>
+        <div class="flex justify-between items-center bg-black/40 border border-emerald-500/30 rounded-xl px-3.5 py-2.5">
+          <span class="text-xs text-gray-300">Today Earning</span>
+          <span id="modalToday" class="text-sm font-extrabold text-lime-400">$0.00</span>
+        </div>
+      </div>
+      <button type="button" onclick="showToast('Withdraw Launching with Full System!')" class="go-now-btn w-full py-2.5 rounded-xl text-xs font-extrabold mb-2 cursor-pointer">
+        Withdraw (Coming Soon)
+      </button>
+      <button type="button" onclick="closeModals()" class="w-full py-2 rounded-xl text-xs font-semibold text-gray-300 bg-white/5 border border-white/10 cursor-pointer">
+        Close
+      </button>
     </div>
   </div>
-</div>
 
-<!-- Auto Notice + Telegram Group Modal -->
-<div class="modal-bg" id="noticeModalBg" onclick="closeNoticeModal()">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <div class="notice-badge-icon">
-      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-      </svg>
+  <!-- 2. Team & Program Modal -->
+  <div id="teamModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
+    <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
+      <h3 class="text-lg font-extrabold text-purple-200 mb-3">Network &amp; Team</h3>
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <div class="bg-black/40 border border-purple-500/30 rounded-xl p-2.5">
+          <p class="text-[10px] text-gray-400">Partners</p>
+          <p id="modalPartners" class="text-lg font-extrabold text-white">0</p>
+        </div>
+        <div class="bg-black/40 border border-emerald-500/30 rounded-xl p-2.5">
+          <p class="text-[10px] text-gray-400">Total Team</p>
+          <p id="modalTeam" class="text-lg font-extrabold text-green-400">0</p>
+        </div>
+        <div class="bg-black/40 border border-amber-500/30 rounded-xl p-2.5">
+          <p class="text-[10px] text-gray-400">Cycles</p>
+          <p id="modalCycles" class="text-lg font-extrabold text-amber-300">0</p>
+        </div>
+      </div>
+      <button type="button" onclick="copyRef()" class="copy-btn-purple w-full py-2.5 rounded-xl text-xs font-bold text-white mb-2 cursor-pointer">
+        <i class="fa-regular fa-copy mr-1"></i> Copy Referral Link
+      </button>
+      <button type="button" onclick="closeModals()" class="w-full py-2 rounded-xl text-xs font-semibold text-gray-300 bg-white/5 border border-white/10 cursor-pointer">
+        Close
+      </button>
     </div>
-    <h3 id="noticeTitle">Important Notice</h3>
-    <p id="noticeMessage">আমাদের অফিশিয়াল টেলিগ্রাম গ্রুপে জয়েন করুন!</p>
-    <a id="noticeTgBtn" href="https://t.me" class="btn-telegram">
-      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-      </svg>
-      <span>Join Telegram Group</span>
-    </a>
-    <button class="btn-close-soft" onclick="closeNoticeModal()">বুঝেছি / Close</button>
   </div>
-</div>
 
-<div class="toast" id="toast">Done!</div>
+  <!-- 3. Account & Settings Modal -->
+  <div id="accountModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
+    <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
+      <h3 class="text-lg font-extrabold text-white mb-1" id="modalAccName">Account</h3>
+      <p class="text-xs text-amber-300 mb-4" id="modalAccMeta">ID: 0 &bull; Unverified</p>
+      <div class="space-y-2">
+        <button type="button" onclick="openNameModal()" class="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-purple-600/40 border border-purple-400/50 cursor-pointer">
+          <i class="fa-solid fa-pen mr-1"></i> Edit Account Name
+        </button>
+        <a href="about.html" class="block w-full py-2.5 rounded-xl text-xs font-bold text-amber-200 bg-amber-500/15 border border-amber-400/40">
+          <i class="fa-solid fa-circle-info mr-1"></i> About CONNECT &amp; Rewards
+        </a>
+        <button type="button" onclick="logout()" class="w-full py-2.5 rounded-xl text-xs font-bold text-red-300 bg-red-500/15 border border-red-400/35 cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+        </button>
+        <button type="button" onclick="closeModals()" class="w-full py-2 rounded-xl text-xs font-semibold text-gray-400 bg-white/5 cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
 
-<script>
-  document.addEventListener('contextmenu', e => e.preventDefault());
-  document.addEventListener('keydown', e => {
-    if (e.key === 'F12' || (e.ctrlKey && ['u', 'U', 's', 'S', 'c', 'C'].includes(e.key))) {
-      e.preventDefault();
-    }
-  });
+  <!-- 4. Edit Name Modal -->
+  <div id="nameModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[120]" onclick="closeModals()">
+    <div class="vip-card w-full max-w-[340px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
+      <h3 class="text-base font-extrabold text-amber-300 mb-2">Edit Account Name</h3>
+      <input type="text" id="nameInput" class="w-full rounded-xl px-3 py-2.5 text-sm text-white bg-black/60 border border-purple-500/50 outline-none mb-3" placeholder="Enter your name..." />
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModals()" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-gray-300 bg-white/10 cursor-pointer">Cancel</button>
+        <button type="button" onclick="saveName()" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold go-now-btn cursor-pointer">Save</button>
+      </div>
+    </div>
+  </div>
 
-  const rows = [[1], [2, 3], [4, 5, 6], [7, 8, 9, 10]];
-  const typeNames = { myid: "My ID", direct: "Direct", upline: "Upline", downline: "Downline", global: "Global" };
-  const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
-  const CACHE_KEY = "connect_cached_profile_v1";
-  let currentProfile = null;
-  let copyValue = '';
+  <!-- 5. Notice Modal -->
+  <div id="noticeModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
+    <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
+      <h3 class="text-base font-extrabold text-amber-300 mb-2"><i class="fa-solid fa-bullhorn mr-1"></i> Official Notice</h3>
+      <p class="text-xs text-gray-200 leading-relaxed mb-4">
+        Welcome to CONNECT! Build your free team early and join our official Telegram group for upcoming Microjobs, Verification, and meeting updates.
+      </p>
+      <button type="button" onclick="closeModals()" class="go-now-btn w-full py-2.5 rounded-xl text-xs font-extrabold cursor-pointer">Got It</button>
+    </div>
+  </div>
 
-  function getAppVersion() {
-    try {
-      if (window.ConnectApp && typeof window.ConnectApp.getAppVersion === 'function') {
-        return Number(window.ConnectApp.getAppVersion()) || 1;
-      }
-    } catch (e) {}
-    return 1;
-  }
+  <div id="toast" class="toast-pill">Done!</div>
 
-  function getDeviceId() {
-    try {
-      if (window.ConnectApp && typeof window.ConnectApp.getDeviceId === 'function') {
-        return window.ConnectApp.getDeviceId() || '';
-      }
-    } catch (e) {}
-    return '';
-  }
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('gesturestart', e => e.preventDefault());
+    document.addEventListener('gesturechange', e => e.preventDefault());
+    document.addEventListener('gestureend', e => e.preventDefault());
 
-  if (isAndroidApp) {
-    try {
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
-      if (cached && cached.id) {
-        currentProfile = cached;
-        document.getElementById('loadingScreen').style.display = 'none';
-        document.getElementById('dashboardShell').style.display = 'block';
-        renderDashboard();
-      }
-    } catch (e) {}
-  }
+    const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
+    const CACHE_KEY = "connect_cached_profile_v1";
+    let currentProfile = null;
+    let copyValue = "";
 
-  async function initDashboard() {
-    if (!sb) return;
-
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) {
-      localStorage.removeItem(CACHE_KEY);
-      window.location.href = 'login.html' + window.location.search;
-      return;
-    }
-
-    const { data, error } = await sb
-      .from('profiles')
-      .select('*')
-      .eq('auth_id', session.user.id)
-      .single();
-
-    document.getElementById('loadingScreen').style.display = 'none';
-
-    if (error || !data) {
-      document.getElementById('dashboardShell').style.display = 'none';
-      document.getElementById('downloadGate').style.display = 'flex';
-      return;
-    }
-
-    currentProfile = data;
-
-    if (!isAndroidApp) {
-      localStorage.removeItem(CACHE_KEY);
-      document.getElementById('gateUserId').innerText = `MY ID #${data.id} • ${data.full_name}`;
-      document.getElementById('downloadGate').style.display = 'flex';
-      return;
-    }
-
-    const devId = getDeviceId();
-    if (devId && !data.device_id) {
-      sb.rpc('bind_device_id', { p_device_id: devId });
-    }
-
-    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-    document.getElementById('dashboardShell').style.display = 'block';
-    renderDashboard();
-    checkAppSettings();
-  }
-
-  async function checkAppSettings() {
-    const { data: s } = await sb.from('app_settings').select('*').eq('id', 1).single();
-    if (!s) return;
-
-    const myVer = getAppVersion();
-    if (s.latest_version && myVer < s.latest_version) {
-      document.getElementById('dashboardShell').style.display = 'none';
-      document.getElementById('updateScreen').style.display = 'flex';
-
-      let apkLink = s.apk_url || 'https://connect24hx.github.io/CONNECT/CONNECT.apk';
-      if (!apkLink.includes('telegram')) {
-        apkLink += (apkLink.includes('?') ? '&' : '?') + 'telegram=1';
-      }
-      document.getElementById('updateApkBtn').href = apkLink;
-      document.getElementById('updateVerPill').innerText = `Version ${s.latest_version}.0 • Update Required`;
-      document.getElementById('updateLaterBtn').style.display = s.force_update ? 'none' : 'inline-block';
-      return;
-    }
-
-    if (s.notice_active && !sessionStorage.getItem('connect_notice_seen')) {
-      document.getElementById('noticeTitle').innerText = s.notice_title || 'Important Notice';
-      document.getElementById('noticeMessage').innerText = s.notice_message || '';
-      const tgBtn = document.getElementById('noticeTgBtn');
-      if (s.telegram_url) {
-        tgBtn.href = s.telegram_url;
-        tgBtn.style.display = 'flex';
+    function setAccountVerified(isVerified) {
+      const card = document.getElementById('vipProfileCard');
+      if (isVerified) {
+        card.classList.add('is-verified');
       } else {
-        tgBtn.style.display = 'none';
+        card.classList.remove('is-verified');
       }
-      document.getElementById('noticeModalBg').style.display = 'flex';
-    }
-  }
-
-  function closeUpdateScreen() {
-    document.getElementById('updateScreen').style.display = 'none';
-    document.getElementById('dashboardShell').style.display = 'block';
-  }
-
-  function closeNoticeModal() {
-    sessionStorage.setItem('connect_notice_seen', '1');
-    document.getElementById('noticeModalBg').style.display = 'none';
-  }
-
-  function renderDashboard() {
-    const p = currentProfile;
-    document.getElementById('adminBtn').style.display = (p.id === 1) ? 'inline-flex' : 'none';
-    document.getElementById('accName').innerText = p.full_name;
-    document.getElementById('avatarLetter').innerText = p.full_name.charAt(0).toUpperCase();
-    document.getElementById('myIdText').innerText = `#${p.id}`;
-    document.getElementById('uplineIdText').innerText = `#${p.upline_id || 0}`;
-
-    const badge = document.getElementById('verifyBadge');
-    if (p.is_verified) {
-      badge.className = 'verify-pill verified';
-      badge.innerText = 'Verified';
-    } else {
-      badge.className = 'verify-pill unverified';
-      badge.innerText = 'Unverified';
     }
 
-    const refUrl = `https://connect24hx.github.io/CONNECT/login.html?ref=${p.id}`;
-    document.getElementById('refLink').innerText = refUrl;
-    copyValue = refUrl;
-
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const todayVal = p.last_income_date === todayStr ? Number(p.today_income || 0) : 0;
-
-    document.getElementById('totalIncome').innerText = Number(p.total_income || 0).toFixed(2);
-    document.getElementById('todayIncome').innerText = `${todayVal.toFixed(2)} USDT`;
-    document.getElementById('lockedIncome').innerText = `${Number(p.locked_income || 0).toFixed(2)} USDT`;
-    document.getElementById('partnersCount').innerText = p.partners_count || 0;
-    document.getElementById('teamCount').innerText = p.team_count || 0;
-    document.getElementById('cycleCount').innerText = p.cycles_count || 0;
-
-    renderPyramid(p.id, p.slots || {});
-  }
-
-  function renderPyramid(myId, slots) {
-    const grid = document.getElementById('pyramidGrid');
-    grid.innerHTML = '';
-
-    rows.forEach(row => {
-      const rowDiv = document.createElement('div');
-      rowDiv.className = 'p-row';
-
-      row.forEach(pos => {
-        const isMyId = pos === 1;
-        const data = isMyId ? { memberId: myId, type: 'myid' } : slots[pos.toString()];
-        const isRecycle = pos === 10;
-
-        const circle = document.createElement('div');
-        circle.className = 'circle-node';
-        if (data) circle.classList.add('type-' + data.type);
-        if (isRecycle) circle.classList.add('is-recycle');
-
-        circle.onclick = () => openSlotModal(pos, data);
-
-        const posLabel = isRecycle ? '♻️10' : pos;
-        const innerId = data ? `#${data.memberId}` : (isRecycle ? '♻️' : '+');
-        const innerType = data ? (typeNames[data.type] || 'Member') : (isRecycle ? 'Recycle' : 'Empty');
-
-        circle.innerHTML = `
-          <span class="pos-tag">${posLabel}</span>
-          <span class="circle-id">${innerId}</span>
-          <span class="circle-type">${innerType}</span>
-        `;
-        rowDiv.appendChild(circle);
-      });
-
-      grid.appendChild(rowDiv);
-    });
-  }
-
-  function openSlotModal(pos, data) {
-    const title = document.getElementById('modalTitle');
-    const desc = document.getElementById('modalDesc');
-    if (pos === 1 && currentProfile) {
-      title.innerText = 'Circle #1 (My ID)';
-      desc.innerText = `MY ID: #${currentProfile.id} • ${currentProfile.full_name}`;
-    } else if (data) {
-      title.innerText = `Circle #${pos} — Member #${data.memberId}`;
-      desc.innerText = `Member ID #${data.memberId} (${typeNames[data.type] || 'Member'})`;
-    } else {
-      title.innerText = pos === 10 ? 'Circle #10 (Recycle)' : `Circle #${pos}`;
-      desc.innerText = 'এই বৃত্তটি এখনো খালি আছে। আপনার রেফার লিংক শেয়ার করে টিম গড়ে তুলুন!';
+    // Instant 0.1s Native-feel Cache inside Android App
+    if (isAndroidApp) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+        if (cached && cached.id) {
+          currentProfile = cached;
+          document.getElementById('loadingScreen').style.display = 'none';
+          document.getElementById('appShell').style.display = 'block';
+          renderDashboard();
+        }
+      } catch (e) {}
     }
-    document.getElementById('modalBg').style.display = 'flex';
-  }
 
-  function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
+    async function initDashboard() {
+      if (!sb) return;
 
-  function openNameModal() {
-    if (!currentProfile) return;
-    document.getElementById('nameInput').value = currentProfile.full_name;
-    document.getElementById('nameModalBg').style.display = 'flex';
-  }
-  function closeNameModal() { document.getElementById('nameModalBg').style.display = 'none'; }
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        localStorage.removeItem(CACHE_KEY);
+        window.location.href = 'login.html' + window.location.search;
+        return;
+      }
 
-  async function saveName() {
-    const val = document.getElementById('nameInput').value.trim();
-    if (!val || !sb) return closeNameModal();
+      const { data, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('auth_id', session.user.id)
+        .single();
 
-    const { error } = await sb.rpc('update_my_name', { new_name: val });
-    if (error) {
-      showToast('Error updating name');
-    } else {
-      currentProfile.full_name = val;
-      localStorage.setItem(CACHE_KEY, JSON.stringify(currentProfile));
+      document.getElementById('loadingScreen').style.display = 'none';
+
+      if (error || !data) {
+        document.getElementById('appShell').style.display = 'none';
+        document.getElementById('downloadGate').style.display = 'flex';
+        return;
+      }
+
+      currentProfile = data;
+
+      if (!isAndroidApp) {
+        localStorage.removeItem(CACHE_KEY);
+        document.getElementById('gateUserId').innerText = `MY ID #${data.id} • ${data.full_name}`;
+        document.getElementById('downloadGate').style.display = 'flex';
+        return;
+      }
+
+      localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+      document.getElementById('appShell').style.display = 'block';
       renderDashboard();
-      showToast('Account Name Updated!');
     }
-    closeNameModal();
-  }
 
-  function copyRef() {
-    if (!copyValue) return;
-    navigator.clipboard?.writeText(copyValue);
-    showToast('Referral Link Copied!');
-  }
+    function renderDashboard() {
+      const p = currentProfile;
+      document.getElementById('accName').innerText = p.full_name || 'Member';
+      document.getElementById('myIdText').innerText = `ID: ${p.id}`;
+      document.getElementById('uplineIdText').innerText = `Upline ID: ${p.upline_id || 0}`;
+      setAccountVerified(Boolean(p.is_verified));
 
-  async function logout() {
-    localStorage.removeItem(CACHE_KEY);
-    if (sb) await sb.auth.signOut();
-    window.location.href = 'login.html';
-  }
+      const refUrl = `https://connect24hx.github.io/CONNECT/login.html?ref=${p.id}`;
+      document.getElementById('refLinkBox').innerText = refUrl;
+      copyValue = refUrl;
 
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.innerText = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2300);
-  }
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayVal = p.last_income_date === todayStr ? Number(p.today_income || 0) : 0;
+      const totalVal = Number(p.total_income || 0);
+      const lockedVal = Number(p.locked_income || 0);
 
-  initDashboard();
-</script>
+      document.getElementById('totalIncome').innerText = `$${totalVal.toFixed(2)}`;
+      document.getElementById('todayIncome').innerText = `$${todayVal.toFixed(2)}`;
+      document.getElementById('partnersCount').innerText = p.partners_count || 0;
+      document.getElementById('teamCount').innerText = p.team_count || 0;
+
+      document.getElementById('statTeamIncome').innerText = `$${Number(p.team_income || 0).toFixed(2)}`;
+      document.getElementById('statPoolIncome').innerText = `$${Number(p.pool_income || 0).toFixed(2)}`;
+      document.getElementById('statSellIncome').innerText = `$${Number(p.sell_income || 0).toFixed(2)}`;
+      document.getElementById('statTaskIncome').innerText = `$${Number(p.task_income || 0).toFixed(2)}`;
+
+      // Sync Modal Values
+      document.getElementById('modalUnlocked').innerText = `$${totalVal.toFixed(2)}`;
+      document.getElementById('modalLocked').innerText = `$${lockedVal.toFixed(2)}`;
+      document.getElementById('modalToday').innerText = `$${todayVal.toFixed(2)}`;
+      document.getElementById('modalPartners').innerText = p.partners_count || 0;
+      document.getElementById('modalTeam').innerText = p.team_count || 0;
+      document.getElementById('modalCycles').innerText = p.cycles_count || 0;
+      document.getElementById('modalAccName').innerText = p.full_name || 'Member';
+      document.getElementById('modalAccMeta').innerText = `ID: ${p.id} • ${p.is_verified ? 'Verified' : 'Unverified'}`;
+    }
+
+    function copyRef() {
+      if (!copyValue) return;
+      navigator.clipboard?.writeText(copyValue);
+      showToast('Referral Link Copied!');
+    }
+
+    function closeModals() {
+      ['walletModal', 'teamModal', 'accountModal', 'nameModal', 'noticeModal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+    }
+
+    function openModal(id) {
+      closeModals();
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function openWalletModal() { openModal('walletModal'); }
+    function openTeamModal() { openModal('teamModal'); }
+    function openAccountModal() { openModal('accountModal'); }
+    function openNoticeModal() { openModal('noticeModal'); }
+
+    function openNameModal() {
+      if (!currentProfile) return;
+      document.getElementById('nameInput').value = currentProfile.full_name || '';
+      openModal('nameModal');
+    }
+
+    async function saveName() {
+      const val = document.getElementById('nameInput').value.trim();
+      if (!val || !sb) return closeModals();
+
+      const { error } = await sb.rpc('update_my_name', { new_name: val });
+      if (error) {
+        showToast('Error updating name');
+      } else {
+        currentProfile.full_name = val;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(currentProfile));
+        renderDashboard();
+        showToast('Account Name Updated!');
+      }
+      closeModals();
+    }
+
+    async function logout() {
+      localStorage.removeItem(CACHE_KEY);
+      if (sb) await sb.auth.signOut();
+      window.location.href = 'login.html';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    initDashboard();
+  </script>
+
 </body>
 </html>
