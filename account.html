@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CONNECT - Account</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Outfit', sans-serif;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #030108;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    body { display: flex; justify-content: center; }
+
+    input, select, textarea { user-select: text; -webkit-user-select: text; }
+
+    .app-container {
+      width: 100%; max-width: 430px; min-height: 100vh;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      position: relative; padding-bottom: 92px; overflow-x: hidden;
+    }
+
+    .connect-brand {
+      background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .header-waves { position: absolute; top: 0; left: 0; right: 0; height: 155px; pointer-events: none; z-index: 0; overflow: hidden; }
+
+    .header-icon-btn {
+      background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.65); box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+    }
+
+    .vip-profile-card {
+      border: 1.6px solid transparent;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 32%, transparent 65%, rgba(255, 215, 80, 0.07) 100%),
+        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 12% 85%, rgba(147, 51, 234, 0.36) 0%, transparent 55%),
+        linear-gradient(145deg, #1b0d38 0%, #0b0517 50%, #1c1103 100%),
+        linear-gradient(135deg, #a855f7 0%, #ffe066 35%, #6d28d9 75%, #f59e0b 100%);
+      background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 22px rgba(147, 51, 234, 0.24);
+    }
+
+    .menu-box { background: linear-gradient(180deg, rgba(22, 11, 44, 0.86) 0%, rgba(9, 5, 18, 0.96) 100%); border: 1.2px solid rgba(168, 85, 247, 0.35); }
+    .menu-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); transition: transform 0.14s ease, background 0.15s ease; }
+    .menu-item:active { transform: scale(0.98); background: rgba(168, 85, 247, 0.12); }
+
+    .logout-btn {
+      background: linear-gradient(95deg, rgba(185, 28, 28, 0.28) 0%, rgba(69, 10, 10, 0.9) 100%);
+      border: 1.3px solid rgba(248, 113, 113, 0.6); box-shadow: 0 4px 16px rgba(185, 28, 28, 0.22);
+    }
+
+    .gold-pill-btn {
+      background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%);
+      color: #140c00; box-shadow: 0 0 14px rgba(250, 204, 21, 0.5), inset 0 1px 1px #ffffff; border: 1px solid #fff6b3;
+    }
+
+    .glass-box { background: linear-gradient(180deg, rgba(24, 12, 48, 0.82) 0%, rgba(10, 5, 20, 0.96) 100%); border: 1.2px solid rgba(168, 85, 247, 0.38); }
+    .vip-input { background: rgba(255, 255, 255, 0.05); border: 1.2px solid rgba(168, 85, 247, 0.45); color: #ffffff; outline: none; font-size: 15px; }
+    .vip-input:focus { border-color: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.25); }
+
+    .choice-card { background: rgba(255, 255, 255, 0.04); border: 1.2px solid rgba(255, 255, 255, 0.12); transition: all 0.18s ease; }
+    .choice-card.selected {
+      background: linear-gradient(95deg, rgba(147, 51, 234, 0.32) 0%, rgba(30, 15, 58, 0.95) 100%);
+      border-color: #fbbf24; box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+    }
+
+    .toggle-switch { width: 44px; height: 24px; background: rgba(255, 255, 255, 0.14); border-radius: 99px; position: relative; cursor: pointer; transition: background 0.2s ease; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .toggle-switch.on { background: linear-gradient(90deg, #9333ea, #22c55e); border-color: rgba(74, 222, 128, 0.7); }
+    .toggle-knob { width: 18px; height: 18px; background: #ffffff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform 0.2s ease; }
+    .toggle-switch.on .toggle-knob { transform: translateX(20px); }
+
+    @keyframes floatShop { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes spinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes spinReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+    @keyframes pulseAura { 0%, 100% { opacity: 0.45; transform: scale(0.92); } 50% { opacity: 0.95; transform: scale(1.08); } }
+    @keyframes progressSweep { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .anim-float { animation: floatShop 3s ease-in-out infinite; }
+    .anim-spin-slow { animation: spinSlow 9s linear infinite; }
+    .anim-spin-rev { animation: spinReverse 13s linear infinite; }
+    .anim-pulse-aura { animation: pulseAura 2.4s ease-in-out infinite; }
+    .anim-bar-sweep { background: linear-gradient(90deg, #9333ea, #fbbf24, #22c55e, #9333ea); background-size: 200% 100%; animation: progressSweep 2.5s linear infinite; }
+
+    .bottom-nav { background: linear-gradient(180deg, #140c26 0%, #07040d 100%); border-top: 1.5px solid rgba(168, 85, 247, 0.4); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9); border-radius: 22px 22px 0 0; }
+    .nav-active-pill { background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%); border: 1.2px solid rgba(233, 213, 255, 0.65); box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.5); }
+
+    .full-page-screen {
+      position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: 100%; max-width: 430px; z-index: 80;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      overflow-y: auto; overflow-x: hidden; transform: translateX(100%); visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
+    }
+    .full-page-screen.active { transform: translateX(0); visibility: visible; }
+
+    .toast-box { transform: translate(-50%, -140%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .toast-box.show { transform: translate(-50%, 0); }
+
+    .center-screen {
+      width: 100%; max-width: 430px; min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, rgba(124, 34, 245, 0.24), transparent 50%), #05020d;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: #fbbf24;
+      animation: spin 0.7s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div id="loadingScreen" class="center-screen">
+    <div class="text-center">
+      <div class="spinner"></div>
+      <p class="text-xs text-purple-200/80 font-medium">Loading Account...</p>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box fixed top-4 left-1/2 z-[100] w-[90%] max-w-[390px] rounded-2xl px-4 py-3 bg-[#170b30] border border-amber-400/70 shadow-[0_8px_25px_rgba(0,0,0,0.8)] flex items-center gap-3 pointer-events-none">
+    <span id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <p id="toastText" class="text-[12.5px] font-semibold text-white leading-snug"></p>
+  </div>
+
+  <!-- MAIN ACCOUNT HOME -->
+  <div id="accountShell" class="app-container px-3 pt-3" style="display:none;">
+
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWave" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.85" />
+          </linearGradient>
+          <linearGradient id="purpleWave" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.55" />
+            <stop offset="60%" stop-color="#9333ea" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.5" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+        <path d="M-10 100 C95 160, 220 135, 440 85" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.8" />
+        <path d="M-10 112 C120 165, 290 140, 440 105" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.7" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-3.5 px-1">
+      <div class="flex items-center gap-2.5">
+        <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]">
+          <defs>
+            <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff5a8" />
+              <stop offset="45%" stop-color="#ffc114" />
+              <stop offset="100%" stop-color="#cc7700" />
+            </linearGradient>
+          </defs>
+          <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+          <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+        </svg>
+        <h1 class="text-[23px] font-black italic tracking-wide connect-brand leading-none">ACCOUNT</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openPage('languagePage')" class="header-icon-btn px-2.5 h-9 rounded-full flex items-center gap-1 text-purple-200 text-[11px] font-bold cursor-pointer">
+          <i class="fa-solid fa-language"></i>
+          <span id="topLangBadge">EN</span>
+        </button>
+        <button type="button" onclick="openPage('currencyPage')" class="header-icon-btn px-2.5 h-9 rounded-full flex items-center gap-1 text-amber-300 text-[11px] font-bold cursor-pointer">
+          <i class="fa-solid fa-coins"></i>
+          <span id="topCurrBadge">USD</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Profile Card -->
+    <section class="relative z-10 vip-profile-card rounded-[22px] p-4 mb-3.5 overflow-hidden">
+      <div class="flex items-center gap-3.5">
+        <div class="relative flex-shrink-0">
+          <div class="w-[74px] h-[74px] rounded-full p-[2.5px] bg-gradient-to-b from-yellow-200 via-amber-400 to-amber-700 shadow-[0_0_18px_rgba(255,196,20,0.55)]">
+            <div id="avatarPreviewBox" class="w-full h-full rounded-full bg-[#090412] flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 100 100" class="w-10 h-10">
+                <path d="M78 24 A34 34 0 1 0 78 76 L64 62 A17 17 0 1 1 64 38 Z" fill="url(#wingGold)" />
+                <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+              </svg>
+            </div>
+          </div>
+          <button type="button" onclick="openPage('profileSettingPage')" class="absolute -bottom-0.5 -right-0.5 w-7 h-7 rounded-full bg-purple-600 border-2 border-[#090412] text-white text-[10px] flex items-center justify-center shadow cursor-pointer">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <h2 id="accNameDisplay" class="text-[19px] font-extrabold text-white leading-none truncate mb-1">Loading...</h2>
+          <p id="accMetaDisplay" class="text-[11.5px] text-purple-200 font-semibold">ID: 0 • Upline ID: 0 • <span class="text-amber-300">VIP</span></p>
+          <p id="accEmailDisplay" class="text-[11px] text-gray-300 truncate mt-0.5">...</p>
+          <p id="accPhoneDisplay" class="text-[11px] text-gray-300 mt-0.5">Not Set</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 menu-box rounded-2xl p-3 mb-3.5 space-y-2">
+      <button type="button" onclick="openPage('profileSettingPage')" class="menu-item w-full rounded-xl px-3 py-2.5 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-user-pen"></i>
+          </span>
+          <div>
+            <p class="text-[13.5px] font-bold text-white leading-tight">Profile Setting</p>
+            <p class="text-[10px] text-gray-400">Photo, name &amp; phone number</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+      </button>
+
+      <button type="button" onclick="openPage('accountSettingPage')" class="menu-item w-full rounded-xl px-3 py-2.5 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-gear"></i>
+          </span>
+          <div>
+            <p class="text-[13.5px] font-bold text-white leading-tight">Account Setting</p>
+            <p class="text-[10px] text-gray-400">Password, PIN lock &amp; alerts</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+      </button>
+
+      <button type="button" onclick="openPage('myShopPage')" class="menu-item w-full rounded-xl px-3 py-2.5 flex items-center justify-between text-left cursor-pointer border-amber-400/35">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400/25 to-purple-500/25 border border-amber-400/60 text-amber-300 flex items-center justify-center text-sm shadow-[0_0_10px_rgba(251,191,36,0.3)]">
+            <i class="fa-solid fa-store"></i>
+          </span>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <p class="text-[13.5px] font-extrabold text-white leading-tight">MY Shop</p>
+              <span class="px-2 py-[1px] rounded-full bg-amber-400/20 border border-amber-400/60 text-amber-300 text-[9px] font-bold animate-pulse">Upcoming</span>
+            </div>
+            <p class="text-[10px] text-gray-400">Your personal VIP digital storefront</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-amber-300"></i>
+      </button>
+
+      <button type="button" onclick="openPage('aboutUsPage')" class="menu-item w-full rounded-xl px-3 py-2.5 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-circle-info"></i>
+          </span>
+          <div>
+            <p class="text-[13.5px] font-bold text-white leading-tight">About Us</p>
+            <p class="text-[10px] text-gray-400">Company info, mission &amp; terms</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+      </button>
+
+      <button type="button" onclick="openPage('languagePage')" class="menu-item w-full rounded-xl px-3 py-2.5 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-language"></i>
+          </span>
+          <div>
+            <p class="text-[13.5px] font-bold text-white leading-tight">Language Setting</p>
+            <p id="currentLangSubtext" class="text-[10px] text-indigo-300 font-semibold">English (Selected)</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+      </button>
+
+      <button type="button" onclick="openPage('currencyPage')" class="menu-item w-full rounded-xl px-3 py-2.5 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-pink-500/20 border border-pink-400/40 text-pink-300 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-coins"></i>
+          </span>
+          <div>
+            <p class="text-[13.5px] font-bold text-white leading-tight">Currency Setting</p>
+            <p id="currentCurrSubtext" class="text-[10px] text-amber-300 font-semibold">Global (USD $)</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+      </button>
+
+      <button type="button" onclick="openPage('supportPage')" class="menu-item w-full rounded-xl px-3 py-2.5 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-headset"></i>
+          </span>
+          <div>
+            <p class="text-[13.5px] font-bold text-white leading-tight">Support</p>
+            <p class="text-[10px] text-gray-400">24/7 Live Chat &amp; Help Center</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+      </button>
+    </section>
+
+    <section class="relative z-10 mb-2">
+      <button type="button" onclick="handleLogout()" class="logout-btn w-full rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-red-300 font-extrabold text-[14px] cursor-pointer">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </button>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[72px] px-2 flex items-center justify-around z-50">
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-house text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Dashboard</span>
+      </a>
+
+      <a href="works.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-briefcase text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Works</span>
+      </a>
+
+      <a href="team.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-users text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Team</span>
+      </a>
+
+      <a href="wallet.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-wallet text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Wallet</span>
+      </a>
+
+      <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="nav-active-pill flex flex-col items-center justify-center w-[76px] h-[58px] rounded-2xl text-white cursor-pointer">
+        <i class="fa-solid fa-user text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-semibold">Account</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- 1. FULL PAGE: PROFILE SETTING -->
+  <div id="profileSettingPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-5">
+      <button type="button" onclick="closePage('profileSettingPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">PROFILE SETTING</h2>
+      <div class="w-10 h-10 rounded-full bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300">
+        <i class="fa-solid fa-user-pen"></i>
+      </div>
+    </header>
+
+    <form onsubmit="saveProfileChanges(event)" class="relative z-10 space-y-4">
+      <div class="glass-box rounded-2xl p-4 text-center">
+        <label for="profilePhotoInput" class="inline-block cursor-pointer">
+          <div class="w-20 h-20 rounded-full p-[3px] bg-gradient-to-b from-yellow-200 to-amber-600 mx-auto mb-2">
+            <div id="editAvatarPreview" class="w-full h-full rounded-full bg-[#090412] flex items-center justify-center overflow-hidden">
+              <i class="fa-solid fa-camera text-2xl text-amber-300"></i>
+            </div>
+          </div>
+          <span class="text-[11.5px] text-amber-300 font-bold"><i class="fa-solid fa-upload mr-1"></i>Change Profile Photo</span>
+        </label>
+        <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" onchange="previewProfilePhoto(event)" />
+      </div>
+
+      <div class="glass-box rounded-2xl p-4 space-y-3">
+        <div>
+          <label class="text-[11.5px] text-purple-200 font-semibold block mb-1">Full Name</label>
+          <input id="editNameInput" type="text" class="vip-input w-full rounded-xl px-3.5 py-2.5" required />
+        </div>
+        <div>
+          <label class="text-[11.5px] text-purple-200 font-semibold block mb-1">Email Address (Login ID)</label>
+          <input id="editEmailInput" type="email" class="vip-input w-full rounded-xl px-3.5 py-2.5 opacity-60" readonly />
+        </div>
+        <div>
+          <label class="text-[11.5px] text-purple-200 font-semibold block mb-1">Phone Number</label>
+          <input id="editPhoneInput" type="tel" placeholder="+880 17XXXXXXXX" class="vip-input w-full rounded-xl px-3.5 py-2.5" />
+        </div>
+      </div>
+
+      <button type="submit" id="saveProfBtn" class="gold-pill-btn w-full py-3.5 rounded-2xl font-extrabold text-[15px]">
+        Save Profile Changes
+      </button>
+    </form>
+  </div>
+
+  <!-- 2. FULL PAGE: ACCOUNT SETTING -->
+  <div id="accountSettingPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.45" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-5">
+      <button type="button" onclick="closePage('accountSettingPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">ACCOUNT SETTING</h2>
+      <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+        <i class="fa-solid fa-gear"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 space-y-4">
+      <div class="glass-box rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[13px] font-bold text-white">Withdrawal PIN Lock</p>
+            <p class="text-[10.5px] text-gray-400">Extra security before cash out</p>
+          </div>
+          <div onclick="toggleSwitch(this, 'Withdrawal PIN lock updated!')" class="toggle-switch on">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between border-t border-white/10 pt-3">
+          <div>
+            <p class="text-[13px] font-bold text-white">Push Notifications</p>
+            <p class="text-[10.5px] text-gray-400">Alerts for tasks, team &amp; payouts</p>
+          </div>
+          <div onclick="toggleSwitch(this, 'Notifications updated!')" class="toggle-switch on">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between border-t border-white/10 pt-3">
+          <div>
+            <p class="text-[13px] font-bold text-white">Sound Effects</p>
+            <p class="text-[10.5px] text-gray-400">Play sound on instant earnings</p>
+          </div>
+          <div onclick="toggleSwitch(this, 'Sound setting updated!')" class="toggle-switch on">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleChangePassword(event)" class="glass-box rounded-2xl p-4 space-y-3">
+        <p class="text-[13px] font-bold text-amber-300">Change Account Password</p>
+        <input id="newPass" type="password" minlength="6" placeholder="New Password (min 6 chars)" class="vip-input w-full rounded-xl px-3.5 py-2.5" required />
+        <input id="confPass" type="password" minlength="6" placeholder="Confirm New Password" class="vip-input w-full rounded-xl px-3.5 py-2.5" required />
+        <button type="submit" id="passSubmitBtn" class="gold-pill-btn w-full py-3 rounded-xl font-extrabold text-[14px]">
+          Update Password
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. FULL PAGE: MY SHOP (UPCOMING) -->
+  <div id="myShopPage" class="full-page-screen px-3.5 pt-3.5 pb-8 flex flex-col">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.45" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.5" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-6 flex-shrink-0">
+      <button type="button" onclick="closePage('myShopPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">MY SHOP</h2>
+      <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+        <i class="fa-solid fa-store"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-2">
+      <div class="relative w-48 h-48 flex items-center justify-center mb-6">
+        <div class="anim-pulse-aura absolute inset-4 rounded-full bg-gradient-to-tr from-purple-600/35 via-amber-400/25 to-pink-500/30 blur-xl"></div>
+        <div class="anim-spin-slow absolute inset-0 rounded-full border-2 border-dashed border-amber-400/60"></div>
+        <div class="anim-spin-rev absolute inset-4 rounded-full border-2 border-dotted border-purple-400/75"></div>
+        <span class="absolute top-3 right-6 text-amber-300 text-xs animate-bounce">★</span>
+        <span class="absolute bottom-5 left-5 text-purple-300 text-xs animate-pulse">✦</span>
+
+        <div class="anim-float w-24 h-24 rounded-3xl vip-profile-card flex items-center justify-center shadow-[0_0_30px_rgba(251,191,36,0.45)]">
+          <i class="fa-solid fa-store text-4xl gold-text"></i>
+        </div>
+      </div>
+
+      <span class="px-4 py-1 rounded-full bg-amber-400/15 border border-amber-400/70 text-amber-300 text-[11px] font-extrabold tracking-widest uppercase mb-3 inline-flex items-center gap-2 shadow-[0_0_15px_rgba(251,191,36,0.3)]">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        UPCOMING FEATURE
+      </span>
+
+      <h3 class="text-[28px] font-black italic tracking-wide connect-brand leading-tight mb-2">
+        MY SHOP IS COMING SOON!
+      </h3>
+
+      <p class="text-[12.5px] text-gray-300 leading-relaxed max-w-[320px] mb-6">
+        Get ready! Soon you will be able to create your own personal <strong class="text-white">VIP Online Shop</strong>, showcase custom products, and manage orders directly from your account.
+      </p>
+
+      <div class="w-full glass-box rounded-2xl p-4 mb-5">
+        <div class="flex justify-between text-[11px] font-bold mb-1.5">
+          <span class="text-purple-200">System Launch Progress</span>
+          <span class="gold-text">85% Ready</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-black/50 border border-white/10 overflow-hidden">
+          <div class="anim-bar-sweep h-full rounded-full" style="width: 85%;"></div>
+        </div>
+      </div>
+
+      <button type="button" onclick="showToast('You will be notified first when MY Shop launches!')" class="gold-pill-btn w-full py-3.5 rounded-2xl font-extrabold text-[14.5px]">
+        <i class="fa-solid fa-bell mr-1.5"></i> Notify Me When Ready
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. FULL PAGE: ABOUT US -->
+  <div id="aboutUsPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-5">
+      <button type="button" onclick="closePage('aboutUsPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">ABOUT US</h2>
+      <div class="w-10 h-10 rounded-full bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-sky-300">
+        <i class="fa-solid fa-circle-info"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 space-y-3.5">
+      <div class="vip-profile-card rounded-2xl p-5 text-center">
+        <svg viewBox="0 0 100 100" class="w-14 h-14 mx-auto mb-2 drop-shadow-[0_0_14px_rgba(251,191,36,0.75)]">
+          <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+          <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+        </svg>
+        <h3 class="text-[24px] font-black italic connect-brand">CONNECT VIP</h3>
+        <p class="text-[11.5px] text-purple-200 font-semibold mt-0.5">Work • Earn • Resell • Grow Together</p>
+        <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/50 text-amber-300 text-[10px] font-bold">Version 2.0 Global</span>
+      </div>
+
+      <div class="glass-box rounded-2xl p-4 space-y-2.5 text-[12.5px] text-gray-200 leading-relaxed">
+        <p class="text-amber-300 font-bold text-[13.5px]">Who We Are</p>
+        <p>CONNECT is a global digital work, product reselling, and community matrix platform designed to empower members worldwide with instant earnings and transparent withdrawals.</p>
+        <p class="text-amber-300 font-bold text-[13.5px] pt-1">Key Features</p>
+        <ul class="space-y-1 text-[11.5px] text-gray-300 list-disc list-inside">
+          <li>Daily Microjobs &amp; Verified Partner Tasks</li>
+          <li>Wholesale Product Reselling with Custom Profit</li>
+          <li>Single VIP Matrix Program with Auto Recycle</li>
+          <li>Instant Withdrawals via Binance, USDT &amp; bKash</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. FULL PAGE: LANGUAGE SETTING -->
+  <div id="languagePage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-5">
+      <button type="button" onclick="closePage('languagePage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">LANGUAGE SETTING</h2>
+      <div class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/50 flex items-center justify-center text-indigo-300">
+        <i class="fa-solid fa-language"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 space-y-2.5" id="languageOptionsList"></div>
+  </div>
+
+  <!-- 6. FULL PAGE: CURRENCY SETTING -->
+  <div id="currencyPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.45" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-5">
+      <button type="button" onclick="closePage('currencyPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">CURRENCY SETTING</h2>
+      <div class="w-10 h-10 rounded-full bg-pink-500/20 border border-pink-400/50 flex items-center justify-center text-pink-300">
+        <i class="fa-solid fa-coins"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 space-y-2.5" id="currencyOptionsList"></div>
+  </div>
+
+  <!-- 7. FULL PAGE: SUPPORT -->
+  <div id="supportPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-5">
+      <button type="button" onclick="closePage('supportPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">SUPPORT</h2>
+      <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300">
+        <i class="fa-solid fa-headset"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 grid grid-cols-2 gap-2.5 mb-4">
+      <a href="https://t.me/connect_official_24h" target="_blank" rel="noopener noreferrer" class="glass-box rounded-2xl p-3.5 text-center">
+        <i class="fa-brands fa-telegram text-3xl text-cyan-400 mb-1.5"></i>
+        <p class="text-[12.5px] font-bold text-white">Telegram Chat</p>
+        <p class="text-[10px] text-cyan-300">Fast Reply</p>
+      </a>
+      <button type="button" onclick="showToast('WhatsApp Support Coming Soon!')" class="glass-box rounded-2xl p-3.5 text-center cursor-pointer">
+        <i class="fa-brands fa-whatsapp text-3xl text-green-400 mb-1.5"></i>
+        <p class="text-[12.5px] font-bold text-white">WhatsApp Help</p>
+        <p class="text-[10px] text-green-300">24/7 Online</p>
+      </button>
+    </div>
+
+    <form onsubmit="handleSupportTicket(event)" class="relative z-10 glass-box rounded-2xl p-4 space-y-3">
+      <p class="text-[13px] font-bold text-amber-300">Send Support Ticket</p>
+      <input id="supSubject" type="text" placeholder="Subject (e.g. Deposit / Withdraw)" class="vip-input w-full rounded-xl px-3.5 py-2.5" required />
+      <textarea id="supMsg" rows="3" placeholder="Describe your issue clearly..." class="vip-input w-full rounded-xl px-3.5 py-2" required></textarea>
+      <button type="submit" id="supSubmitBtn" class="gold-pill-btn w-full py-3 rounded-xl font-extrabold text-[14px]">
+        Submit Support Ticket
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+
+    const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
+    const CACHE_KEY = "connect_cached_profile_v1";
+    let currentProfile = null;
+    let userEmail = "";
+    let uploadedAvatarUrl = "";
+
+    const LANG_LIST = [
+      { code: 'en', name: 'English (Global)', sub: 'Default App Language' },
+      { code: 'bn', name: 'বাংলা (Bengali)', sub: 'সম্পূর্ণ বাংলা ভাষা' },
+      { code: 'hi', name: 'हिन्दी (Hindi)', sub: 'भारत की भाषा' },
+      { code: 'ar', name: 'العربية (Arabic)', sub: 'اللغة العربية' }
+    ];
+
+    const DICTIONARY = {
+      bn: {
+        'ACCOUNT': 'অ্যাকাউন্ট',
+        'Profile Setting': 'প্রোফাইল সেটিং',
+        'Photo, name & phone number': 'ছবি, নাম ও ফোন নাম্বার',
+        'Account Setting': 'অ্যাকাউন্ট সেটিং',
+        'Password, PIN lock & alerts': 'পাসওয়ার্ড, পিন লক ও অ্যালার্ট',
+        'MY Shop': 'আমার শপ',
+        'Upcoming': 'আসছে শীঘ্রই',
+        'Your personal VIP digital storefront': 'আপনার নিজস্ব VIP অনলাইন দোকান',
+        'About Us': 'আমাদের সম্পর্কে',
+        'Company info, mission & terms': 'কোম্পানির তথ্য ও নিয়মাবলী',
+        'Language Setting': 'ভাষা সেটিং',
+        'Currency Setting': 'কারেন্সি (টাকা) সেটিং',
+        'Support': 'সাপোর্ট',
+        '24/7 Live Chat & Help Center': '২৪/৭ লাইভ চ্যাট ও হেল্প সেন্টার',
+        'Logout': 'লগ আউট',
+        'Dashboard': 'ড্যাশবোর্ড',
+        'Works': 'কাজসমূহ',
+        'Team': 'টিম',
+        'Wallet': 'ওয়ালেট',
+        'Account': 'অ্যাকাউন্ট'
+      },
+      hi: {
+        'ACCOUNT': 'अकाउंट', 'Profile Setting': 'प्रोफ़ाइल सेटिंग', 'Account Setting': 'अकाउंट सेटिंग',
+        'MY Shop': 'मेरी शॉप', 'Upcoming': 'जल्द आ रहा है', 'About Us': 'हमारे बारे में',
+        'Language Setting': 'भाषा सेटिंग', 'Currency Setting': 'करेंसी सेटिंग', 'Support': 'सपोर्ट',
+        'Logout': 'लॉग आउट', 'Dashboard': 'डैशबोर्ड', 'Works': 'काम', 'Team': 'टीम',
+        'Wallet': 'वॉलेट', 'Account': 'अकाउंट'
+      },
+      ar: {
+        'ACCOUNT': 'الحساب', 'Profile Setting': 'إعدادات الملف الشخصي', 'Account Setting': 'إعدادات الحساب',
+        'MY Shop': 'متجري', 'Upcoming': 'قريباً', 'About Us': 'معلومات عنا',
+        'Language Setting': 'إعدادات اللغة', 'Currency Setting': 'إعدادات العملة', 'Support': 'الدعم الفني',
+        'Logout': 'تسجيل الخروج', 'Dashboard': 'الرئيسية', 'Works': 'الأعمال', 'Team': 'الفريق',
+        'Wallet': 'المحفظة', 'Account': 'الحساب'
+      }
+    };
+
+    const origLangTextMap = new WeakMap();
+    const origCurrTextMap = new WeakMap();
+
+    function applyLanguage(langCode) {
+      localStorage.setItem('connect_app_lang', langCode);
+      document.getElementById('topLangBadge').innerText = langCode.toUpperCase();
+      const langObj = LANG_LIST.find(l => l.code === langCode) || LANG_LIST[0];
+      document.getElementById('currentLangSubtext').innerText = langObj.name;
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        const p = n.parentElement;
+        if (!p || ['SCRIPT', 'STYLE', 'TEXTAREA', 'OPTION'].includes(p.tagName) || p.closest('svg')) continue;
+        nodes.push(n);
+      }
+
+      nodes.forEach(node => {
+        if (!origLangTextMap.has(node)) origLangTextMap.set(node, node.nodeValue);
+        const raw = origLangTextMap.get(node);
+        const trimmed = raw.trim();
+        if (langCode === 'en') {
+          node.nodeValue = raw;
+        } else if (DICTIONARY[langCode] && DICTIONARY[langCode][trimmed]) {
+          node.nodeValue = raw.replace(trimmed, DICTIONARY[langCode][trimmed]);
+        } else {
+          node.nodeValue = raw;
+        }
+      });
+
+      renderLanguageOptions();
+      applyCurrency(getSavedCurrency());
+    }
+
+    function renderLanguageOptions() {
+      const active = localStorage.getItem('connect_app_lang') || 'en';
+      document.getElementById('languageOptionsList').innerHTML = LANG_LIST.map(l => `
+        <button type="button" onclick="applyLanguage('${l.code}'); closePage('languagePage'); showToast('Language changed to ${l.name}');" class="choice-card ${active === l.code ? 'selected' : ''} w-full rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+          <div>
+            <p class="text-[14px] font-bold text-white">${l.name}</p>
+            <p class="text-[10.5px] text-gray-400">${l.sub}</p>
+          </div>
+          ${active === l.code ? '<i class="fa-solid fa-circle-check text-amber-400 text-lg"></i>' : '<i class="fa-regular fa-circle text-gray-500 text-lg"></i>'}
+        </button>
+      `).join('');
+    }
+
+    const CURRENCIES = {
+      USD: { name: 'Global / USA (USD $)', symbol: '$', rate: 1 },
+      BDT: { name: 'Bangladesh (BDT ৳)', symbol: '৳', rate: 125 },
+      INR: { name: 'India (INR ₹)', symbol: '₹', rate: 93 },
+      PKR: { name: 'Pakistan (PKR ₨)', symbol: '₨', rate: 278 },
+      SAR: { name: 'Saudi Arabia (SAR)', symbol: 'SAR ', rate: 3.75 },
+      AED: { name: 'UAE (AED)', symbol: 'AED ', rate: 3.67 },
+      GBP: { name: 'United Kingdom (GBP £)', symbol: '£', rate: 0.79 },
+      EUR: { name: 'Europe (EUR €)', symbol: '€', rate: 0.92 }
+    };
+
+    function getSavedCurrency() { return localStorage.getItem('connect_app_currency') || 'USD'; }
+
+    function applyCurrency(code) {
+      if (!CURRENCIES[code]) code = 'USD';
+      localStorage.setItem('connect_app_currency', code);
+      const cfg = CURRENCIES[code];
+
+      document.getElementById('topCurrBadge').innerText = code;
+      document.getElementById('currentCurrSubtext').innerText = cfg.name;
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        const p = n.parentElement;
+        if (!p || ['SCRIPT', 'STYLE', 'TEXTAREA', 'OPTION'].includes(p.tagName) || p.closest('svg')) continue;
+        if (origCurrTextMap.has(n) || /\$\s*\d/.test(n.nodeValue)) nodes.push(n);
+      }
+
+      nodes.forEach(node => {
+        if (!origCurrTextMap.has(node)) origCurrTextMap.set(node, node.nodeValue);
+        const orig = origCurrTextMap.get(node);
+        node.nodeValue = orig.replace(/\$\s*(\d[\d,]*(?:\.\d{1,2})?)/g, (_, numStr) => {
+          const val = parseFloat(numStr.replace(/,/g, '')) * cfg.rate;
+          return cfg.symbol + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        });
+      });
+
+      renderCurrencyOptions();
+    }
+
+    function renderCurrencyOptions() {
+      const active = getSavedCurrency();
+      document.getElementById('currencyOptionsList').innerHTML = Object.keys(CURRENCIES).map(code => {
+        const c = CURRENCIES[code];
+        return `
+          <button type="button" onclick="applyCurrency('${code}'); closePage('currencyPage'); showToast('Currency set to ${c.name}');" class="choice-card ${active === code ? 'selected' : ''} w-full rounded-2xl p-3.5 flex items-center justify-between text-left cursor-pointer">
+            <div>
+              <p class="text-[14px] font-bold text-white">${c.name}</p>
+              <p class="text-[10.5px] text-amber-300">Rate: $1 = ${c.symbol}${c.rate}</p>
+            </div>
+            ${active === code ? '<i class="fa-solid fa-circle-check text-amber-400 text-lg"></i>' : '<i class="fa-regular fa-circle text-gray-500 text-lg"></i>'}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function previewProfilePhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 160;
+          canvas.height = 160;
+          const ctx = canvas.getContext('2d');
+          const minDim = Math.min(img.width, img.height);
+          const sx = (img.width - minDim) / 2;
+          const sy = (img.height - minDim) / 2;
+          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, 160, 160);
+          uploadedAvatarUrl = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('editAvatarPreview').innerHTML = `<img src="${uploadedAvatarUrl}" class="w-full h-full object-cover" />`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderProfileUI() {
+      if (!currentProfile) return;
+      const p = currentProfile;
+      document.getElementById('accNameDisplay').innerText = p.full_name || 'Member';
+      document.getElementById('accMetaDisplay').innerHTML = `ID: ${p.id} • Upline ID: ${p.upline_id || 0} • <span class="text-amber-300">VIP</span>`;
+      document.getElementById('accEmailDisplay').innerText = userEmail || 'Member Account';
+      document.getElementById('accPhoneDisplay').innerText = p.phone || 'Phone not added';
+
+      document.getElementById('editNameInput').value = p.full_name || '';
+      document.getElementById('editEmailInput').value = userEmail || '';
+      document.getElementById('editPhoneInput').value = p.phone || '';
+
+      if (p.avatar_url) {
+        document.getElementById('avatarPreviewBox').innerHTML = `<img src="${p.avatar_url}" class="w-full h-full object-cover" />`;
+        document.getElementById('editAvatarPreview').innerHTML = `<img src="${p.avatar_url}" class="w-full h-full object-cover" />`;
+      }
+    }
+
+    async function loadLiveAccount() {
+      if (!isAndroidApp) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+        if (cached && cached.id) {
+          currentProfile = cached;
+          document.getElementById('loadingScreen').style.display = 'none';
+          document.getElementById('accountShell').style.display = 'block';
+          renderProfileUI();
+        }
+      } catch (e) {}
+
+      if (!sb) return;
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      userEmail = session.user.email || '';
+
+      const { data: profile, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('auth_id', session.user.id)
+        .single();
+
+      document.getElementById('loadingScreen').style.display = 'none';
+
+      if (error || !profile) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      currentProfile = profile;
+      localStorage.setItem(CACHE_KEY, JSON.stringify(profile));
+      document.getElementById('accountShell').style.display = 'block';
+      renderProfileUI();
+      applyLanguage(localStorage.getItem('connect_app_lang') || 'en');
+    }
+
+    async function saveProfileChanges(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const nameVal = document.getElementById('editNameInput').value.trim();
+      const phoneVal = document.getElementById('editPhoneInput').value.trim();
+      const btn = document.getElementById('saveProfBtn');
+      btn.disabled = true;
+      btn.innerText = 'Saving...';
+
+      const { error } = await sb.rpc('update_my_profile', {
+        p_name: nameVal,
+        p_phone: phoneVal,
+        p_avatar: uploadedAvatarUrl || ''
+      });
+
+      btn.disabled = false;
+      btn.innerText = 'Save Profile Changes';
+
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      await loadLiveAccount();
+      closePage('profileSettingPage');
+      showToast('Profile updated successfully!');
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const newPass = document.getElementById('newPass').value;
+      const confPass = document.getElementById('confPass').value;
+      if (newPass !== confPass) {
+        showToast('New & Confirm password do not match!', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('passSubmitBtn');
+      btn.disabled = true;
+      btn.innerText = 'Updating...';
+
+      const { error } = await sb.auth.updateUser({ password: newPass });
+
+      btn.disabled = false;
+      btn.innerText = 'Update Password';
+
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      e.target.reset();
+      closePage('accountSettingPage');
+      showToast('Password updated securely!');
+    }
+
+    async function handleSupportTicket(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const subject = document.getElementById('supSubject').value.trim();
+      const message = document.getElementById('supMsg').value.trim();
+      const btn = document.getElementById('supSubmitBtn');
+      btn.disabled = true;
+      btn.innerText = 'Sending...';
+
+      const { error } = await sb.rpc('submit_support_ticket', {
+        p_subject: subject,
+        p_message: message
+      });
+
+      btn.disabled = false;
+      btn.innerText = 'Submit Support Ticket';
+
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      e.target.reset();
+      closePage('supportPage');
+      showToast('Support ticket sent!');
+    }
+
+    function toggleSwitch(el, msg) {
+      el.classList.toggle('on');
+      showToast(msg);
+    }
+
+    async function handleLogout() {
+      localStorage.removeItem(CACHE_KEY);
+      if (sb) await sb.auth.signOut();
+      showToast('Logged out safely!');
+      setTimeout(() => { window.location.href = 'login.html'; }, 500);
+    }
+
+    function openPage(id) {
+      const el = document.getElementById(id);
+      el.scrollTop = 0;
+      el.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePage(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastText').innerText = msg;
+
+      if (type === 'error') {
+        icon.className = 'w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+      } else {
+        icon.className = 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      }
+
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    loadLiveAccount();
+  </script>
+
+</body>
+</html>
