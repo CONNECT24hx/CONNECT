@@ -2,421 +2,891 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONNECT - Sign In &amp; Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CONNECT Global — Work, Resell & Matrix Platform</title>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-deep: #050511;
-      --bg-card: rgba(16, 18, 42, 0.9);
-      --blue: #3b82f6;
-      --cyan: #00d2ff;
-      --purple: #8b5cf6;
-      --violet: #a855f7;
-      --green-bright: #34d399;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
     * {
+      font-family: 'Outfit', sans-serif;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #030108;
+      color: #ffffff;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      -webkit-user-select: none;
-      user-select: none;
     }
-    input, textarea {
-      -webkit-user-select: text;
-      user-select: text;
-    }
-    body { background: #020208; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
-    .app {
-      width: 100%; max-width: 430px;
-      background:
-        radial-gradient(circle at 15% 8%, rgba(0, 210, 255, 0.2), transparent 40%),
-        radial-gradient(circle at 85% 22%, rgba(168, 85, 247, 0.24), transparent 45%),
-        var(--bg-deep);
-      min-height: 100vh; padding: 28px 16px 32px;
-      display: flex; flex-direction: column; justify-content: center;
-      box-shadow: 0 0 60px rgba(88, 28, 135, 0.25);
-    }
-    .brand-header { text-align: center; margin-bottom: 22px; }
-    .logo-wrap { display: inline-flex; align-items: center; gap: 11px; margin-bottom: 8px; }
-    .logo-icon {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 22px; color: white;
-      box-shadow: 0 0 22px rgba(59, 130, 246, 0.65);
-    }
-    .logo-text {
-      font-size: 26px; font-weight: 900; letter-spacing: 2px;
-      background: linear-gradient(90deg, #e0f2fe, #60a5fa, #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .brand-sub { font-size: 12.5px; color: var(--muted); }
-    .auth-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(129, 140, 248, 0.4); border-radius: 24px;
-      padding: 20px 18px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-    }
-    .tab-switch {
-      display: grid; grid-template-columns: 1fr 1fr;
-      background: rgba(7, 8, 22, 0.8); border: 1px solid rgba(99, 102, 241, 0.25);
-      border-radius: 14px; padding: 4px; margin-bottom: 20px;
-    }
-    .switch-btn {
-      padding: 10px 8px; border: none; border-radius: 10px;
-      background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .switch-btn.active {
-      background: linear-gradient(135deg, var(--blue), var(--violet));
-      color: #ffffff; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
-    }
-    .form-box { display: none; }
-    .form-box.active { display: block; }
-    .form-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .form-desc { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 11.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
-    .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-icon { position: absolute; left: 13px; color: #60a5fa; display: flex; pointer-events: none; }
-    .input-wrap input {
-      width: 100%; padding: 12px 40px; border-radius: 12px;
-      background: rgba(7, 8, 22, 0.85); border: 1px solid rgba(99, 102, 241, 0.32);
-      color: #fff; font-size: 13.5px; outline: none;
-    }
-    .input-wrap input:focus { border-color: var(--cyan); }
-    .eye-btn { position: absolute; right: 12px; background: none; border: none; color: var(--muted); cursor: pointer; display: flex; padding: 4px; }
-    .upline-hint { font-size: 10.5px; color: #93c5fd; margin-top: 5px; display: block; }
 
-    .captcha-wrap {
+    body {
       display: flex;
       justify-content: center;
-      margin: 14px 0 14px;
-      min-height: 65px;
     }
 
-    .btn-submit {
-      width: 100%; padding: 13px 16px; border: none; border-radius: 13px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
-      color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.4);
+    input, select, textarea {
+      user-select: text;
+      -webkit-user-select: text;
     }
-    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
-    .auth-footer { margin-top: 18px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
-    .free-note { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; color: var(--green-bright); font-weight: 600; }
-    .dl-pill-btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #93c5fd; padding: 8px 16px; border-radius: 12px;
-      font-size: 12px; font-weight: 700; text-decoration: none;
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 35% at 50% 0%, rgba(124, 34, 245, 0.25) 0%, transparent 70%),
+        radial-gradient(circle at 88% 22%, rgba(251, 191, 36, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 10% 75%, rgba(109, 40, 217, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #070312 0%, #030108 60%, #060210 100%);
+      position: relative;
+      padding-bottom: 32px;
+      overflow-x: hidden;
     }
-    .toast {
-      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
-      background: linear-gradient(90deg, var(--blue), var(--violet));
-      color: white; font-weight: 700; padding: 9px 18px; border-radius: 20px;
-      font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 120; white-space: nowrap;
-      max-width: 90%; text-align: center;
+
+    .connect-brand {
+      background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .toast.show { opacity: 1; }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .enterprise-topbar {
+      background: rgba(10, 5, 22, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .orbit-ring {
+      animation: orbitSpin 30s linear infinite;
+    }
+
+    .vip-auth-card {
+      border: 1.2px solid transparent;
+      background-image:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.04) 0%, transparent 35%, rgba(255, 215, 80, 0.03) 100%),
+        linear-gradient(175deg, rgba(20, 10, 42, 0.94) 0%, rgba(8, 4, 16, 0.98) 100%),
+        linear-gradient(135deg, rgba(168, 85, 247, 0.7) 0%, rgba(251, 191, 36, 0.6) 45%, rgba(109, 40, 217, 0.45) 100%);
+      background-origin: padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, border-box;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 36px rgba(124, 58, 237, 0.16);
+    }
+
+    .tab-shell {
+      background: rgba(5, 2, 12, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+    }
+    .auth-tab-btn {
+      color: #94a3b8;
+      transition: all 0.22s ease;
+    }
+    .auth-tab-btn.active {
+      background: linear-gradient(180deg, #9333ea 0%, #581c87 100%);
+      color: #ffffff;
+      border: 1px solid rgba(233, 213, 255, 0.5);
+      box-shadow: 0 4px 16px rgba(147, 51, 234, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .vip-input-wrap {
+      background: rgba(7, 3, 16, 0.92);
+      border: 1.2px solid rgba(168, 85, 247, 0.32);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .vip-input-wrap:focus-within {
+      border-color: #fbbf24;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.2);
+    }
+    .vip-field {
+      background: transparent;
+      color: #ffffff;
+      outline: none;
+      font-size: 14.5px;
+      width: 100%;
+    }
+    .vip-field::placeholder {
+      color: #64748b;
+    }
+
+    .cf-box {
+      background: rgba(14, 10, 26, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gold-cta-btn {
+      background: linear-gradient(180deg, #fff078 0%, #ffc414 52%, #e69500 100%);
+      color: #140c00;
+      border: 1px solid #fff6b3;
+      box-shadow: 0 6px 22px rgba(250, 204, 21, 0.4), inset 0 1px 1px #ffffff;
+      transition: transform 0.15s ease;
+    }
+    .gold-cta-btn:active {
+      transform: scale(0.98);
+    }
+    .gold-cta-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .video-guide-btn {
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.18), rgba(251, 191, 36, 0.15));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .stat-box-gold {
+      background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.22) 0%, transparent 65%), linear-gradient(180deg, #291802 0%, #0d0701 100%);
+      border: 1.2px solid rgba(251, 191, 36, 0.6);
+    }
+    .stat-box-green {
+      background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.22) 0%, transparent 65%), linear-gradient(180deg, #052e16 0%, #021208 100%);
+      border: 1.2px solid rgba(34, 197, 94, 0.6);
+    }
+    .stat-box-purple {
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 65%), linear-gradient(180deg, #1b0a38 0%, #080412 100%);
+      border: 1.2px solid rgba(168, 85, 247, 0.6);
+    }
+
+    .benefit-card {
+      background: linear-gradient(180deg, rgba(25, 13, 48, 0.7) 0%, rgba(10, 5, 20, 0.9) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+    }
+
+    .header-icon-btn {
+      background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.65);
+      box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+    }
+
+    .glass-box {
+      background: linear-gradient(180deg, rgba(24, 12, 48, 0.82) 0%, rgba(10, 5, 20, 0.96) 100%);
+      border: 1.2px solid rgba(168, 85, 247, 0.38);
+    }
+
+    .full-page-screen {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 430px;
+      z-index: 80;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
+    }
+    .full-page-screen.active {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .toast-box {
+      transform: translate(-50%, -140%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast-box.show {
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body>
 
-<div class="app">
-  <header class="brand-header">
-    <div class="logo-wrap">
-      <div class="logo-icon">C</div>
-      <div class="logo-text">CONNECT</div>
-    </div>
-    <p class="brand-sub">Free Digital Network &bull; Zero Investment</p>
-  </header>
+  <!-- Toast Message -->
+  <div id="toastBox" class="toast-box fixed top-4 left-1/2 z-[100] w-[90%] max-w-[390px] rounded-2xl px-4 py-3 bg-[#170b30] border border-amber-400/70 shadow-[0_8px_25px_rgba(0,0,0,0.8)] flex items-center gap-3 pointer-events-none">
+    <span id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <p id="toastText" class="text-[12.5px] font-semibold text-white leading-snug"></p>
+  </div>
 
-  <main class="auth-card">
-    <div class="tab-switch">
-      <button type="button" class="switch-btn active" id="btnTabLogin" onclick="switchAuth('login')">Sign In</button>
-      <button type="button" class="switch-btn" id="btnTabReg" onclick="switchAuth('register')">Create Account</button>
-    </div>
+  <div class="app-container flex flex-col justify-between">
 
-    <!-- LOGIN -->
-    <form id="formLogin" class="form-box active" onsubmit="handleLogin(event)">
-      <div class="form-title">Welcome Back</div>
-      <p class="form-desc">Sign in to access your CONNECT Dashboard.</p>
-
-      <div class="field">
-        <label for="loginEmail">Email Address</label>
-        <div class="input-wrap">
-          <span class="input-icon">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </span>
-          <input type="email" id="loginEmail" placeholder="example@gmail.com" required />
+    <!-- ১. টপ বার -->
+    <header class="enterprise-topbar sticky top-0 z-40 px-3.5 py-2.5 flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+        <svg viewBox="0 0 100 100" class="w-9 h-9 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]">
+          <defs>
+            <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff5a8" />
+              <stop offset="45%" stop-color="#ffc114" />
+              <stop offset="100%" stop-color="#cc7700" />
+            </linearGradient>
+          </defs>
+          <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+          <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+        </svg>
+        <div class="leading-none">
+          <div class="flex items-center gap-1">
+            <span class="text-[19px] font-black italic tracking-wider connect-brand">CONNECT</span>
+            <span class="px-1.5 py-[1px] rounded bg-purple-600/40 border border-purple-400/50 text-[8px] font-bold text-purple-200 tracking-widest">GLOBAL</span>
+          </div>
+          <p class="text-[9px] text-gray-400 font-medium tracking-wider mt-0.5">DIGITAL NETWORK ECOSYSTEM</p>
         </div>
       </div>
 
-      <div class="field">
-        <label for="loginPass">Password</label>
-        <div class="input-wrap">
-          <span class="input-icon">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </span>
-          <input type="password" id="loginPass" placeholder="Enter your password" required />
-          <button type="button" class="eye-btn" onclick="togglePass('loginPass', this)">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="openVideoGuide()" class="w-8 h-8 rounded-full bg-purple-600/30 border border-purple-400/50 text-purple-200 flex items-center justify-center text-xs cursor-pointer" title="How to Open Account">
+          <i class="fa-solid fa-play ml-0.5"></i>
+        </button>
+
+        <a id="topDownloadBtn" href="https://connect24hx.github.io/CONNECT/CONNECT.apk" download="CONNECT.apk" onclick="showToast('Downloading CONNECT Mobile App...')" class="gold-cta-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 shadow-[0_0_16px_rgba(251,191,36,0.5)]">
+          <i class="fa-solid fa-download text-[10px]"></i>
+          <span>Download App</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="px-3.5 relative z-10 flex-1">
+      <!-- ২. হিরো ব্র্যান্ড হেডার -->
+      <div class="relative text-center mb-4">
+        <svg viewBox="0 0 200 200" class="orbit-ring w-32 h-32 absolute -top-6 left-1/2 -translate-x-1/2 opacity-15 pointer-events-none">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#fbbf24" stroke-width="1" stroke-dasharray="6 6" />
+          <circle cx="100" cy="100" r="65" fill="none" stroke="#a855f7" stroke-width="1" stroke-dasharray="3 5" />
+        </svg>
+
+        <div class="inline-flex items-center justify-center gap-2 mb-1">
+          <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_16px_rgba(251,191,36,0.75)]">
+            <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+            <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+          </svg>
+          <h1 class="text-[30px] font-black italic tracking-wider connect-brand leading-none">CONNECT</h1>
+        </div>
+        <p class="text-[11.5px] text-gray-300 font-medium tracking-wide">
+          Work • Resell • Grow Your Global Income
+        </p>
+      </div>
+
+      <!-- ৩. মেইন লগইন ও রেজিস্ট্রেশন কার্ড -->
+      <section class="vip-auth-card rounded-[24px] p-4 mb-5">
+        <div class="tab-shell rounded-2xl p-1 grid grid-cols-2 gap-1 mb-4">
+          <button type="button" id="tabSignIn" onclick="switchAuthTab('signin')" class="auth-tab-btn active py-2.5 rounded-xl text-[13px] font-bold cursor-pointer">
+            Sign In
+          </button>
+          <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="auth-tab-btn py-2.5 rounded-xl text-[13px] font-bold cursor-pointer">
+            Create Account
           </button>
         </div>
-      </div>
 
-      <div class="captcha-wrap" id="cf-login"></div>
+        <!-- SIGN IN -->
+        <form id="signInForm" onsubmit="handleSignIn(event)" class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-[19px] font-extrabold text-white leading-tight">Welcome Back</h3>
+              <p class="text-[11px] text-gray-400 mt-0.5">Access your global earning dashboard.</p>
+            </div>
+            <button type="button" onclick="openVideoGuide()" class="video-guide-btn px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-amber-300 flex items-center gap-1 flex-shrink-0 cursor-pointer">
+              <i class="fa-solid fa-circle-play text-xs"></i> Guide
+            </button>
+          </div>
 
-      <button type="submit" class="btn-submit" id="loginBtn">Sign In to Dashboard</button>
-    </form>
+          <div>
+            <label class="text-[11.5px] text-purple-200 font-semibold block mb-1.5">Email Address</label>
+            <div class="vip-input-wrap rounded-xl px-3.5 py-3 flex items-center gap-2.5">
+              <i class="fa-regular fa-envelope text-amber-300 text-sm"></i>
+              <input id="loginEmail" type="email" placeholder="example@gmail.com" class="vip-field" required />
+            </div>
+          </div>
 
-    <!-- REGISTER -->
-    <form id="formRegister" class="form-box" onsubmit="handleRegister(event)">
-      <div class="form-title">Create Free Account</div>
-      <p class="form-desc">Join CONNECT for free and get your sequential ID.</p>
+          <div>
+            <label class="text-[11.5px] text-purple-200 font-semibold block mb-1.5">Password</label>
+            <div class="vip-input-wrap rounded-xl px-3.5 py-3 flex items-center gap-2.5">
+              <i class="fa-solid fa-lock text-amber-300 text-sm"></i>
+              <input id="loginPassword" type="password" placeholder="Enter your password" class="vip-field" required />
+              <button type="button" onclick="togglePassword('loginPassword', this)" class="text-gray-400 hover:text-white px-1">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
 
-      <div class="field">
-        <label for="regName">Full Name (Account Name)</label>
-        <div class="input-wrap">
-          <span class="input-icon">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </span>
-          <input type="text" id="regName" placeholder="Enter your full name" required />
-        </div>
-      </div>
+          <div class="flex items-center justify-between text-[11.5px] pt-0.5">
+            <label class="flex items-center gap-1.5 text-gray-300 cursor-pointer">
+              <input type="checkbox" checked class="accent-amber-400 w-3.5 h-3.5 rounded" />
+              <span>Remember me</span>
+            </label>
+            <button type="button" onclick="openPage('forgotPassPage')" class="text-amber-300 font-semibold hover:underline cursor-pointer">
+              Forgot Password?
+            </button>
+          </div>
 
-      <div class="field">
-        <label for="regEmail">Email Address</label>
-        <div class="input-wrap">
-          <span class="input-icon">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </span>
-          <input type="email" id="regEmail" placeholder="example@gmail.com" required />
-        </div>
-      </div>
+          <div class="cf-box rounded-xl px-2 py-1.5">
+            <div id="cf-login"></div>
+          </div>
 
-      <div class="field">
-        <label for="regPass">Create Password</label>
-        <div class="input-wrap">
-          <span class="input-icon">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </span>
-          <input type="password" id="regPass" placeholder="Minimum 6 characters" minlength="6" required />
-          <button type="button" class="eye-btn" onclick="togglePass('regPass', this)">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <button type="submit" id="loginSubmitBtn" class="gold-cta-btn w-full py-3.5 rounded-2xl font-extrabold text-[15px] cursor-pointer flex items-center justify-center gap-1.5">
+            <span>Sign In to Dashboard</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
+        </form>
+
+        <!-- CREATE ACCOUNT -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-[19px] font-extrabold text-white leading-tight">Create Free Account</h3>
+              <p class="text-[11px] text-gray-400 mt-0.5">Join free & get your sequential ID.</p>
+            </div>
+            <button type="button" onclick="openVideoGuide()" class="video-guide-btn px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-amber-300 flex items-center gap-1 flex-shrink-0 cursor-pointer">
+              <i class="fa-solid fa-circle-play text-xs"></i> Watch Video
+            </button>
+          </div>
+
+          <div>
+            <label class="text-[11.5px] text-purple-200 font-semibold block mb-1">Full Name (Account Name)</label>
+            <div class="vip-input-wrap rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+              <i class="fa-regular fa-user text-amber-300 text-sm"></i>
+              <input id="regName" type="text" placeholder="Enter your full name" class="vip-field" required />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11.5px] text-purple-200 font-semibold block mb-1">Email Address</label>
+            <div class="vip-input-wrap rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+              <i class="fa-regular fa-envelope text-amber-300 text-sm"></i>
+              <input id="regEmail" type="email" placeholder="example@gmail.com" class="vip-field" required />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11.5px] text-purple-200 font-semibold block mb-1">Create Password</label>
+            <div class="vip-input-wrap rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+              <i class="fa-solid fa-lock text-amber-300 text-sm"></i>
+              <input id="regPassword" type="password" minlength="6" placeholder="Minimum 6 characters" class="vip-field" required />
+              <button type="button" onclick="togglePassword('regPassword', this)" class="text-gray-400 hover:text-white px-1">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11.5px] text-purple-200 font-semibold block mb-1">Upline ID (Referral ID)</label>
+            <div class="vip-input-wrap rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+              <i class="fa-solid fa-users text-amber-300 text-sm"></i>
+              <input id="regUpline" type="number" value="1" min="0" placeholder="1" class="vip-field" />
+            </div>
+            <p class="text-[10px] text-purple-300 mt-1">Leave empty or enter 0 if you do not have an Upline ID.</p>
+          </div>
+
+          <div class="cf-box rounded-xl px-2 py-1.5">
+            <div id="cf-reg"></div>
+          </div>
+
+          <button type="submit" id="regSubmitBtn" class="gold-cta-btn w-full py-3.5 rounded-2xl font-extrabold text-[15px] cursor-pointer flex items-center justify-center gap-1.5">
+            <span>Create Free Account</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+
+          <p class="text-[10px] text-center text-gray-400 pt-0.5">
+            By creating an account, you agree to our <span class="text-purple-300 underline">Terms</span> & <span class="text-purple-300 underline">Privacy Policy</span>.
+          </p>
+        </form>
+      </section>
+
+      <!-- ৪. নিচের গ্লোবাল স্ট্যাটস ও সুবিধা -->
+      <section class="space-y-3.5">
+        <div>
+          <p class="text-[10.5px] uppercase tracking-widest text-amber-300 font-bold text-center mb-2">
+            Live Global Platform Statistics
+          </p>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="stat-box-gold rounded-2xl py-2.5 px-1.5">
+              <i class="fa-solid fa-sack-dollar text-amber-300 text-base mb-1"></i>
+              <p class="text-[15px] font-black gold-text leading-tight">$2.45M+</p>
+              <p class="text-[9.5px] text-gray-300 font-medium mt-0.5">Total Earned</p>
+            </div>
+
+            <div class="stat-box-green rounded-2xl py-2.5 px-1.5">
+              <i class="fa-solid fa-money-bill-transfer text-emerald-400 text-base mb-1"></i>
+              <p class="text-[15px] font-black text-green-400 leading-tight">$1.89M+</p>
+              <p class="text-[9.5px] text-gray-300 font-medium mt-0.5">Total Withdrawn</p>
+            </div>
+
+            <div class="stat-box-purple rounded-2xl py-2.5 px-1.5">
+              <i class="fa-solid fa-earth-americas text-purple-300 text-base mb-1"></i>
+              <p class="text-[15px] font-black text-white leading-tight">120+</p>
+              <p class="text-[9.5px] text-gray-300 font-medium mt-0.5">Countries Supported</p>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="field">
-        <label for="regUpline">Upline ID (Referral ID)</label>
-        <div class="input-wrap">
-          <span class="input-icon">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </span>
-          <input type="number" id="regUpline" placeholder="Enter Upline ID (e.g. 1)" min="0" />
+        <div>
+          <p class="text-[10.5px] uppercase tracking-widest text-purple-300 font-bold text-center mb-2">
+            Everything Inside One Global App
+          </p>
+          <div class="grid grid-cols-3 gap-2 text-center text-[10.5px] font-bold">
+            <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
+              <i class="fa-solid fa-briefcase text-sky-400 text-sm"></i>
+              <span class="text-white">Free Jobs</span>
+              <span class="text-[9px] text-gray-400 font-normal">Daily Microjobs</span>
+            </div>
+
+            <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
+              <i class="fa-solid fa-plug text-cyan-400 text-sm"></i>
+              <span class="text-white">Job API</span>
+              <span class="text-[9px] text-gray-400 font-normal">24/7 Live Tasks</span>
+            </div>
+
+            <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
+              <i class="fa-solid fa-store text-amber-400 text-sm"></i>
+              <span class="text-white">Resell Shop</span>
+              <span class="text-[9px] text-gray-400 font-normal">Own Profit</span>
+            </div>
+
+            <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
+              <i class="fa-solid fa-sitemap text-purple-400 text-sm"></i>
+              <span class="text-white">VIP Matrix</span>
+              <span class="text-[9px] text-gray-400 font-normal">Auto Recycle</span>
+            </div>
+
+            <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
+              <i class="fa-solid fa-bolt text-emerald-400 text-sm"></i>
+              <span class="text-white">Instant Withdraw</span>
+              <span class="text-[9px] text-gray-400 font-normal">Fast Cashout</span>
+            </div>
+
+            <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
+              <i class="fa-solid fa-users text-pink-400 text-sm"></i>
+              <span class="text-white">50K+ Earners</span>
+              <span class="text-[9px] text-gray-400 font-normal">24/7 Support</span>
+            </div>
+          </div>
         </div>
-        <span class="upline-hint">Leave empty or enter 0 if you do not have an Upline ID.</span>
-      </div>
 
-      <div class="captcha-wrap" id="cf-reg"></div>
+        <p class="text-[11px] text-purple-200 font-medium text-center px-2 leading-relaxed pt-1">
+          "Start with Zero Investment — Earn, Withdraw Instantly & Grow Across 120+ Countries."
+        </p>
 
-      <button type="submit" class="btn-submit" id="regBtn">Create Free Account</button>
-    </form>
-  </main>
-
-  <footer class="auth-footer">
-    <div class="free-note">
-      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <span>100% Free Registration &bull; Zero Investment</span>
+        <p class="text-[10px] text-gray-500 text-center">
+          © 2026 CONNECT Global Network. All Rights Reserved.
+        </p>
+      </section>
     </div>
-    <a id="apkDownloadBtn" href="https://connect24hx.github.io/CONNECT/CONNECT.apk" download="CONNECT.apk" class="dl-pill-btn" style="display:none;">
-      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Download Android App (.apk)</span>
-    </a>
-  </footer>
-</div>
 
-<div class="toast" id="toast">Message</div>
+  </div>
 
-<script>
-  document.addEventListener('contextmenu', e => e.preventDefault());
+  <!-- FULL PAGE 1: ACCOUNT OPENING VIDEO TUTORIAL -->
+  <div id="videoGuidePage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <header class="relative z-10 flex items-center justify-between mb-5">
+      <button type="button" onclick="closeVideoGuide()" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[18px] font-black italic tracking-wide connect-brand">HOW TO OPEN ACCOUNT</h2>
+      <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+        <i class="fa-solid fa-video"></i>
+      </div>
+    </header>
 
-  const TURNSTILE_SITE_KEY = "0x4AAAAAAG3gXatXKRQHs2uZ";
-  const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
+    <div class="relative z-10 vip-auth-card rounded-2xl p-3 mb-4">
+      <div class="w-full aspect-video rounded-xl overflow-hidden bg-black border border-purple-500/40 relative">
+        <iframe id="tutorialIframe" class="w-full h-full hidden" src="" title="How to Open Account" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <video id="tutorialVideoTag" class="w-full h-full object-cover hidden" controls playsinline></video>
 
-  let loginToken = "";
-  let regToken = "";
-  let loginWidgetId = null;
-  let regWidgetId = null;
+        <div id="demoVideoPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-[#190a36] to-[#070312]">
+          <button type="button" onclick="playDemoTutorial()" class="w-16 h-16 rounded-full bg-gradient-to-b from-amber-300 to-amber-600 text-black text-2xl flex items-center justify-center shadow-[0_0_24px_rgba(251,191,36,0.7)] mb-3">
+            <i class="fa-solid fa-play ml-1"></i>
+          </button>
+          <p class="text-[14px] font-extrabold text-white">Official Account Opening Guide</p>
+          <p class="text-[11px] text-purple-200 mt-1">Tap Play to watch how to register & earn</p>
+        </div>
+      </div>
+    </div>
 
-  function getDeviceId() {
-    try {
-      if (window.ConnectApp && typeof window.ConnectApp.getDeviceId === 'function') {
-        return window.ConnectApp.getDeviceId() || '';
+    <div class="relative z-10 glass-box rounded-2xl p-4 space-y-3">
+      <h3 class="text-[14px] font-bold text-amber-300 flex items-center gap-1.5">
+        <i class="fa-solid fa-list-ol"></i> Quick 4-Step Guide
+      </h3>
+
+      <div class="space-y-2.5 text-[12px] text-gray-200">
+        <div class="flex items-start gap-2.5 bg-white/5 rounded-xl p-2.5 border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">1</span>
+          <p>Tap <strong class="text-white">Create Account</strong> tab at the top.</p>
+        </div>
+        <div class="flex items-start gap-2.5 bg-white/5 rounded-xl p-2.5 border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">2</span>
+          <p>Enter your <strong class="text-white">Full Name</strong>, <strong class="text-white">Gmail</strong>, and <strong class="text-white">Password</strong>.</p>
+        </div>
+        <div class="flex items-start gap-2.5 bg-white/5 rounded-xl p-2.5 border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">3</span>
+          <p>Verify <strong class="text-amber-300">Upline ID</strong> (enter sponsor's ID or 0).</p>
+        </div>
+        <div class="flex items-start gap-2.5 bg-white/5 rounded-xl p-2.5 border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">4</span>
+          <p>Tap <strong class="text-amber-300">Create Free Account</strong> to get your sequential ID!</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="closeVideoGuide(); switchAuthTab('register');" class="gold-cta-btn w-full py-3 rounded-xl font-extrabold text-[14px]">
+        Got It! Create Account Now
+      </button>
+    </div>
+  </div>
+
+  <!-- FULL PAGE 2: FORGOT PASSWORD -->
+  <div id="forgotPassPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <header class="relative z-10 flex items-center justify-between mb-6">
+      <button type="button" onclick="closePage('forgotPassPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[18px] font-black italic tracking-wide connect-brand">RESET PASSWORD</h2>
+      <div class="w-10 h-10 rounded-full bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300">
+        <i class="fa-solid fa-key"></i>
+      </div>
+    </header>
+
+    <form id="resetForm" onsubmit="handleForgotPassword(event)" class="relative z-10 vip-auth-card rounded-2xl p-4 space-y-4">
+      <div>
+        <h3 class="text-[18px] font-extrabold text-white">Forgot Your Password?</h3>
+        <p class="text-[12px] text-gray-300 mt-1">Enter your registered email address and we will send a password reset link.</p>
+      </div>
+
+      <div>
+        <label class="text-[11.5px] text-purple-200 font-semibold block mb-1.5">Registered Email</label>
+        <div class="vip-input-wrap rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+          <i class="fa-regular fa-envelope text-amber-300 text-sm"></i>
+          <input id="resetEmail" type="email" placeholder="example@gmail.com" class="vip-field" required />
+        </div>
+      </div>
+
+      <div class="cf-box rounded-xl px-2 py-1.5">
+        <div id="cf-reset"></div>
+      </div>
+
+      <button type="submit" id="resetSubmitBtn" class="gold-cta-btn w-full py-3.5 rounded-2xl font-extrabold text-[14.5px]">
+        Send Reset Link
+      </button>
+    </form>
+
+    <!-- NEW PASSWORD FORM (Shown if user clicks Email Reset Link) -->
+    <form id="newPassForm" onsubmit="handleUpdatePassword(event)" class="hidden relative z-10 vip-auth-card rounded-2xl p-4 space-y-4 mt-4">
+      <div>
+        <h3 class="text-[18px] font-extrabold text-amber-300">Set New Password</h3>
+        <p class="text-[12px] text-gray-300 mt-1">Enter your new password below.</p>
+      </div>
+      <div>
+        <label class="text-[11.5px] text-purple-200 font-semibold block mb-1.5">New Password</label>
+        <div class="vip-input-wrap rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+          <i class="fa-solid fa-lock text-amber-300 text-sm"></i>
+          <input id="newPasswordInput" type="password" minlength="6" placeholder="Minimum 6 characters" class="vip-field" required />
+        </div>
+      </div>
+      <button type="submit" id="updatePassBtn" class="gold-cta-btn w-full py-3.5 rounded-2xl font-extrabold text-[14.5px]">
+        Save New Password
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+
+    const TUTORIAL_VIDEO_URL = '';
+    const TURNSTILE_SITE_KEY = "0x4AAAAAAG3gXatXKRQHs2uZ";
+    const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
+
+    let loginToken = "";
+    let regToken = "";
+    let resetToken = "";
+    let loginWidgetId = null;
+    let regWidgetId = null;
+    let resetWidgetId = null;
+
+    window.initTurnstile = function () {
+      if (!window.turnstile) return;
+      loginWidgetId = turnstile.render('#cf-login', {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'dark',
+        callback: (token) => { loginToken = token; },
+        'expired-callback': () => { loginToken = ''; },
+        'error-callback': () => { loginToken = ''; }
+      });
+      regWidgetId = turnstile.render('#cf-reg', {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'dark',
+        callback: (token) => { regToken = token; },
+        'expired-callback': () => { regToken = ''; },
+        'error-callback': () => { regToken = ''; }
+      });
+      resetWidgetId = turnstile.render('#cf-reset', {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'dark',
+        callback: (token) => { resetToken = token; },
+        'expired-callback': () => { resetToken = ''; },
+        'error-callback': () => { resetToken = ''; }
+      });
+    };
+
+    function switchAuthTab(tab) {
+      const signInForm = document.getElementById('signInForm');
+      const registerForm = document.getElementById('registerForm');
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabRegister = document.getElementById('tabRegister');
+
+      if (tab === 'signin') {
+        signInForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabSignIn.classList.add('active');
+        tabRegister.classList.remove('active');
+      } else {
+        signInForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        tabRegister.classList.add('active');
+        tabSignIn.classList.remove('active');
       }
-    } catch (e) {}
-    return '';
-  }
-
-  window.initTurnstile = function () {
-    if (!window.turnstile) return;
-    loginWidgetId = turnstile.render('#cf-login', {
-      sitekey: TURNSTILE_SITE_KEY,
-      theme: 'dark',
-      callback: (token) => { loginToken = token; },
-      'expired-callback': () => { loginToken = ''; },
-      'error-callback': () => { loginToken = ''; }
-    });
-    regWidgetId = turnstile.render('#cf-reg', {
-      sitekey: TURNSTILE_SITE_KEY,
-      theme: 'dark',
-      callback: (token) => { regToken = token; },
-      'expired-callback': () => { regToken = ''; },
-      'error-callback': () => { regToken = ''; }
-    });
-  };
-
-  function switchAuth(mode) {
-    const isLogin = mode === 'login';
-    document.getElementById('btnTabLogin').classList.toggle('active', isLogin);
-    document.getElementById('btnTabReg').classList.toggle('active', !isLogin);
-    document.getElementById('formLogin').classList.toggle('active', isLogin);
-    document.getElementById('formRegister').classList.toggle('active', !isLogin);
-  }
-
-  function togglePass(inputId, btn) {
-    const inp = document.getElementById(inputId);
-    const isHidden = inp.type === 'password';
-    inp.type = isHidden ? 'text' : 'password';
-    btn.style.color = isHidden ? '#38bdf8' : '#94a3b8';
-  }
-
-  window.addEventListener('DOMContentLoaded', async () => {
-    if (!isAndroidApp) {
-      document.getElementById('apkDownloadBtn').style.display = 'inline-flex';
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const refId = params.get('ref');
-    if (refId) {
-      switchAuth('register');
-      document.getElementById('regUpline').value = refId;
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash text-amber-300';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
     }
 
-    if (sb) {
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) window.location.href = 'index.html';
+    function openPage(id) {
+      const page = document.getElementById(id);
+      page.scrollTop = 0;
+      page.classList.add('active');
+      document.body.style.overflow = 'hidden';
     }
-  });
-
-  async function handleLogin(e) {
-    e.preventDefault();
-    if (!sb) return showToast('Supabase config error!');
-    if (!loginToken) return showToast('Please complete the security check!');
-
-    const btn = document.getElementById('loginBtn');
-    btn.disabled = true;
-    btn.innerText = 'Signing in...';
-
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPass').value;
-
-    const { error } = await sb.auth.signInWithPassword({
-      email,
-      password,
-      options: { captchaToken: loginToken }
-    });
-
-    if (error) {
-      btn.disabled = false;
-      btn.innerText = 'Sign In to Dashboard';
-      loginToken = '';
-      if (window.turnstile && loginWidgetId !== null) turnstile.reset(loginWidgetId);
-      showToast(error.message);
-      return;
+    function closePage(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
     }
 
-    const deviceId = getDeviceId();
-    if (deviceId) {
-      await sb.rpc('bind_device_id', { p_device_id: deviceId });
+    function openVideoGuide() {
+      openPage('videoGuidePage');
+      if (TUTORIAL_VIDEO_URL) loadConfiguredVideo();
     }
 
-    showToast('Login Successful!');
-    window.location.href = 'index.html';
-  }
+    function closeVideoGuide() {
+      closePage('videoGuidePage');
+      document.getElementById('tutorialIframe').src = '';
+      document.getElementById('tutorialVideoTag').pause();
+    }
 
-  async function handleRegister(e) {
-    e.preventDefault();
-    if (!sb) return showToast('Supabase config error!');
-    if (!regToken) return showToast('Please complete the security check!');
+    function loadConfiguredVideo() {
+      const placeholder = document.getElementById('demoVideoPlaceholder');
+      const iframe = document.getElementById('tutorialIframe');
+      const videoTag = document.getElementById('tutorialVideoTag');
 
-    const btn = document.getElementById('regBtn');
-    btn.disabled = true;
-    btn.innerText = 'Checking device...';
+      placeholder.classList.add('hidden');
+      if (TUTORIAL_VIDEO_URL.includes('youtube.com') || TUTORIAL_VIDEO_URL.includes('youtu.be') || TUTORIAL_VIDEO_URL.includes('vimeo.com')) {
+        videoTag.classList.add('hidden');
+        iframe.classList.remove('hidden');
+        iframe.src = TUTORIAL_VIDEO_URL;
+      } else {
+        iframe.classList.add('hidden');
+        videoTag.classList.remove('hidden');
+        videoTag.src = TUTORIAL_VIDEO_URL;
+        videoTag.play();
+      }
+    }
 
-    const deviceId = getDeviceId();
-    if (deviceId) {
-      const { data: canRegister } = await sb.rpc('check_device_available', { p_device_id: deviceId });
-      if (canRegister === false) {
+    function playDemoTutorial() {
+      if (TUTORIAL_VIDEO_URL) loadConfiguredVideo();
+      else showToast('Tutorial video coming soon!');
+    }
+
+    async function handleSignIn(e) {
+      e.preventDefault();
+      if (!sb) return showToast('Supabase configuration error!', 'error');
+      if (!loginToken) return showToast('Please wait for Cloudflare security check!', 'error');
+
+      const btn = document.getElementById('loginSubmitBtn');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Signing in...</span>';
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      const { error } = await sb.auth.signInWithPassword({
+        email,
+        password,
+        options: { captchaToken: loginToken }
+      });
+
+      if (error) {
         btn.disabled = false;
-        btn.innerText = 'Create Free Account';
-        showToast('এই ফোনে ইতিমধ্যেই একটি অ্যাকাউন্ট খোলা আছে!');
+        btn.innerHTML = oldHtml;
+        loginToken = '';
+        if (window.turnstile && loginWidgetId !== null) turnstile.reset(loginWidgetId);
+        showToast(error.message, 'error');
         return;
       }
+
+      showToast('Signed in! Loading CONNECT Dashboard...');
+      window.location.href = 'index.html';
     }
 
-    btn.innerText = 'Creating Account...';
+    async function handleRegister(e) {
+      e.preventDefault();
+      if (!sb) return showToast('Supabase configuration error!', 'error');
+      if (!regToken) return showToast('Please wait for Cloudflare security check!', 'error');
 
-    const full_name = document.getElementById('regName').value.trim();
-    const email = document.getElementById('regEmail').value.trim();
-    const password = document.getElementById('regPass').value;
-    const upline_id = parseInt(document.getElementById('regUpline').value.trim() || '0', 10);
+      const btn = document.getElementById('regSubmitBtn');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Creating Account...</span>';
 
-    const { data, error } = await sb.auth.signUp({
-      email,
-      password,
-      options: {
-        captchaToken: regToken,
-        data: { full_name, upline_id }
+      const full_name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const upline_id = parseInt(document.getElementById('regUpline').value.trim() || '0', 10);
+
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          captchaToken: regToken,
+          data: { full_name, upline_id }
+        }
+      });
+
+      if (error) {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+        regToken = '';
+        if (window.turnstile && regWidgetId !== null) turnstile.reset(regWidgetId);
+        showToast(error.message, 'error');
+        return;
+      }
+
+      if (!data.session) {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+        showToast('Please turn OFF Confirm Email in Supabase.', 'error');
+        return;
+      }
+
+      showToast(`Account created for ${full_name}! Welcome to CONNECT.`);
+      window.location.href = 'index.html';
+    }
+
+    async function handleForgotPassword(e) {
+      e.preventDefault();
+      if (!sb) return showToast('Supabase configuration error!', 'error');
+      if (!resetToken) return showToast('Please complete Cloudflare security check!', 'error');
+
+      const btn = document.getElementById('resetSubmitBtn');
+      btn.disabled = true;
+      btn.innerText = 'Sending...';
+
+      const email = document.getElementById('resetEmail').value.trim();
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        captchaToken: resetToken,
+        redirectTo: 'https://connect24hx.github.io/CONNECT/login.html'
+      });
+
+      btn.disabled = false;
+      btn.innerText = 'Send Reset Link';
+      resetToken = '';
+      if (window.turnstile && resetWidgetId !== null) turnstile.reset(resetWidgetId);
+
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      e.target.reset();
+      closePage('forgotPassPage');
+      showToast(`Password reset link sent to ${email}!`);
+    }
+
+    async function handleUpdatePassword(e) {
+      e.preventDefault();
+      if (!sb) return;
+      const newPassword = document.getElementById('newPasswordInput').value;
+      const { error } = await sb.auth.updateUser({ password: newPassword });
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+      showToast('Password updated successfully!');
+      window.location.href = 'index.html';
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (isAndroidApp) {
+        document.getElementById('topDownloadBtn').style.display = 'none';
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('ref')) {
+        document.getElementById('regUpline').value = urlParams.get('ref');
+        switchAuthTab('register');
+      }
+
+      if (sb) {
+        sb.auth.onAuthStateChange((event) => {
+          if (event === 'PASSWORD_RECOVERY') {
+            openPage('forgotPassPage');
+            document.getElementById('resetForm').classList.add('hidden');
+            document.getElementById('newPassForm').classList.remove('hidden');
+          }
+        });
+
+        if (!window.location.hash.includes('type=recovery')) {
+          const { data: { session } } = await sb.auth.getSession();
+          if (session) window.location.href = 'index.html';
+        }
       }
     });
 
-    if (error) {
-      btn.disabled = false;
-      btn.innerText = 'Create Free Account';
-      regToken = '';
-      if (window.turnstile && regWidgetId !== null) turnstile.reset(regWidgetId);
-      showToast(error.message);
-      return;
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastText').innerText = msg;
+
+      if (type === 'error') {
+        icon.className = 'w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+      } else {
+        icon.className = 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      }
+
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
     }
-
-    if (!data.session) {
-      btn.disabled = false;
-      btn.innerText = 'Create Free Account';
-      showToast('Supabase-এ Confirm Email অপশন OFF করুন!');
-      return;
-    }
-
-    if (deviceId) {
-      await sb.rpc('bind_device_id', { p_device_id: deviceId });
-    }
-
-    showToast('Account Created!');
-    window.location.href = 'index.html';
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.innerText = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
-</script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initTurnstile&render=explicit" async defer></script>
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initTurnstile&render=explicit" async defer></script>
 
 </body>
 </html>
