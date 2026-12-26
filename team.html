@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CONNECT - Single VIP Matrix &amp; Team ($0.30 Plan)</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Outfit', sans-serif;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #030108;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    body { display: flex; justify-content: center; }
+
+    input, select, textarea { user-select: text; -webkit-user-select: text; }
+
+    .app-container {
+      width: 100%; max-width: 430px; min-height: 100vh;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      position: relative; padding-bottom: 92px; overflow-x: hidden;
+    }
+
+    .connect-brand {
+      background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .header-waves { position: absolute; top: 0; left: 0; right: 0; height: 155px; pointer-events: none; z-index: 0; overflow: hidden; }
+
+    .header-icon-btn {
+      background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.65); box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+    }
+
+    .hero-team-card {
+      border: 1.6px solid transparent;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 32%, transparent 65%, rgba(255, 215, 80, 0.07) 100%),
+        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 12% 85%, rgba(147, 51, 234, 0.35) 0%, transparent 55%),
+        linear-gradient(145deg, #1b0d38 0%, #0b0517 50%, #1c1103 100%),
+        linear-gradient(135deg, #ffe066 0%, #f59e0b 35%, #9333ea 75%, #c084fc 100%);
+      background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 22px rgba(147, 51, 234, 0.24);
+    }
+
+    .matrix-program-card {
+      border: 1.5px solid transparent;
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.14) 0%, transparent 55%),
+        linear-gradient(180deg, #120826 0%, #070312 100%),
+        linear-gradient(135deg, #a855f7 0%, #6d28d9 45%, #fbbf24 100%);
+      background-origin: padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+    }
+
+    .slot-box { transition: transform 0.15s ease, box-shadow 0.2s ease; cursor: pointer; }
+    .slot-box:active { transform: scale(0.92); }
+
+    .slot-master {
+      background: radial-gradient(circle at 30% 25%, #fff5a8 0%, #ffc414 55%, #b45309 100%);
+      border: 2px solid #fff9cc; color: #1c1000; box-shadow: 0 0 20px rgba(251, 191, 36, 0.75);
+    }
+    .slot-filled-l1 {
+      background: linear-gradient(180deg, #a855f7 0%, #581c87 100%);
+      border: 1.6px solid #e9d5ff; color: #ffffff; box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+    }
+    .slot-filled-l2 {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+      border: 1.6px solid #bae6fd; color: #ffffff; box-shadow: 0 0 14px rgba(14, 165, 233, 0.6);
+    }
+    .slot-filled-l3 {
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      border: 1.6px solid #bbf7d0; color: #ffffff; box-shadow: 0 0 14px rgba(34, 197, 94, 0.6);
+    }
+    .slot-empty { background: rgba(255, 255, 255, 0.04); border: 1.5px dashed rgba(168, 85, 247, 0.45); color: #94a3b8; }
+
+    .inc-chip-blue { background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(56, 189, 248, 0.5); }
+    .inc-chip-purple { background: rgba(147, 51, 234, 0.16); border: 1px solid rgba(192, 132, 252, 0.5); }
+    .inc-chip-green { background: rgba(22, 163, 74, 0.16); border: 1px solid rgba(74, 222, 128, 0.5); }
+    .inc-chip-amber { background: rgba(217, 119, 6, 0.16); border: 1px solid rgba(251, 191, 36, 0.5); }
+    .inc-chip-pink { background: rgba(219, 39, 119, 0.16); border: 1px solid rgba(244, 114, 182, 0.5); }
+    .inc-chip-teal { background: rgba(13, 148, 136, 0.18); border: 1px solid rgba(45, 212, 191, 0.55); }
+    .inc-chip-indigo { background: rgba(79, 70, 229, 0.18); border: 1px solid rgba(129, 140, 248, 0.55); }
+
+    .split-purple {
+      background: radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.24) 0%, transparent 60%), linear-gradient(135deg, #1b0a38 0%, #080412 100%);
+      border: 1.3px solid rgba(168, 85, 247, 0.7);
+    }
+    .split-amber {
+      background: radial-gradient(circle at 85% 50%, rgba(251, 191, 36, 0.24) 0%, transparent 60%), linear-gradient(135deg, #291802 0%, #0d0701 100%);
+      border: 1.3px solid rgba(251, 191, 36, 0.7);
+    }
+
+    .gold-pill-btn {
+      background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%);
+      color: #140c00; box-shadow: 0 0 14px rgba(250, 204, 21, 0.5), inset 0 1px 1px #ffffff; border: 1px solid #fff6b3;
+    }
+
+    .glass-box { background: linear-gradient(180deg, rgba(24, 12, 48, 0.82) 0%, rgba(10, 5, 20, 0.96) 100%); border: 1.2px solid rgba(168, 85, 247, 0.38); }
+    .member-row { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); }
+
+    .bottom-nav {
+      background: linear-gradient(180deg, #140c26 0%, #07040d 100%);
+      border-top: 1.5px solid rgba(168, 85, 247, 0.4); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9); border-radius: 22px 22px 0 0;
+    }
+
+    .nav-active-pill {
+      background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%);
+      border: 1.2px solid rgba(233, 213, 255, 0.65); box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.5);
+    }
+
+    .full-page-screen {
+      position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: 100%; max-width: 430px; z-index: 80;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      overflow-y: auto; overflow-x: hidden; transform: translateX(100%); visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
+    }
+    .full-page-screen.active { transform: translateX(0); visibility: visible; }
+
+    .toast-box { transform: translate(-50%, -140%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .toast-box.show { transform: translate(-50%, 0); }
+
+    .center-screen {
+      width: 100%; max-width: 430px; min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, rgba(124, 34, 245, 0.24), transparent 50%), #05020d;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: #fbbf24;
+      animation: spin 0.7s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div id="loadingScreen" class="center-screen">
+    <div class="text-center">
+      <div class="spinner"></div>
+      <p class="text-xs text-purple-200/80 font-medium">Loading Team &amp; Matrix...</p>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box fixed top-4 left-1/2 z-[100] w-[90%] max-w-[390px] rounded-2xl px-4 py-3 bg-[#170b30] border border-amber-400/70 shadow-[0_8px_25px_rgba(0,0,0,0.8)] flex items-center gap-3 pointer-events-none">
+    <span id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <p id="toastText" class="text-[12.5px] font-semibold text-white leading-snug"></p>
+  </div>
+
+  <!-- MAIN TEAM & SINGLE MATRIX HOME -->
+  <div id="teamShell" class="app-container px-3 pt-3" style="display:none;">
+
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWave" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.85" />
+          </linearGradient>
+          <linearGradient id="purpleWave" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.55" />
+            <stop offset="60%" stop-color="#9333ea" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.5" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+        <path d="M-10 100 C95 160, 220 135, 440 85" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.8" />
+        <path d="M-10 112 C120 165, 290 140, 440 105" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.7" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-3.5 px-1">
+      <div class="flex items-center gap-2.5">
+        <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]">
+          <defs>
+            <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff5a8" />
+              <stop offset="45%" stop-color="#ffc114" />
+              <stop offset="100%" stop-color="#cc7700" />
+            </linearGradient>
+          </defs>
+          <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+          <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+        </svg>
+        <h1 class="text-[23px] font-black italic tracking-wide connect-brand leading-none">MY TEAM</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openPage('incomePlanPage')" class="header-icon-btn px-3 h-9 rounded-full flex items-center gap-1.5 text-amber-300 text-[11px] font-bold cursor-pointer">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>Plan Rules</span>
+        </button>
+        <button type="button" onclick="openPage('teamMembersPage')" class="header-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-white cursor-pointer">
+          <i class="fa-solid fa-users text-[15px]"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Row 1: Instant Monthly Activation Earnings -->
+    <section class="relative z-10 hero-team-card rounded-[20px] p-3.5 mb-3.5 overflow-hidden">
+      <div class="flex items-start justify-between gap-2 mb-2.5">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-[9.5px] font-extrabold tracking-wider inline-flex items-center gap-1 mb-1">
+            <i class="fa-solid fa-bolt text-[8.5px]"></i> INSTANT TEAM EARNINGS
+          </span>
+          <p class="text-[11px] text-gray-300 font-medium">Monthly Active Renewals ($0.03 / Active)</p>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <h2 id="instantSalaryDisplay" class="text-[28px] font-black gold-text leading-none">$0.00</h2>
+            <span class="text-[10px] text-emerald-400 font-bold">Withdrawable Anytime!</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="activateMyMonth()" id="myMonthBadge" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[10px] font-extrabold flex flex-col items-end flex-shrink-0 cursor-pointer">
+          <span><i class="fa-solid fa-bolt mr-0.5"></i> Activate Now</span>
+          <span class="text-[8.5px] text-gray-300 font-normal">$0.30 / Month</span>
+        </button>
+      </div>
+
+      <div class="mb-2.5">
+        <div class="flex justify-between text-[10.5px] mb-1">
+          <span class="text-purple-200 font-medium">Active This Month: <strong id="activeMembersRatio" class="text-white">0 / 0</strong></span>
+          <span id="activePercentText" class="text-amber-300 font-bold">0% Active</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-black/50 border border-white/10 overflow-hidden">
+          <div id="activeProgressBar" class="h-full rounded-full bg-gradient-to-r from-purple-500 via-amber-400 to-green-400" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[10.5px]">
+        <span class="text-emerald-300 font-semibold"><i class="fa-solid fa-unlock mr-1"></i>No Lock — Instant Credit &amp; Withdraw</span>
+        <button type="button" onclick="openPage('incomePlanPage')" class="text-amber-300 font-bold flex items-center gap-1 cursor-pointer">
+          <span>$0.30 Split</span>
+          <i class="fa-solid fa-chevron-right text-[9px]"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Row 2: SINGLE VIP MATRIX PROGRAM (1 / 2-4 / 5-8 / 9-13) -->
+    <section class="relative z-10 matrix-program-card rounded-[22px] p-3.5 mb-3.5">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-green-400 shadow-[0_0_8px_#4ade80]"></span>
+            <h3 class="text-[15px] font-extrabold text-white tracking-wide">VIP MATRIX PROGRAM</h3>
+          </div>
+          <p class="text-[10.5px] text-purple-200 mt-0.5">Only 1 Program • $0.30 Activation &amp; Recycle</p>
+        </div>
+
+        <div class="text-right">
+          <span class="px-2.5 py-1 rounded-full bg-purple-600/35 border border-purple-400/60 text-white text-[10.5px] font-extrabold inline-flex items-center gap-1">
+            <i class="fa-solid fa-arrows-rotate text-amber-300"></i>
+            Recycles: <span id="totalRecyclesDisplay" class="text-amber-300">00</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="py-2">
+        <div id="matrixPyramidGrid" class="space-y-3.5"></div>
+      </div>
+
+      <div class="mt-3 bg-black/40 border border-amber-400/30 rounded-xl px-2.5 py-1.5 text-[10px] text-gray-200 flex items-center justify-between">
+        <span><i class="fa-solid fa-arrows-rotate text-amber-300 mr-1"></i>Box 13 Recycle: <strong class="text-purple-300">50% Team ($0.06)</strong> + <strong class="text-amber-300">50% Pool ($0.06)</strong></span>
+        <strong id="cycleProgressText" class="text-white">0 / 12</strong>
+      </div>
+    </section>
+
+    <!-- Row 3: 8 Income Streams -->
+    <section class="relative z-10 glass-box rounded-2xl p-3 mb-3.5">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-[13px] font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-chart-pie text-amber-400 text-xs"></i>
+          <span>Team &amp; Work Income Streams</span>
+        </h3>
+        <button type="button" onclick="openPage('incomePlanPage')" class="text-[10.5px] text-amber-300 font-semibold">Rules &gt;</button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1.5 text-center">
+        <div class="inc-chip-blue rounded-xl py-1.5 px-1">
+          <p class="text-[9px] text-sky-200 truncate">Direct Refer</p>
+          <p id="incDirect" class="text-[12px] font-extrabold text-sky-400">$0.00</p>
+        </div>
+        <div class="inc-chip-purple rounded-xl py-1.5 px-1">
+          <p class="text-[9px] text-purple-200 truncate">Upline</p>
+          <p id="incUpline" class="text-[12px] font-extrabold text-purple-300">$0.00</p>
+        </div>
+        <div class="inc-chip-green rounded-xl py-1.5 px-1">
+          <p class="text-[9px] text-green-200 truncate">Downline</p>
+          <p id="incDownline" class="text-[12px] font-extrabold text-green-400">$0.00</p>
+        </div>
+        <div class="inc-chip-amber rounded-xl py-1.5 px-1">
+          <p class="text-[9px] text-amber-200 truncate">Team Inc.</p>
+          <p id="incTeam" class="text-[12px] font-extrabold gold-text">$0.00</p>
+        </div>
+
+        <div class="inc-chip-pink rounded-xl py-1.5 px-1">
+          <p class="text-[9px] text-pink-200 truncate">Global Pool</p>
+          <p id="incPool" class="text-[12px] font-extrabold text-pink-400">$0.00</p>
+        </div>
+        <div class="inc-chip-teal rounded-xl py-1.5 px-1">
+          <p class="text-[9px] text-teal-200 truncate">Team Task</p>
+          <p id="incTeamTask" class="text-[12px] font-extrabold text-teal-300">$0.00</p>
+        </div>
+        <div class="inc-chip-indigo rounded-xl py-1.5 px-1">
+          <p class="text-[9px] text-indigo-200 truncate">Team Sell</p>
+          <p id="incTeamSell" class="text-[12px] font-extrabold text-indigo-300">$0.00</p>
+        </div>
+        <div class="rounded-xl py-1.5 px-1 bg-amber-500/10 border border-amber-300/60">
+          <p class="text-[9px] text-amber-200 font-semibold truncate">ID:1 Mgmt</p>
+          <p id="incMgmt" class="text-[12px] font-extrabold text-white">$0.00</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 4: Total Team & Active Count -->
+    <section class="relative z-10 grid grid-cols-2 gap-2.5 mb-3.5">
+      <button type="button" onclick="openPage('teamMembersPage')" class="split-purple rounded-2xl p-3 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300 text-lg">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <div>
+            <p class="text-[10.5px] text-purple-200 font-medium leading-tight">Total Team</p>
+            <p id="totalTeamCountDisplay" class="text-[17px] font-extrabold text-white leading-tight mt-0.5">0</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-[10px] text-purple-300"></i>
+      </button>
+
+      <button type="button" onclick="openPage('teamMembersPage')" class="split-amber rounded-2xl p-3 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 text-lg">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <div>
+            <p class="text-[10.5px] text-amber-200 font-medium leading-tight" id="activeMonthLabel">Active</p>
+            <p id="splitActiveCount" class="text-[17px] font-extrabold gold-text leading-tight mt-0.5">0</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right text-[10px] text-amber-300"></i>
+      </button>
+    </section>
+
+    <!-- Row 5: Recent Monthly Activations -->
+    <section class="relative z-10 glass-box rounded-2xl p-3 mb-2">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-[14px] font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-bolt text-emerald-400 text-xs"></i>
+          <span>Recent Team Members</span>
+        </h3>
+        <button type="button" onclick="openPage('teamMembersPage')" class="text-[11px] text-amber-300 font-semibold flex items-center gap-1 cursor-pointer">
+          <span>View All</span>
+          <i class="fa-solid fa-chevron-right text-[9px]"></i>
+        </button>
+      </div>
+
+      <div id="homeTeamPreviewList" class="space-y-2"></div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[72px] px-2 flex items-center justify-around z-50">
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-house text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Dashboard</span>
+      </a>
+
+      <a href="works.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-briefcase text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Works</span>
+      </a>
+
+      <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="nav-active-pill flex flex-col items-center justify-center w-[76px] h-[58px] rounded-2xl text-white cursor-pointer">
+        <i class="fa-solid fa-users text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-semibold">Team</span>
+      </button>
+
+      <a href="wallet.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-wallet text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Wallet</span>
+      </a>
+
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-user text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- 1. FULL PAGE: MATRIX SLOT DETAIL -->
+  <div id="slotDetailPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-5">
+      <button type="button" onclick="closePage('slotDetailPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">MATRIX SLOT INFO</h2>
+      <div class="w-10 h-10 rounded-full bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300">
+        <i class="fa-solid fa-sitemap"></i>
+      </div>
+    </header>
+
+    <div id="slotDetailContent" class="relative z-10 space-y-4"></div>
+  </div>
+
+  <!-- 2. FULL PAGE: $0.30 PLAN & RULES -->
+  <div id="incomePlanPage" class="full-page-screen px-3.5 pt-3.5 pb-8 flex flex-col">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.45" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4 flex-shrink-0">
+      <button type="button" onclick="closePage('incomePlanPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">$0.30 PLAN &amp; RULES</h2>
+      <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+        <i class="fa-solid fa-scale-balanced"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 hero-team-card rounded-2xl p-4 mb-3.5">
+      <p class="text-[11px] text-amber-200 font-semibold uppercase tracking-wide">Per $0.30 Activation / Free Verify Task</p>
+      <p class="text-[12px] text-gray-200 leading-relaxed mt-1">
+        Every time a member activates (<strong class="text-white">$0.30</strong> or via Free Verify Key), earnings distribute <strong class="text-emerald-400">instantly</strong> (withdrawable anytime!):
+      </p>
+    </div>
+
+    <div class="relative z-10 glass-box rounded-2xl p-3.5 space-y-2.5 flex-1 text-[12px]">
+      <div class="member-row rounded-xl p-2.5 flex items-center justify-between">
+        <div>
+          <p class="font-bold text-sky-400">1. Direct Refer (30%)</p>
+          <p class="text-[10.5px] text-gray-400">Direct sponsor receives instantly</p>
+        </div>
+        <span class="font-black text-white text-[14px]">$0.09</span>
+      </div>
+
+      <div class="member-row rounded-xl p-2.5 flex items-center justify-between">
+        <div>
+          <p class="font-bold text-purple-300">2. Matrix Board Slots 2–13 (40%)</p>
+          <p class="text-[10.5px] text-gray-400">Upline/Downline (Box 13 = $0.06 Team + $0.06 Pool)</p>
+        </div>
+        <span class="font-black text-white text-[14px]">$0.12</span>
+      </div>
+
+      <div class="member-row rounded-xl p-2.5 flex items-center justify-between">
+        <div>
+          <p class="font-bold text-amber-300">3. Team / Monthly Renewal Income (10%)</p>
+          <p class="text-[10.5px] text-gray-400">Instant team bonus when members activate monthly</p>
+        </div>
+        <span class="font-black text-white text-[14px]">$0.03</span>
+      </div>
+
+      <div class="member-row rounded-xl p-2.5 flex items-center justify-between">
+        <div>
+          <p class="font-bold text-pink-400">4. Global Pool (10% + 50% of Box 13)</p>
+          <p class="text-[10.5px] text-gray-400">Shared among active qualifiers (3+ Directs / 1+ Recycle)</p>
+        </div>
+        <span class="font-black text-white text-[14px]">$0.03+</span>
+      </div>
+
+      <div class="member-row rounded-xl p-2.5 flex items-center justify-between border-teal-400/40">
+        <div>
+          <p class="font-bold text-teal-300">5. Team Task Commission (Works)</p>
+          <p class="text-[10.5px] text-gray-400">Earn 10% team bonus whenever your team completes tasks in Works</p>
+        </div>
+        <span class="font-black text-teal-300 text-[13px]">10%</span>
+      </div>
+
+      <div class="member-row rounded-xl p-2.5 flex items-center justify-between border-indigo-400/40">
+        <div>
+          <p class="font-bold text-indigo-300">6. Team Product Sell Bonus</p>
+          <p class="text-[10.5px] text-gray-400">Earn commission whenever your team sells any product in Shop</p>
+        </div>
+        <span class="font-black text-indigo-300 text-[13px]">5%</span>
+      </div>
+
+      <div class="rounded-xl p-2.5 bg-amber-500/15 border border-amber-400/60 flex items-center justify-between">
+        <div>
+          <p class="font-extrabold text-amber-300">7. Company Management → ID: 1 (10%)</p>
+          <p class="text-[10px] text-gray-200">Automatically sent to Root ID #1 for server &amp; company management</p>
+        </div>
+        <span class="font-black gold-text text-[15px]">$0.03</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. FULL PAGE: ALL TEAM MEMBERS -->
+  <div id="teamMembersPage" class="full-page-screen px-3.5 pt-3.5 pb-8 flex flex-col">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4 flex-shrink-0">
+      <button type="button" onclick="closePage('teamMembersPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">TEAM MEMBERS</h2>
+      <div class="w-10 h-10 rounded-full bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300">
+        <i class="fa-solid fa-users"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 grid grid-cols-3 gap-2 mb-4 flex-shrink-0">
+      <button type="button" onclick="filterTeamMembers('all', this)" class="tm-tab py-2 rounded-xl bg-purple-600 text-white text-[11.5px] font-bold">All</button>
+      <button type="button" onclick="filterTeamMembers('active', this)" class="tm-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11.5px] font-semibold">Active</button>
+      <button type="button" onclick="filterTeamMembers('inactive', this)" class="tm-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11.5px] font-semibold">Due</button>
+    </div>
+
+    <div id="fullMembersList" class="relative z-10 space-y-2.5 flex-1"></div>
+  </div>
+
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+
+    const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
+    const CACHE_KEY = "connect_cached_profile_v1";
+    const TEAM_RENEWAL_EARNING = 0.03;
+
+    let currentProfile = null;
+    let totalTeamCount = 0;
+    let activeTeamCount = 0;
+    let totalRecycles = 0;
+    let currentMemberFilter = 'all';
+    let matrixSlots = { 1: null };
+    let teamMembers = [];
+
+    const curMonthStr = new Date().toISOString().slice(0, 7);
+    const monthName = new Date().toLocaleString('en-US', { month: 'short' });
+
+    function formatMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    async function loadLiveTeam() {
+      if (!isAndroidApp) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (!sb) return;
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const { data: profile, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('auth_id', session.user.id)
+        .single();
+
+      document.getElementById('loadingScreen').style.display = 'none';
+
+      if (error || !profile) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      currentProfile = profile;
+      localStorage.setItem(CACHE_KEY, JSON.stringify(profile));
+
+      totalTeamCount = profile.team_count || 0;
+      totalRecycles = profile.cycles_count || 0;
+
+      // Map Matrix Slots 1..13
+      const dbSlots = profile.slots || {};
+      matrixSlots = {
+        1: { user: `${profile.full_name} (You)`, id: `ID: ${profile.id}`, earned: 'Master' }
+      };
+      for (let i = 2; i <= 13; i++) {
+        const s = dbSlots[String(i)];
+        if (s) {
+          matrixSlots[i] = {
+            user: s.name || `Member #${s.memberId}`,
+            id: `ID: ${s.memberId}`,
+            type: s.type || 'direct'
+          };
+        } else {
+          matrixSlots[i] = null;
+        }
+      }
+
+      // Load Safe Team List via RPC
+      const { data: members } = await sb.rpc('get_my_team_members');
+      teamMembers = (members || []).map(m => {
+        const isActive = m.active_month === curMonthStr || Boolean(m.is_verified);
+        return {
+          id: m.id,
+          name: m.full_name,
+          level: 'Direct Partner',
+          active: isActive,
+          date: m.active_month === curMonthStr ? `Active • ${monthName}` : (m.is_verified ? 'Verified' : 'Pending Verify')
+        };
+      });
+
+      activeTeamCount = teamMembers.filter(m => m.active).length;
+
+      document.getElementById('teamShell').style.display = 'block';
+      renderMatrixGrid();
+      updateAllStatsUI();
+    }
+
+    function renderMatrixGrid() {
+      const rows = [[1], [2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12, 13]];
+
+      let filledCount = 0;
+      for (let i = 2; i <= 13; i++) {
+        if (matrixSlots[i]) filledCount++;
+      }
+
+      document.getElementById('matrixPyramidGrid').innerHTML = rows.map((rowNums, rIdx) => `
+        <div class="flex items-center justify-center ${rIdx === 3 ? 'gap-2.5' : 'gap-4'}">
+          ${rowNums.map(num => {
+            const data = matrixSlots[num];
+            let cls = '';
+            let sizeCls = '';
+            if (num === 1) {
+              cls = 'slot-master';
+              sizeCls = 'w-14 h-14 text-[16px]';
+            } else if (num <= 4) {
+              cls = data ? 'slot-filled-l1' : 'slot-empty';
+              sizeCls = 'w-[50px] h-[50px] text-[14px]';
+            } else if (num <= 8) {
+              cls = data ? 'slot-filled-l2' : 'slot-empty';
+              sizeCls = 'w-[46px] h-[46px] text-[13px]';
+            } else {
+              cls = data ? 'slot-filled-l3' : 'slot-empty';
+              sizeCls = 'w-[44px] h-[44px] text-[12.5px]';
+            }
+
+            const subIcon = num === 1
+              ? '<i class="fa-solid fa-crown text-[10px] block -mb-0.5"></i>'
+              : (data ? '<i class="fa-solid fa-user text-[9px] block -mb-0.5 opacity-85"></i>' : '');
+
+            const recycleBadge = num === 13
+              ? '<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-black text-[8px] flex items-center justify-center font-black shadow"><i class="fa-solid fa-arrows-rotate"></i></span>'
+              : '';
+
+            return `
+              <button type="button" onclick="openSlotDetail(${num})" class="slot-box relative ${sizeCls} ${cls} rounded-full flex flex-col items-center justify-center font-black leading-none">
+                ${recycleBadge}
+                ${subIcon}
+                <span>${num}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+
+      document.getElementById('cycleProgressText').innerText = `${filledCount} / 12`;
+      document.getElementById('totalRecyclesDisplay').innerText = String(totalRecycles).padStart(2, '0');
+    }
+
+    function updateAllStatsUI() {
+      const p = currentProfile;
+      const instantMonthlyEarn = activeTeamCount * TEAM_RENEWAL_EARNING;
+      const denom = Math.max(1, teamMembers.length);
+      const pct = Math.min(100, Math.round((activeTeamCount / denom) * 100));
+
+      document.getElementById('instantSalaryDisplay').innerText = formatMoney(instantMonthlyEarn);
+      document.getElementById('activeMembersRatio').innerText = `${activeTeamCount} / ${teamMembers.length}`;
+      document.getElementById('activePercentText').innerText = `${pct}% Active`;
+      document.getElementById('activeProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('totalTeamCountDisplay').innerText = totalTeamCount;
+      document.getElementById('splitActiveCount').innerText = activeTeamCount;
+      document.getElementById('activeMonthLabel').innerText = `Active (${monthName})`;
+
+      const myBadge = document.getElementById('myMonthBadge');
+      if (p.active_month === curMonthStr || p.is_verified) {
+        myBadge.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-[10px] font-extrabold flex flex-col items-end flex-shrink-0 cursor-pointer';
+        myBadge.innerHTML = `<span><i class="fa-solid fa-circle-check mr-0.5"></i> Active (${monthName})</span><span class="text-[8.5px] text-gray-300 font-normal">$0.30 / Month</span>`;
+      } else {
+        myBadge.className = 'px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[10px] font-extrabold flex flex-col items-end flex-shrink-0 cursor-pointer';
+        myBadge.innerHTML = `<span><i class="fa-solid fa-bolt mr-0.5"></i> Activate (${monthName})</span><span class="text-[8.5px] text-gray-300 font-normal">$0.30 / Month</span>`;
+      }
+
+      document.getElementById('incDirect').innerText = formatMoney(p.direct_income || 0);
+      document.getElementById('incUpline').innerText = formatMoney(p.upline_income || 0);
+      document.getElementById('incDownline').innerText = formatMoney(p.downline_income || 0);
+      document.getElementById('incTeam').innerText = formatMoney(p.team_income || 0);
+      document.getElementById('incPool').innerText = formatMoney(p.pool_income || 0);
+      document.getElementById('incTeamTask').innerText = formatMoney(p.team_task_income || 0);
+      document.getElementById('incTeamSell').innerText = formatMoney(p.team_sell_income || 0);
+      document.getElementById('incMgmt').innerText = formatMoney(p.mgmt_income || 0);
+
+      renderTeamLists();
+    }
+
+    function openSlotDetail(slotNum) {
+      const info = matrixSlots[slotNum];
+      const container = document.getElementById('slotDetailContent');
+
+      if (slotNum === 1 && currentProfile) {
+        container.innerHTML = `
+          <div class="hero-team-card rounded-2xl p-5 text-center">
+            <div class="w-16 h-16 rounded-full slot-master mx-auto flex flex-col items-center justify-center font-black text-xl mb-3">
+              <i class="fa-solid fa-crown text-xs"></i>1
+            </div>
+            <h3 class="text-[18px] font-extrabold text-white">Position #1 (Master ID)</h3>
+            <p class="text-[12px] text-amber-200 mt-1">${currentProfile.full_name} • ID: ${currentProfile.id}</p>
+            <p class="text-[11.5px] text-gray-300 mt-3 leading-relaxed">
+              Every $0.30 activation sends <strong>$0.12</strong> into slots 2–13. Slot <strong>13</strong> triggers an automatic Recycle ($0.06 Team + $0.06 Global Pool) and sends <strong>10% ($0.03)</strong> to <strong>ID: 1</strong> for Company Management!
+            </p>
+          </div>
+        `;
+      } else if (info) {
+        container.innerHTML = `
+          <div class="glass-box rounded-2xl p-5 text-center">
+            <div class="w-16 h-16 rounded-full ${slotNum <= 4 ? 'slot-filled-l1' : slotNum <= 8 ? 'slot-filled-l2' : 'slot-filled-l3'} mx-auto flex flex-col items-center justify-center font-black text-xl mb-3">
+              <i class="fa-solid fa-user text-xs"></i>${slotNum}
+            </div>
+            <span class="px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10.5px] font-bold">Slot Filled</span>
+            <h3 class="text-[18px] font-extrabold text-white mt-2">${info.user}</h3>
+            <p class="text-[12px] text-purple-200 font-semibold">${info.id}</p>
+            <div class="bg-black/40 rounded-xl p-3 border border-white/10 mt-4 flex items-center justify-between text-[13px]">
+              <span class="text-gray-300">Placement Source:</span>
+              <span class="font-extrabold text-green-400 uppercase">${info.type}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="glass-box rounded-2xl p-5 text-center">
+            <div class="w-16 h-16 rounded-full slot-empty mx-auto flex items-center justify-center font-black text-xl mb-3">
+              ${slotNum}
+            </div>
+            <span class="px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10.5px] font-bold">Empty Slot</span>
+            <h3 class="text-[17px] font-extrabold text-white mt-2">Slot #${slotNum} is Waiting</h3>
+            <p class="text-[12px] text-gray-300 mt-1.5 leading-relaxed">
+              ${slotNum === 13
+                ? 'This is the Recycle Box (#13)! When filled, 50% ($0.06) goes to a Team Member, 50% ($0.06) goes to Global Pool, and your board resets!'
+                : 'Share your referral link with friends. When a new partner joins under your ID, this slot fills automatically!'}
+            </p>
+            <button type="button" onclick="copyMyRefLink()" class="gold-pill-btn w-full py-3 rounded-xl font-extrabold text-[13.5px] mt-4">
+              <i class="fa-regular fa-copy mr-1"></i> Copy Referral Link
+            </button>
+          </div>
+        `;
+      }
+      openPage('slotDetailPage');
+    }
+
+    function copyMyRefLink() {
+      if (!currentProfile) return;
+      const url = `https://connect24hx.github.io/CONNECT/login.html?ref=${currentProfile.id}`;
+      navigator.clipboard?.writeText(url);
+      closePage('slotDetailPage');
+      showToast('Referral Link Copied!');
+    }
+
+    async function activateMyMonth() {
+      if (!sb || !currentProfile) return;
+      if (currentProfile.active_month === curMonthStr) {
+        return showToast(`Your VIP Account is already active for ${monthName}!`);
+      }
+
+      const { data: msg, error } = await sb.rpc('activate_my_account_month');
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      await loadLiveTeam();
+      showToast(msg || 'Activated for this month!');
+    }
+
+    function renderTeamLists() {
+      const homeList = document.getElementById('homeTeamPreviewList');
+      const fullList = document.getElementById('fullMembersList');
+
+      if (teamMembers.length === 0) {
+        const emptyHtml = '<div class="member-row rounded-xl p-4 text-center text-xs text-gray-400">No direct partners yet. Share your referral link to grow your team!</div>';
+        homeList.innerHTML = emptyHtml;
+        fullList.innerHTML = emptyHtml;
+        return;
+      }
+
+      homeList.innerHTML = teamMembers.slice(0, 3).map(m => renderMemberRow(m)).join('');
+
+      const filtered = currentMemberFilter === 'all'
+        ? teamMembers
+        : teamMembers.filter(m => currentMemberFilter === 'active' ? m.active : !m.active);
+
+      fullList.innerHTML = filtered.length > 0
+        ? filtered.map(m => renderMemberRow(m)).join('')
+        : '<div class="member-row rounded-xl p-4 text-center text-xs text-gray-400">No members in this filter.</div>';
+    }
+
+    function renderMemberRow(m) {
+      const badge = m.active
+        ? `<span class="text-[9.5px] font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-400/40 px-2 py-0.5 rounded-full">Active ✓</span>`
+        : `<span class="text-[9.5px] font-bold text-pink-300 bg-pink-500/15 border border-pink-400/40 px-2 py-0.5 rounded-full">Pending</span>`;
+
+      const rightText = m.active
+        ? `<p class="text-[12.5px] font-extrabold text-green-400">+$${TEAM_RENEWAL_EARNING.toFixed(2)}</p>`
+        : `<p class="text-[11px] font-bold text-gray-400">Locked</p>`;
+
+      return `
+        <div class="member-row rounded-xl px-3 py-2 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full ${m.active ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-purple-500/20 border-purple-400/50 text-purple-300'} border flex items-center justify-center text-xs font-extrabold">
+              #${m.id}
+            </span>
+            <div>
+              <p class="text-[12.5px] font-bold text-white leading-tight">${m.name}</p>
+              <p class="text-[10px] text-gray-400">${m.level} • ${m.date}</p>
+            </div>
+          </div>
+          <div class="text-right">
+            ${rightText}
+            ${badge}
+          </div>
+        </div>
+      `;
+    }
+
+    function filterTeamMembers(filter, btn) {
+      currentMemberFilter = filter;
+      document.querySelectorAll('.tm-tab').forEach(el => {
+        el.className = 'tm-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11.5px] font-semibold';
+      });
+      btn.className = 'tm-tab py-2 rounded-xl bg-purple-600 text-white text-[11.5px] font-bold';
+      renderTeamLists();
+    }
+
+    function openPage(id) {
+      const el = document.getElementById(id);
+      el.scrollTop = 0;
+      el.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePage(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastText').innerText = msg;
+
+      if (type === 'error') {
+        icon.className = 'w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+      } else {
+        icon.className = 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      }
+
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    loadLiveTeam();
+  </script>
+
+</body>
+</html>
