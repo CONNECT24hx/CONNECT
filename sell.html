@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CONNECT - Reseller Product Shop</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Outfit', sans-serif;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #030108;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    input, select, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      position: relative;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    .connect-brand {
+      background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-waves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 155px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .header-icon-btn {
+      background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.65);
+      box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+    }
+
+    .resell-hero-card {
+      border: 1.6px solid transparent;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 32%, transparent 65%, rgba(255, 215, 80, 0.07) 100%),
+        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 12% 85%, rgba(147, 51, 234, 0.36) 0%, transparent 55%),
+        linear-gradient(145deg, #1b0d38 0%, #0b0517 50%, #1c1103 100%),
+        linear-gradient(135deg, #c084fc 0%, #7e22ce 35%, #f59e0b 75%, #ffe066 100%);
+      background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 0 24px rgba(147, 51, 234, 0.25);
+    }
+
+    .photo-search-box {
+      background: linear-gradient(95deg, rgba(88, 28, 135, 0.32) 0%, rgba(18, 9, 36, 0.92) 55%, rgba(146, 64, 14, 0.25) 100%);
+      border: 1.4px dashed rgba(251, 191, 36, 0.65);
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.2);
+      transition: transform 0.15s ease;
+    }
+    .photo-search-box:active { transform: scale(0.98); }
+
+    .product-card {
+      background: linear-gradient(180deg, rgba(23, 12, 46, 0.88) 0%, rgba(9, 5, 18, 0.96) 100%);
+      border: 1.2px solid rgba(168, 85, 247, 0.38);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+    .product-card:active { transform: scale(0.98); }
+
+    .gold-pill-btn {
+      background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%);
+      color: #140c00;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.5), inset 0 1px 1px #ffffff;
+      border: 1px solid #fff6b3;
+    }
+
+    .glass-box {
+      background: linear-gradient(180deg, rgba(24, 12, 48, 0.82) 0%, rgba(10, 5, 20, 0.96) 100%);
+      border: 1.2px solid rgba(168, 85, 247, 0.38);
+    }
+
+    .vip-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.2px solid rgba(168, 85, 247, 0.45);
+      color: #ffffff;
+      outline: none;
+      font-size: 15px;
+    }
+    .vip-input:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+    }
+    .vip-input option {
+      background-color: #140a29;
+      color: #ffffff;
+    }
+
+    .size-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.2px solid rgba(168, 85, 247, 0.35);
+      color: #e2e8f0;
+      transition: all 0.15s ease;
+    }
+    .size-btn.active {
+      background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%);
+      border-color: #fbbf24;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+    }
+
+    .bottom-nav {
+      background: linear-gradient(180deg, #140c26 0%, #07040d 100%);
+      border-top: 1.5px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9);
+      border-radius: 22px 22px 0 0;
+    }
+
+    .nav-active-pill {
+      background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%);
+      border: 1.2px solid rgba(233, 213, 255, 0.65);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.5);
+    }
+
+    .full-page-screen {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 430px;
+      z-index: 80;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
+    }
+    .full-page-screen.active {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .toast-box {
+      transform: translate(-50%, -140%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast-box.show { transform: translate(-50%, 0); }
+
+    .center-screen {
+      width: 100%; max-width: 430px; min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, rgba(124, 34, 245, 0.24), transparent 50%), #05020d;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: #fbbf24;
+      animation: spin 0.7s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div id="loadingScreen" class="center-screen">
+    <div class="text-center">
+      <div class="spinner"></div>
+      <p class="text-xs text-purple-200/80 font-medium">Loading Resell Shop...</p>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toastBox" class="toast-box fixed top-4 left-1/2 z-[100] w-[90%] max-w-[390px] rounded-2xl px-4 py-3 bg-[#170b30] border border-amber-400/70 shadow-[0_8px_25px_rgba(0,0,0,0.8)] flex items-center gap-3 pointer-events-none">
+    <span id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <p id="toastText" class="text-[12.5px] font-semibold text-white leading-snug"></p>
+  </div>
+
+  <!-- MAIN RESELL SHOP HOME -->
+  <div id="sellShell" class="app-container px-3 pt-3" style="display:none;">
+
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWave" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.85" />
+          </linearGradient>
+          <linearGradient id="purpleWave" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.55" />
+            <stop offset="60%" stop-color="#9333ea" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.5" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+        <path d="M-10 100 C95 160, 220 135, 440 85" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.8" />
+        <path d="M-10 112 C120 165, 290 140, 440 105" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.7" />
+      </svg>
+    </div>
+
+    <!-- Top App Bar -->
+    <header class="relative z-10 flex items-center justify-between mb-3.5 px-1">
+      <div class="flex items-center gap-2.5">
+        <a href="works.html" class="header-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-white">
+          <i class="fa-solid fa-arrow-left text-sm"></i>
+        </a>
+        <div class="flex items-center gap-2">
+          <svg viewBox="0 0 100 100" class="w-9 h-9 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]">
+            <defs>
+              <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff5a8" />
+                <stop offset="45%" stop-color="#ffc114" />
+                <stop offset="100%" stop-color="#cc7700" />
+              </linearGradient>
+            </defs>
+            <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+            <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+          </svg>
+          <h1 class="text-[22px] font-black italic tracking-wide connect-brand leading-none">RESELL SHOP</h1>
+        </div>
+      </div>
+
+      <button type="button" onclick="openPage('resellOrdersPage')" class="header-icon-btn relative px-3 h-9 rounded-full flex items-center gap-1.5 text-amber-300 text-[11.5px] font-bold cursor-pointer">
+        <i class="fa-solid fa-box-open"></i>
+        <span>Orders</span>
+        <span id="ordersBadge" class="bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+    </header>
+
+    <!-- Hero Reseller Earnings Card -->
+    <section class="relative z-10 resell-hero-card rounded-[20px] p-3.5 mb-3.5 overflow-hidden">
+      <div class="flex items-center justify-between mb-2.5">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/50 text-amber-300 text-[9.5px] font-extrabold tracking-wider inline-flex items-center gap-1 mb-1">
+            <i class="fa-solid fa-tags text-[8.5px]"></i> RESELLER HUB
+          </span>
+          <p class="text-[11px] text-gray-300 font-medium">Total Reselling Profit</p>
+          <h2 id="totalResellProfitDisplay" class="text-[26px] font-black gold-text tracking-tight leading-none mt-0.5">$0.00</h2>
+        </div>
+
+        <div class="text-right">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300 text-2xl ml-auto mb-1">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <p class="text-[10px] text-emerald-400 font-bold">Set Your Own Profit!</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center text-[11px]">
+        <div>
+          <span class="text-gray-400 text-[9.5px] block">Total Orders</span>
+          <strong id="totalOrdersCount" class="text-white">0</strong>
+        </div>
+        <div class="border-x border-white/10">
+          <span class="text-gray-400 text-[9.5px] block">Delivered</span>
+          <strong id="deliveredOrdersCount" class="text-emerald-400">0</strong>
+        </div>
+        <div>
+          <span class="text-gray-400 text-[9.5px] block">Pending</span>
+          <strong id="pendingOrdersCount" class="text-amber-300">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Bar + Photo Search -->
+    <section class="relative z-10 mb-3.5 space-y-2.5">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-300 text-sm"></i>
+        <input id="productSearchInput" oninput="renderProductGrid()" type="text" placeholder="Search by product name or code (#P1, #P2)..." class="vip-input w-full rounded-xl pl-9 pr-3 py-2.5 text-[13px]" />
+      </div>
+
+      <label for="photoSearchInput" class="photo-search-box rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer block">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/60 flex items-center justify-center text-amber-300 text-base flex-shrink-0 shadow-[0_0_10px_rgba(251,191,36,0.3)]">
+            <i class="fa-solid fa-camera-retro"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[12px] font-extrabold text-white leading-tight">Find Product by Downloaded Photo</p>
+            <p class="text-[9.5px] text-purple-200 truncate">Submit product picture here to open it instantly</p>
+          </div>
+        </div>
+        <span class="gold-pill-btn px-3 py-1.5 rounded-lg text-[10.5px] font-extrabold flex-shrink-0">
+          <i class="fa-solid fa-upload mr-1"></i>Upload
+        </span>
+        <input id="photoSearchInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoSearch(event)" />
+      </label>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" onclick="setProductCat('all', this)" class="cat-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-purple-600 text-white text-[11px] font-bold">All Products</button>
+        <button type="button" onclick="setProductCat('fashion', this)" class="cat-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Fashion</button>
+        <button type="button" onclick="setProductCat('watches', this)" class="cat-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Watches</button>
+        <button type="button" onclick="setProductCat('electronics', this)" class="cat-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Electronics</button>
+        <button type="button" onclick="setProductCat('shoes', this)" class="cat-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Shoes &amp; Bags</button>
+      </div>
+    </section>
+
+    <!-- 2-Column Product Grid -->
+    <section id="productGrid" class="relative z-10 grid grid-cols-2 gap-2.5 mb-3"></section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[72px] px-2 flex items-center justify-around z-50">
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-house text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Dashboard</span>
+      </a>
+
+      <a href="works.html" class="nav-active-pill flex flex-col items-center justify-center w-[76px] h-[58px] rounded-2xl text-white">
+        <i class="fa-solid fa-briefcase text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-semibold">Works</span>
+      </a>
+
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-users text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Team</span>
+      </a>
+
+      <a href="wallet.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-wallet text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Wallet</span>
+      </a>
+
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-user text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- 1. FULL PAGE: PRODUCT DETAILS -->
+  <div id="productDetailPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4">
+      <button type="button" onclick="closePage('productDetailPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">PRODUCT DETAILS</h2>
+      <button type="button" onclick="downloadCurrentProductPhoto()" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-amber-300">
+        <i class="fa-solid fa-download text-base"></i>
+      </button>
+    </header>
+
+    <div id="productDetailContent" class="relative z-10 space-y-3.5"></div>
+  </div>
+
+  <!-- 2. FULL PAGE: PLACE RESELL ORDER -->
+  <div id="placeOrderPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.45" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4">
+      <button type="button" onclick="closePage('placeOrderPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">RESELL &amp; ORDER</h2>
+      <div class="w-10 h-10 rounded-full bg-green-500/20 border border-green-400/50 flex items-center justify-center text-green-300">
+        <i class="fa-solid fa-cart-plus"></i>
+      </div>
+    </header>
+
+    <div id="orderProductHeader" class="relative z-10 resell-hero-card rounded-2xl p-3 mb-3.5 flex items-center gap-3"></div>
+
+    <form onsubmit="submitResellOrder(event)" class="relative z-10 space-y-3.5">
+      <div class="glass-box rounded-2xl p-3.5 space-y-3">
+        <div>
+          <label class="text-[12px] text-amber-200 font-semibold block mb-1.5">Select Product Size</label>
+          <div id="orderSizesContainer" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 items-end">
+          <div>
+            <label class="text-[12px] text-amber-200 font-semibold block mb-1.5">Quantity</label>
+            <div class="flex items-center justify-between vip-input rounded-xl px-2 py-1.5">
+              <button type="button" onclick="changeOrderQty(-1)" class="w-8 h-8 rounded-lg bg-purple-600/40 text-white font-bold">-</button>
+              <span id="orderQtyVal" class="font-extrabold text-[15px] text-white">1</span>
+              <button type="button" onclick="changeOrderQty(1)" class="w-8 h-8 rounded-lg bg-purple-600/40 text-white font-bold">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[12px] text-amber-200 font-semibold block mb-1.5">Your Sell Price (Per Pc $)</label>
+            <input id="resellPriceInput" oninput="calculateResellProfit()" type="number" step="0.01" class="vip-input w-full rounded-xl px-3 py-2 font-extrabold text-amber-300" required />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[12px] text-amber-200 font-semibold block mb-1">Delivery Area Charge</label>
+          <select id="deliveryChargeSelect" onchange="calculateResellProfit()" class="vip-input w-full rounded-xl px-3 py-2.5 text-[13px]">
+            <option value="2.00">Standard Delivery ($2.00)</option>
+            <option value="3.50">Express / Outside City ($3.50)</option>
+            <option value="0.00">Free Delivery Promo ($0.00)</option>
+          </select>
+        </div>
+
+        <div class="bg-black/45 rounded-xl p-3 border border-amber-400/35 space-y-1.5 text-[12px]">
+          <div class="flex justify-between">
+            <span class="text-gray-400">Wholesale Price (<span id="sumQtyText">1</span>x):</span>
+            <span id="sumWholesale" class="text-white font-semibold">$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Customer Selling Price:</span>
+            <span id="sumSellPrice" class="text-white font-semibold">$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Delivery Charge:</span>
+            <span id="sumDelivery" class="text-purple-300 font-semibold">$2.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-300 font-medium">Total Customer Bill:</span>
+            <span id="sumCustomerTotal" class="text-amber-300 font-bold">$0.00</span>
+          </div>
+          <div class="border-t border-white/10 pt-1.5 flex justify-between items-center">
+            <span class="text-emerald-300 font-extrabold text-[13px]">Your Net Profit:</span>
+            <span id="sumYourProfit" class="text-[18px] font-black text-green-400">+$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-box rounded-2xl p-3.5 space-y-3">
+        <p class="text-[13px] font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-truck-fast text-purple-400 text-xs"></i> Customer Delivery Info
+        </p>
+
+        <div>
+          <label class="text-[11px] text-gray-300 block mb-1">Customer Full Name</label>
+          <input id="custName" type="text" placeholder="Enter customer name" class="vip-input w-full rounded-xl px-3 py-2.5" required />
+        </div>
+
+        <div>
+          <label class="text-[11px] text-gray-300 block mb-1">Customer Phone Number</label>
+          <input id="custPhone" type="tel" placeholder="e.g. +8801XXXXXXXXX" class="vip-input w-full rounded-xl px-3 py-2.5" required />
+        </div>
+
+        <div>
+          <label class="text-[11px] text-gray-300 block mb-1">Full Delivery Address</label>
+          <textarea id="custAddress" rows="2" placeholder="House, Road, Area, City..." class="vip-input w-full rounded-xl px-3 py-2" required></textarea>
+        </div>
+
+        <div>
+          <label class="text-[11px] text-gray-300 block mb-1">Payment Type</label>
+          <select id="custPayType" class="vip-input w-full rounded-xl px-3 py-2.5 text-[13px]">
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="Advance Paid">Customer Advance Paid</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="submitOrderBtn" class="gold-pill-btn w-full py-3.5 rounded-2xl font-extrabold text-[15px]">
+        Confirm &amp; Submit Resell Order
+      </button>
+    </form>
+  </div>
+
+  <!-- 3. FULL PAGE: MY RESELL ORDERS -->
+  <div id="resellOrdersPage" class="full-page-screen px-3.5 pt-3.5 pb-8 flex flex-col">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4 flex-shrink-0">
+      <button type="button" onclick="closePage('resellOrdersPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[19px] font-black italic tracking-wide connect-brand">MY RESELL ORDERS</h2>
+      <div class="w-10 h-10 rounded-full bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300">
+        <i class="fa-solid fa-box-open"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 grid grid-cols-3 gap-2 mb-4 flex-shrink-0">
+      <button type="button" onclick="filterResellOrders('all', this)" class="ro-tab py-2 rounded-xl bg-purple-600 text-white text-[11.5px] font-bold">All Orders</button>
+      <button type="button" onclick="filterResellOrders('Pending', this)" class="ro-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11.5px] font-semibold">Pending</button>
+      <button type="button" onclick="filterResellOrders('Delivered', this)" class="ro-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11.5px] font-semibold">Delivered</button>
+    </div>
+
+    <div id="resellOrdersList" class="relative z-10 space-y-2.5 flex-1"></div>
+  </div>
+
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+
+    const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
+    const CACHE_KEY = "connect_cached_profile_v1";
+
+    const DROPSHIP_API_CONFIG = {
+      productsApiUrl: '',
+      orderSubmitUrl: '',
+      convertBdtToUsd: true,
+      bdtRate: 120
+    };
+
+    let currentProfile = null;
+    let products = [];
+    let resellOrders = [];
+    let totalResellProfit = 0.00;
+    let currentCat = 'all';
+    let currentOrderFilter = 'all';
+    let activeProduct = null;
+    let activeGalleryIndex = 0;
+    let selectedOrderSize = '';
+    let selectedOrderQty = 1;
+
+    function formatMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function mapDbProduct(p) {
+      return {
+        id: p.id,
+        code: p.code,
+        name: p.name,
+        category: p.category || 'fashion',
+        wholesale: Number(p.wholesale),
+        suggestedSell: Number(p.suggested_sell),
+        stock: p.stock_label || 'In Stock',
+        sizes: Array.isArray(p.sizes) ? p.sizes : ['Standard'],
+        description: p.description || '',
+        badge: p.badge || 'Hot Item',
+        colors: Array.isArray(p.colors) ? p.colors : ['#a855f7', '#3b0764'],
+        svgType: p.svg_type || 'hoodie',
+        images: Array.isArray(p.images) ? p.images : []
+      };
+    }
+
+    async function loadLiveSell() {
+      if (!isAndroidApp) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (!sb) return;
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const { data: profile, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('auth_id', session.user.id)
+        .single();
+
+      document.getElementById('loadingScreen').style.display = 'none';
+
+      if (error || !profile) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      currentProfile = profile;
+      totalResellProfit = Number(profile.sell_income || 0);
+      localStorage.setItem(CACHE_KEY, JSON.stringify(profile));
+
+      const { data: dbProds } = await sb
+        .from('products')
+        .select('*')
+        .eq('is_active', true)
+        .order('id', { ascending: true });
+
+      products = (dbProds || []).map(mapDbProduct);
+
+      const { data: dbOrders } = await sb
+        .from('resell_orders')
+        .select('*')
+        .eq('reseller_id', profile.id)
+        .order('created_at', { ascending: false });
+
+      resellOrders = (dbOrders || []).map(o => ({
+        orderId: o.order_code,
+        productName: o.product_name,
+        size: o.size,
+        qty: o.quantity,
+        customer: o.customer_name,
+        wholesaleTotal: Number(o.wholesale_total),
+        soldPriceTotal: Number(o.sold_price_total),
+        profit: Number(o.profit),
+        status: o.status,
+        statusColor: o.status === 'Delivered' ? 'text-emerald-400' : (o.status === 'Cancelled' ? 'text-red-400' : 'text-amber-300'),
+        date: new Date(o.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      }));
+
+      document.getElementById('sellShell').style.display = 'block';
+      renderProductGrid();
+      updateOrdersUI();
+    }
+
+    function getProductVisual(p, variantIndex = 0) {
+      if (p.images && p.images.length > 0) {
+        const imgUrl = p.images[variantIndex % p.images.length];
+        return `<img src="${imgUrl}" alt="${p.name}" class="w-full h-full object-cover" />`;
+      }
+      return getProductArtSVG(p, variantIndex);
+    }
+
+    function getProductArtSVG(p, variantIndex = 0) {
+      const accents = [
+        [p.colors[0], p.colors[1]],
+        ['#ec4899', '#500724'],
+        ['#22c55e', '#052e16']
+      ];
+      const [c1, c2] = accents[variantIndex % 3];
+
+      let iconShape = '';
+      if (p.svgType === 'watch') {
+        iconShape = `
+          <rect x="78" y="20" width="44" height="160" rx="12" fill="#1f2937" stroke="${c1}" stroke-width="2"/>
+          <rect x="64" y="54" width="72" height="92" rx="18" fill="#09090b" stroke="${c1}" stroke-width="4"/>
+          <rect x="72" y="62" width="56" height="76" rx="12" fill="${c2}"/>
+          <text x="100" y="98" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">10:09</text>
+          <text x="100" y="118" text-anchor="middle" font-size="9" font-weight="700" fill="${c1}">ULTRA VIP</text>`;
+      } else if (p.svgType === 'hoodie') {
+        iconShape = `
+          <path d="M60 55 L82 40 L118 40 L140 55 L162 115 L140 124 L132 90 L132 158 L68 158 L68 90 L60 124 L38 115 Z" fill="${c2}" stroke="${c1}" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M82 40 Q100 62 118 40" fill="none" stroke="${c1}" stroke-width="3"/>
+          <rect x="80" y="116" width="40" height="22" rx="6" fill="none" stroke="${c1}" stroke-width="2"/>
+          <text x="100" y="92" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">CONNECT</text>`;
+      } else if (p.svgType === 'earbuds') {
+        iconShape = `
+          <rect x="55" y="55" width="90" height="95" rx="28" fill="#111827" stroke="${c1}" stroke-width="4"/>
+          <line x1="55" y1="88" x2="145" y2="88" stroke="${c1}" stroke-width="2.5"/>
+          <circle cx="100" cy="112" r="5" fill="#4ade80"/>
+          <circle cx="80" cy="70" r="8" fill="${c1}" opacity="0.7"/>
+          <circle cx="120" cy="70" r="8" fill="${c1}" opacity="0.7"/>`;
+      } else {
+        iconShape = `
+          <path d="M40 130 Q50 85 88 78 L112 96 Q142 98 162 115 Q168 135 152 142 L42 142 Q35 140 40 130 Z" fill="${c2}" stroke="${c1}" stroke-width="3.5"/>
+          <path d="M38 142 L156 142 L154 152 L40 152 Z" fill="#ffffff"/>
+          <line x1="92" y1="88" x2="112" y2="96" stroke="#ffffff" stroke-width="2.5"/>
+          <line x1="84" y1="96" x2="104" y2="104" stroke="#ffffff" stroke-width="2.5"/>`;
+      }
+
+      return `
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <defs>
+            <radialGradient id="pbg-${p.id}-${variantIndex}" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="${c1}" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#090414"/>
+            </radialGradient>
+          </defs>
+          <rect width="200" height="200" rx="16" fill="url(#pbg-${p.id}-${variantIndex})"/>
+          ${iconShape}
+        </svg>`;
+    }
+
+    function setProductCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(el => {
+        el.className = 'cat-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold';
+      });
+      btn.className = 'cat-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-purple-600 text-white text-[11px] font-bold';
+      renderProductGrid();
+    }
+
+    function renderProductGrid() {
+      const q = document.getElementById('productSearchInput').value.toLowerCase().trim();
+      const filtered = products.filter(p => {
+        const matchCat = currentCat === 'all' || p.category.includes(currentCat);
+        const matchSearch = p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('productGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-2 glass-box rounded-2xl p-6 text-center text-gray-400 text-xs">No matching products found.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const estProfit = p.suggestedSell - p.wholesale;
+        return `
+        <div onclick="openProductDetail(${p.id})" class="product-card rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[#0a0414] border border-white/10 mb-2">
+              ${getProductVisual(p, 0)}
+              <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 border border-amber-400/50 text-amber-300 text-[9px] font-bold">${p.badge}</span>
+              <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-black/75 text-purple-200 text-[9px] font-bold">${p.code}</span>
+            </div>
+            <h3 class="text-[12.5px] font-bold text-white leading-tight line-clamp-2 mb-1">${p.name}</h3>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-[10.5px] mb-1.5">
+              <span class="text-gray-400">Wholesale:</span>
+              <span class="text-white font-extrabold">${formatMoney(p.wholesale)}</span>
+            </div>
+            <div class="bg-emerald-500/15 border border-emerald-400/40 rounded-lg px-2 py-1 text-center mb-2">
+              <span class="text-[10px] text-emerald-300 font-bold">Est. Profit: +${formatMoney(estProfit)}+</span>
+            </div>
+            <button type="button" class="gold-pill-btn w-full py-1.5 rounded-xl text-[11px] font-extrabold">
+              Details &amp; Sell
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function handlePhotoSearch(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+
+          let foundProduct = null;
+
+          if (img.width >= 2 && img.height >= 1) {
+            const px = ctx.getImageData(0, 0, 2, 1).data;
+            if (px[0] === 67 && px[1] === 78) {
+              const decodedId = (px[4] << 16) | (px[5] << 8) | px[6];
+              foundProduct = products.find(p => p.id === decodedId);
+            }
+          }
+
+          if (!foundProduct) {
+            const match = file.name.match(/PID(\d+)/i);
+            if (match) foundProduct = products.find(p => p.id === parseInt(match[1], 10));
+          }
+
+          event.target.value = '';
+
+          if (foundProduct) {
+            showToast(`Product Found: ${foundProduct.name}!`);
+            setTimeout(() => openProductDetail(foundProduct.id), 350);
+          } else {
+            showToast('Could not match photo! Upload a photo downloaded from this app.', 'error');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openProductDetail(productId) {
+      activeProduct = products.find(p => p.id === productId);
+      if (!activeProduct) return;
+      activeGalleryIndex = 0;
+
+      renderProductDetailView();
+      openPage('productDetailPage');
+    }
+
+    function switchGalleryPhoto(idx) {
+      activeGalleryIndex = idx;
+      renderProductDetailView();
+    }
+
+    function renderProductDetailView() {
+      const p = activeProduct;
+      const container = document.getElementById('productDetailContent');
+      container.innerHTML = `
+        <div class="glass-box rounded-2xl p-3">
+          <div id="mainDetailArt" class="w-full h-56 rounded-xl overflow-hidden bg-[#0a0414] border border-purple-400/30 mb-2.5">
+            ${getProductVisual(p, activeGalleryIndex)}
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              ${[0, 1, 2].map(idx => `
+                <button type="button" onclick="switchGalleryPhoto(${idx})" class="w-12 h-12 rounded-lg overflow-hidden border-2 ${activeGalleryIndex === idx ? 'border-amber-400' : 'border-white/15 opacity-70'}">
+                  ${getProductVisual(p, idx)}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="downloadCurrentProductPhoto()" class="px-3 py-2 rounded-xl bg-purple-600 text-white text-[11px] font-bold flex items-center gap-1 shadow-[0_0_12px_rgba(147,51,234,0.5)]">
+                <i class="fa-solid fa-download"></i> Save Photo
+              </button>
+              <button type="button" onclick="copyProductCaption()" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-amber-300 text-[11px] font-bold">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">${p.stock}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/40">${p.code}</span>
+              </div>
+              <h3 class="text-[18px] font-extrabold text-white mt-1.5 leading-tight">${p.name}</h3>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <p class="text-[10px] text-gray-400">Wholesale Price</p>
+              <p class="text-[22px] font-black gold-text leading-none mt-0.5">${formatMoney(p.wholesale)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-box rounded-2xl p-3.5 space-y-2.5">
+          <div>
+            <p class="text-[11.5px] font-bold text-amber-300 mb-1">Available Sizes / Variants:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.sizes.map(s => `<span class="px-2.5 py-1 rounded-lg bg-purple-950/80 border border-purple-400/40 text-[11px] font-semibold text-white">${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[11.5px] font-bold text-amber-300 mb-1">Product Description:</p>
+            <p class="text-[12px] text-gray-200 leading-relaxed">${p.description}</p>
+          </div>
+
+          <div class="bg-emerald-500/10 border border-emerald-400/35 rounded-xl p-2.5 flex items-center justify-between text-[11.5px]">
+            <span class="text-emerald-200 font-medium">Suggested Resell Price:</span>
+            <span class="text-green-400 font-extrabold">${formatMoney(p.suggestedSell)} (Profit: +${formatMoney(p.suggestedSell - p.wholesale)})</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="openResellOrderPage()" class="gold-pill-btn w-full py-3.5 rounded-2xl font-extrabold text-[15px]">
+          Sell Product &amp; Place Order <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      `;
+    }
+
+    async function downloadCurrentProductPhoto() {
+      if (!activeProduct) return;
+
+      if (activeProduct.images && activeProduct.images.length > 0) {
+        const imgUrl = activeProduct.images[activeGalleryIndex % activeProduct.images.length];
+        try {
+          const resp = await fetch(imgUrl);
+          const blob = await resp.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = `CONNECT_PID${activeProduct.id}_${activeProduct.name.replace(/\s+/g, '_')}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(blobUrl);
+          showToast('Product photo saved!');
+        } catch (err) {
+          window.open(imgUrl, '_blank');
+        }
+        return;
+      }
+
+      const svgString = getProductArtSVG(activeProduct, activeGalleryIndex);
+      const canvas = document.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 600;
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = function () {
+        ctx.fillStyle = '#090414';
+        ctx.fillRect(0, 0, 600, 600);
+        ctx.drawImage(img, 0, 0, 600, 600);
+        URL.revokeObjectURL(url);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+        ctx.fillRect(470, 558, 118, 30);
+        ctx.fillStyle = '#ffd952';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Code: ${activeProduct.code}`, 529, 579);
+
+        const id = activeProduct.id;
+        const sigData = ctx.getImageData(0, 0, 2, 1);
+        sigData.data[0] = 67; sigData.data[1] = 78; sigData.data[2] = 255; sigData.data[3] = 255;
+        sigData.data[4] = (id >> 16) & 255; sigData.data[5] = (id >> 8) & 255; sigData.data[6] = id & 255; sigData.data[7] = 255;
+        ctx.putImageData(sigData, 0, 0);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = `CONNECT_PID${id}_${activeProduct.name.replace(/\s+/g, '_')}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Photo saved! Copy details to share.');
+      };
+      img.src = url;
+    }
+
+    function copyProductCaption() {
+      if (!activeProduct) return;
+      const caption = `${activeProduct.name} (${activeProduct.code})\nSizes: ${activeProduct.sizes.join(', ')}\nPrice: ${formatMoney(activeProduct.suggestedSell)}\nDetails: ${activeProduct.description}`;
+      navigator.clipboard?.writeText(caption);
+      showToast('Product details copied!');
+    }
+
+    function openResellOrderPage() {
+      if (!activeProduct) return;
+      selectedOrderSize = activeProduct.sizes[0];
+      selectedOrderQty = 1;
+
+      document.getElementById('orderProductHeader').innerHTML = `
+        <div class="w-14 h-14 rounded-xl overflow-hidden bg-[#0a0414] border border-amber-400/50 flex-shrink-0">
+          ${getProductVisual(activeProduct, 0)}
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 class="text-[14px] font-bold text-white truncate">${activeProduct.name}</h3>
+          <p class="text-[11px] text-amber-300 font-semibold">Wholesale Price: ${formatMoney(activeProduct.wholesale)} / pc • ${activeProduct.code}</p>
+        </div>
+      `;
+
+      renderSizeButtons();
+      document.getElementById('orderQtyVal').innerText = selectedOrderQty;
+      document.getElementById('resellPriceInput').value = activeProduct.suggestedSell.toFixed(2);
+      calculateResellProfit();
+      openPage('placeOrderPage');
+    }
+
+    function renderSizeButtons() {
+      const box = document.getElementById('orderSizesContainer');
+      box.innerHTML = activeProduct.sizes.map(sz => `
+        <button type="button" onclick="selectOrderSize('${sz}')" class="size-btn px-3 py-1.5 rounded-xl text-[12px] font-bold ${selectedOrderSize === sz ? 'active' : ''}">
+          ${sz}
+        </button>
+      `).join('');
+    }
+
+    function selectOrderSize(sz) {
+      selectedOrderSize = sz;
+      renderSizeButtons();
+    }
+
+    function changeOrderQty(delta) {
+      selectedOrderQty = Math.max(1, selectedOrderQty + delta);
+      document.getElementById('orderQtyVal').innerText = selectedOrderQty;
+      calculateResellProfit();
+    }
+
+    function calculateResellProfit() {
+      if (!activeProduct) return;
+      const sellPerPc = parseFloat(document.getElementById('resellPriceInput').value) || 0;
+      const delivery = parseFloat(document.getElementById('deliveryChargeSelect').value) || 0;
+
+      const wholesaleTotal = activeProduct.wholesale * selectedOrderQty;
+      const sellTotal = sellPerPc * selectedOrderQty;
+      const customerBill = sellTotal + delivery;
+      const profit = sellTotal - wholesaleTotal;
+
+      document.getElementById('sumQtyText').innerText = selectedOrderQty;
+      document.getElementById('sumWholesale').innerText = formatMoney(wholesaleTotal);
+      document.getElementById('sumSellPrice').innerText = formatMoney(sellTotal);
+      document.getElementById('sumDelivery').innerText = formatMoney(delivery);
+      document.getElementById('sumCustomerTotal').innerText = formatMoney(customerBill);
+
+      const profitEl = document.getElementById('sumYourProfit');
+      if (profit >= 0) {
+        profitEl.className = 'text-[18px] font-black text-green-400';
+        profitEl.innerText = `+${formatMoney(profit)}`;
+      } else {
+        profitEl.className = 'text-[18px] font-black text-red-400';
+        profitEl.innerText = `-${formatMoney(Math.abs(profit))}`;
+      }
+    }
+
+    async function submitResellOrder(e) {
+      e.preventDefault();
+      if (!activeProduct || !sb) return;
+
+      const sellPerPc = parseFloat(document.getElementById('resellPriceInput').value) || 0;
+      if (sellPerPc < activeProduct.wholesale) {
+        showToast(`Selling price must be at least ${formatMoney(activeProduct.wholesale)}!`, 'error');
+        return;
+      }
+
+      const custName = document.getElementById('custName').value.trim();
+      const custPhone = document.getElementById('custPhone').value.trim();
+      const custAddress = document.getElementById('custAddress').value.trim();
+      const custPayType = document.getElementById('custPayType').value;
+      const delivery = parseFloat(document.getElementById('deliveryChargeSelect').value) || 0;
+
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true;
+      btn.innerText = 'Submitting Order...';
+
+      const { data: orderCode, error } = await sb.rpc('submit_resell_order', {
+        p_product_id: activeProduct.id,
+        p_size: selectedOrderSize,
+        p_qty: selectedOrderQty,
+        p_sell_per_pc: sellPerPc,
+        p_delivery: delivery,
+        p_cust_name: custName,
+        p_cust_phone: custPhone,
+        p_cust_address: custAddress,
+        p_pay_type: custPayType
+      });
+
+      btn.disabled = false;
+      btn.innerText = 'Confirm & Submit Resell Order';
+
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      e.target.reset();
+      closePage('placeOrderPage');
+      closePage('productDetailPage');
+      await loadLiveSell();
+      showToast(`Order ${orderCode} placed! Pending delivery.`);
+    }
+
+    function filterResellOrders(status, btn) {
+      currentOrderFilter = status;
+      document.querySelectorAll('.ro-tab').forEach(el => {
+        el.className = 'ro-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11.5px] font-semibold';
+      });
+      btn.className = 'ro-tab py-2 rounded-xl bg-purple-600 text-white text-[11.5px] font-bold';
+      updateOrdersUI();
+    }
+
+    function updateOrdersUI() {
+      const deliveredCnt = resellOrders.filter(o => o.status === 'Delivered').length;
+      const pendingCnt = resellOrders.filter(o => o.status === 'Pending').length;
+
+      document.getElementById('totalResellProfitDisplay').innerText = formatMoney(totalResellProfit);
+      document.getElementById('totalOrdersCount').innerText = resellOrders.length;
+      document.getElementById('deliveredOrdersCount').innerText = deliveredCnt;
+      document.getElementById('pendingOrdersCount').innerText = pendingCnt;
+      document.getElementById('ordersBadge').innerText = resellOrders.length;
+
+      const filtered = currentOrderFilter === 'all'
+        ? resellOrders
+        : resellOrders.filter(o => o.status === currentOrderFilter);
+
+      const listEl = document.getElementById('resellOrdersList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="glass-box rounded-2xl p-6 text-center text-gray-400 text-xs">No orders found.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(o => `
+        <div class="glass-box rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-purple-300">${o.orderId} • ${o.date}</span>
+            <span class="text-[10.5px] font-bold ${o.statusColor} px-2 py-0.5 rounded-full bg-white/5 border border-white/10">${o.status}</span>
+          </div>
+
+          <div>
+            <h4 class="text-[13.5px] font-bold text-white leading-tight">${o.productName}</h4>
+            <p class="text-[11px] text-gray-300 mt-0.5">
+              Size: <strong class="text-white">${o.size}</strong> • Qty: <strong class="text-white">${o.qty}</strong> • Customer: <strong class="text-amber-200">${o.customer}</strong>
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between pt-1.5 border-t border-white/10 text-[11.5px]">
+            <span class="text-gray-400">Sold At: <strong class="text-white">${formatMoney(o.soldPriceTotal)}</strong></span>
+            <span class="text-green-400 font-extrabold">Your Profit: +${formatMoney(o.profit)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPage(id) {
+      const el = document.getElementById(id);
+      el.scrollTop = 0;
+      el.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePage(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastText').innerText = msg;
+
+      if (type === 'error') {
+        icon.className = 'w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+      } else {
+        icon.className = 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      }
+
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    loadLiveSell();
+  </script>
+
+</body>
+</html>
