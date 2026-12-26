@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CONNECT - Works &amp; API Jobs</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Outfit', sans-serif;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #030108;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    input, select, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      position: relative;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    .connect-brand {
+      background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-waves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 155px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .header-icon-btn {
+      background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.65);
+      box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+    }
+
+    .works-hero-card {
+      border: 1.6px solid transparent;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 32%, transparent 65%, rgba(255, 215, 80, 0.07) 100%),
+        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 12% 85%, rgba(147, 51, 234, 0.36) 0%, transparent 55%),
+        linear-gradient(145deg, #1b0d38 0%, #0b0517 50%, #1c1103 100%),
+        linear-gradient(135deg, #c084fc 0%, #7e22ce 35%, #f59e0b 75%, #ffe066 100%);
+      background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 0 24px rgba(147, 51, 234, 0.25);
+    }
+
+    .tile-jobs {
+      background: radial-gradient(circle at 50% 0%, rgba(74, 222, 128, 0.25) 0%, transparent 65%), linear-gradient(180deg, #052e16 0%, #021208 100%);
+      border: 1.4px solid #22c55e;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.22);
+      transition: transform 0.15s ease;
+    }
+    .tile-post {
+      background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.28) 0%, transparent 65%), linear-gradient(180deg, #3b2202 0%, #140a01 100%);
+      border: 1.4px solid #fbbf24;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .tile-sell {
+      background: radial-gradient(circle at 50% 0%, rgba(192, 132, 252, 0.28) 0%, transparent 65%), linear-gradient(180deg, #25094a 0%, #0b031a 100%);
+      border: 1.4px solid #a855f7;
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.22);
+      transition: transform 0.15s ease;
+    }
+    .tile-orders {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.25) 0%, transparent 65%), linear-gradient(180deg, #071b45 0%, #03091a 100%);
+      border: 1.4px solid #38bdf8;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+      transition: transform 0.15s ease;
+    }
+    .tile-jobs:active, .tile-post:active, .tile-sell:active, .tile-orders:active {
+      transform: scale(0.95);
+    }
+
+    .split-amber {
+      background: radial-gradient(circle at 15% 50%, rgba(251, 191, 36, 0.2) 0%, transparent 60%), linear-gradient(135deg, #261603 0%, #0d0701 100%);
+      border: 1.3px solid rgba(251, 191, 36, 0.7);
+    }
+    .split-green {
+      background: radial-gradient(circle at 85% 50%, rgba(34, 197, 94, 0.22) 0%, transparent 60%), linear-gradient(135deg, #052e16 0%, #021208 100%);
+      border: 1.3px solid rgba(34, 197, 94, 0.7);
+    }
+
+    .jobs-container {
+      background: linear-gradient(180deg, rgba(19, 10, 38, 0.85) 0%, rgba(9, 5, 18, 0.96) 100%);
+      border: 1.2px solid rgba(168, 85, 247, 0.32);
+    }
+
+    .job-item-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .gold-pill-btn {
+      background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%);
+      color: #140c00;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.5), inset 0 1px 1px #ffffff;
+      border: 1px solid #fff6b3;
+    }
+
+    .bottom-nav {
+      background: linear-gradient(180deg, #140c26 0%, #07040d 100%);
+      border-top: 1.5px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9);
+      border-radius: 22px 22px 0 0;
+    }
+
+    .nav-active-pill {
+      background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%);
+      border: 1.2px solid rgba(233, 213, 255, 0.65);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.5);
+    }
+
+    .full-page-screen {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 430px;
+      z-index: 80;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
+    }
+    .full-page-screen.active {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .glass-box {
+      background: linear-gradient(180deg, rgba(24, 12, 48, 0.8) 0%, rgba(10, 5, 20, 0.95) 100%);
+      border: 1.2px solid rgba(168, 85, 247, 0.38);
+    }
+
+    .vip-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.2px solid rgba(168, 85, 247, 0.45);
+      color: #ffffff;
+      outline: none;
+      font-size: 15px;
+    }
+    .vip-input:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+    }
+    .vip-input option {
+      background-color: #140a29;
+      color: #ffffff;
+    }
+
+    .toast-box {
+      transform: translate(-50%, -140%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast-box.show {
+      transform: translate(-50%, 0);
+    }
+
+    .center-screen {
+      width: 100%; max-width: 430px; min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, rgba(124, 34, 245, 0.24), transparent 50%), #05020d;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: #fbbf24;
+      animation: spin 0.7s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div id="loadingScreen" class="center-screen">
+    <div class="text-center">
+      <div class="spinner"></div>
+      <p class="text-xs text-purple-200/80 font-medium">Loading Works...</p>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box fixed top-4 left-1/2 z-[100] w-[90%] max-w-[390px] rounded-2xl px-4 py-3 bg-[#170b30] border border-amber-400/70 shadow-[0_8px_25px_rgba(0,0,0,0.8)] flex items-center gap-3 pointer-events-none">
+    <span id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <p id="toastText" class="text-[12.5px] font-semibold text-white leading-snug"></p>
+  </div>
+
+  <!-- MAIN WORKS HOME -->
+  <div id="worksShell" class="app-container px-3 pt-3" style="display:none;">
+
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWave" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.85" />
+          </linearGradient>
+          <linearGradient id="purpleWave" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.55" />
+            <stop offset="60%" stop-color="#9333ea" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.5" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+        <path d="M-10 100 C95 160, 220 135, 440 85" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.8" />
+        <path d="M-10 112 C120 165, 290 140, 440 105" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.7" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-3.5 px-1">
+      <div class="flex items-center gap-2.5">
+        <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]">
+          <defs>
+            <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff5a8" />
+              <stop offset="45%" stop-color="#ffc114" />
+              <stop offset="100%" stop-color="#cc7700" />
+            </linearGradient>
+          </defs>
+          <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+          <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+        </svg>
+        <h1 class="text-[24px] font-black italic tracking-wide connect-brand leading-none">WORKS</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openPage('postJobPage')" class="header-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-amber-300 cursor-pointer">
+          <i class="fa-solid fa-plus text-[15px]"></i>
+        </button>
+        <button type="button" onclick="openPage('ordersPage')" class="header-icon-btn relative w-9 h-9 rounded-full flex items-center justify-center text-white cursor-pointer">
+          <i class="fa-solid fa-clipboard-list text-[15px]"></i>
+          <span id="ordersBadgeCount" class="absolute -top-1 -right-0.5 bg-red-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-red-300/60">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="relative z-10 works-hero-card rounded-[22px] p-4 mb-3.5 overflow-hidden">
+      <svg viewBox="0 0 100 100" class="w-28 h-28 absolute -right-4 -top-4 opacity-10 pointer-events-none">
+        <rect x="18" y="30" width="64" height="46" rx="8" fill="#fbbf24" />
+        <path d="M36 30 L36 20 C36 16, 40 14, 44 14 L56 14 C60 14, 64 16, 64 20 L64 30" fill="none" stroke="#fbbf24" stroke-width="5" />
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between mb-3.5">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/60 text-purple-200 text-[10px] font-extrabold tracking-wider inline-flex items-center gap-1 mb-1.5">
+            <i class="fa-solid fa-bolt text-amber-300 text-[9px]"></i> WORK &amp; EARN HUB
+          </span>
+          <p class="text-[11px] text-gray-300 font-medium">Total Works &amp; Sell Income</p>
+          <h2 id="totalWorksIncomeDisplay" class="text-[30px] font-black gold-text tracking-tight leading-none mt-0.5">$0.00</h2>
+        </div>
+
+        <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/50 flex items-center justify-center text-amber-300 text-3xl shadow-[0_0_18px_rgba(251,191,36,0.35)]">
+          <i class="fa-solid fa-briefcase"></i>
+        </div>
+      </div>
+
+      <div class="relative z-10 grid grid-cols-3 gap-2 pt-2.5 border-t border-white/10 text-center">
+        <div>
+          <p class="text-[9.5px] text-gray-400 uppercase tracking-wider">Completed</p>
+          <p id="completedJobsCount" class="text-[13px] font-extrabold text-white">0 Jobs</p>
+        </div>
+        <div class="border-x border-white/10">
+          <p class="text-[9.5px] text-gray-400 uppercase tracking-wider">Sold Items</p>
+          <p id="soldProductsCount" class="text-[13px] font-extrabold text-green-400">0 Orders</p>
+        </div>
+        <div>
+          <p class="text-[9.5px] text-gray-400 uppercase tracking-wider">Approval</p>
+          <p id="approvalRateDisplay" class="text-[13px] font-extrabold text-amber-300">100%</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 grid grid-cols-4 gap-2 mb-3.5">
+      <button type="button" onclick="openPage('allJobsPage')" class="tile-jobs rounded-2xl py-3 px-1 flex flex-col items-center justify-center text-center cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-green-500/20 flex items-center justify-center text-green-400 text-lg mb-1.5 drop-shadow-[0_0_8px_rgba(74,222,128,0.75)]">
+          <i class="fa-solid fa-list-check"></i>
+        </div>
+        <span class="text-[11px] font-bold text-white leading-none">Do Jobs</span>
+        <span class="text-[9px] text-green-300 mt-1">Earn USD</span>
+      </button>
+
+      <button type="button" onclick="openPage('postJobPage')" class="tile-post rounded-2xl py-3 px-1 flex flex-col items-center justify-center text-center cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-300 text-lg mb-1.5 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">
+          <i class="fa-solid fa-bullhorn"></i>
+        </div>
+        <span class="text-[11px] font-bold text-white leading-none">Post Job</span>
+        <span class="text-[9px] text-amber-300 mt-1">Advertise</span>
+      </button>
+
+      <button type="button" onclick="showToast('Product Reselling Launching Soon!')" class="tile-sell rounded-2xl py-3 px-1 flex flex-col items-center justify-center text-center cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-300 text-lg mb-1.5 drop-shadow-[0_0_8px_rgba(192,132,252,0.75)]">
+          <i class="fa-solid fa-store"></i>
+        </div>
+        <span class="text-[11px] font-bold text-white leading-none">Sell</span>
+        <span class="text-[9px] text-purple-300 mt-1">Products</span>
+      </button>
+
+      <button type="button" onclick="openPage('ordersPage')" class="tile-orders rounded-2xl py-3 px-1 flex flex-col items-center justify-center text-center cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-300 text-lg mb-1.5 drop-shadow-[0_0_8px_rgba(56,189,248,0.75)]">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <span class="text-[11px] font-bold text-white leading-none">Orders</span>
+        <span class="text-[9px] text-sky-300 mt-1">Status</span>
+      </button>
+    </section>
+
+    <section class="relative z-10 grid grid-cols-2 gap-2.5 mb-3.5">
+      <div class="split-amber rounded-2xl p-3 flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 text-lg flex-shrink-0">
+          <i class="fa-solid fa-clipboard-check"></i>
+        </div>
+        <div>
+          <p class="text-[10.5px] text-amber-200 font-medium leading-tight">Task Income</p>
+          <p id="taskIncomeDisplay" class="text-[17px] font-extrabold gold-text leading-tight mt-0.5">$0.00</p>
+        </div>
+      </div>
+
+      <div class="split-green rounded-2xl p-3 flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-lg flex-shrink-0">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+        <div>
+          <p class="text-[10.5px] text-emerald-200 font-medium leading-tight">Product Sell</p>
+          <p id="sellIncomeDisplay" class="text-[17px] font-extrabold text-green-400 leading-tight mt-0.5">$0.00</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 jobs-container rounded-2xl p-3 mb-2">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-[14px] font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-fire text-amber-400 text-xs"></i>
+          <span>Hot Available Jobs</span>
+        </h3>
+        <button type="button" onclick="openPage('allJobsPage')" class="text-[11px] text-amber-300 font-semibold flex items-center gap-1 cursor-pointer">
+          <span>View All</span>
+          <i class="fa-solid fa-chevron-right text-[9px]"></i>
+        </button>
+      </div>
+
+      <div id="homeJobsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[72px] px-2 flex items-center justify-around z-50">
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-house text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Dashboard</span>
+      </a>
+
+      <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="nav-active-pill flex flex-col items-center justify-center w-[76px] h-[58px] rounded-2xl text-white cursor-pointer">
+        <i class="fa-solid fa-briefcase text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-semibold">Works</span>
+      </button>
+
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-users text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Team</span>
+      </a>
+
+      <a href="wallet.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-wallet text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Wallet</span>
+      </a>
+
+      <a href="index.html" class="flex flex-col items-center justify-center w-16 h-full text-gray-200">
+        <i class="fa-solid fa-user text-[19px] mb-0.5"></i>
+        <span class="text-[11px] font-medium">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- 1. FULL PAGE: ALL AVAILABLE JOBS -->
+  <div id="allJobsPage" class="full-page-screen px-3.5 pt-3.5 pb-8 flex flex-col">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4 flex-shrink-0">
+      <button type="button" onclick="closePage('allJobsPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[20px] font-black italic tracking-wide connect-brand">AVAILABLE JOBS</h2>
+      <div class="w-10 h-10 rounded-full bg-green-500/20 border border-green-400/50 flex items-center justify-center text-green-300">
+        <i class="fa-solid fa-list-check"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 grid grid-cols-4 gap-1.5 mb-4 flex-shrink-0">
+      <button type="button" onclick="filterJobs('all', this)" class="job-cat-tab py-2 rounded-xl bg-purple-600 text-white text-[11px] font-bold">All</button>
+      <button type="button" onclick="filterJobs('social', this)" class="job-cat-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Social</button>
+      <button type="button" onclick="filterJobs('video', this)" class="job-cat-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Video</button>
+      <button type="button" onclick="filterJobs('app', this)" class="job-cat-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Apps</button>
+    </div>
+
+    <div id="allJobsList" class="relative z-10 space-y-2.5 flex-1"></div>
+  </div>
+
+  <!-- 2. FULL PAGE: COMPLETE JOB -->
+  <div id="doJobPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4">
+      <button type="button" onclick="closePage('doJobPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[20px] font-black italic tracking-wide connect-brand">COMPLETE JOB</h2>
+      <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+        <i class="fa-solid fa-coins"></i>
+      </div>
+    </header>
+
+    <div id="doJobDetailsCard" class="relative z-10 works-hero-card rounded-2xl p-4 mb-4"></div>
+
+    <form onsubmit="submitJobProof(event)" class="relative z-10 space-y-3.5">
+      <div class="glass-box rounded-2xl p-3.5 space-y-3">
+        <div>
+          <label class="text-[12px] text-purple-200 font-semibold block mb-1.5">Step 1: Open Task Link</label>
+          <a id="doJobExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-purple-600/30 border border-purple-400/60 text-purple-200 text-[12px] font-bold flex items-center justify-between">
+            <span class="truncate mr-2" id="doJobLinkText">https://example.com/task</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[10.5px] flex-shrink-0">Open Link <i class="fa-solid fa-external-link-alt ml-1"></i></span>
+          </a>
+        </div>
+
+        <div>
+          <label class="text-[12px] text-purple-200 font-semibold block mb-1.5">Step 2: Proof / Username / Link</label>
+          <input id="jobProofText" type="text" placeholder="Enter your username or proof link" class="vip-input w-full rounded-xl px-3.5 py-2.5" required />
+        </div>
+
+        <div>
+          <label class="text-[12px] text-purple-200 font-semibold block mb-1.5">Step 3: Screenshot Proof (Optional)</label>
+          <input id="jobProofFile" type="file" accept="image/*" class="vip-input w-full rounded-xl px-3 py-2 text-xs text-gray-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-purple-600 file:text-white file:font-bold" />
+        </div>
+      </div>
+
+      <button type="submit" id="submitProofBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-b from-green-400 to-emerald-600 text-black font-extrabold text-[15px] shadow-[0_0_22px_rgba(34,197,94,0.45)]">
+        Submit Work Proof
+      </button>
+    </form>
+  </div>
+
+  <!-- 3. FULL PAGE: POST NEW JOB -->
+  <div id="postJobPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.45" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4">
+      <button type="button" onclick="closePage('postJobPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[20px] font-black italic tracking-wide connect-brand">POST NEW JOB</h2>
+      <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+        <i class="fa-solid fa-bullhorn"></i>
+      </div>
+    </header>
+
+    <form onsubmit="handlePostJob(event)" class="relative z-10 space-y-3.5">
+      <div class="glass-box rounded-2xl p-3.5 space-y-3">
+        <div>
+          <label class="text-[12px] text-amber-200 font-semibold block mb-1">Job Title</label>
+          <input id="pjTitle" type="text" placeholder="e.g. Subscribe YouTube Channel" class="vip-input w-full rounded-xl px-3.5 py-2.5" required />
+        </div>
+
+        <div>
+          <label class="text-[12px] text-amber-200 font-semibold block mb-1">Category</label>
+          <select id="pjCategory" class="vip-input w-full rounded-xl px-3.5 py-2.5">
+            <option value="video">YouTube / Video Watch</option>
+            <option value="social">Social Media Follow / Like</option>
+            <option value="app">App Download &amp; Review</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-[12px] text-amber-200 font-semibold block mb-1">Target URL / Link</label>
+          <input id="pjLink" type="url" placeholder="https://youtube.com/..." class="vip-input w-full rounded-xl px-3.5 py-2.5" required />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[12px] text-amber-200 font-semibold block mb-1">Workers Needed</label>
+            <input id="pjWorkers" oninput="calcPostJobCost()" type="number" min="10" value="50" class="vip-input w-full rounded-xl px-3 py-2.5" required />
+          </div>
+          <div>
+            <label class="text-[12px] text-amber-200 font-semibold block mb-1">Pay Per Worker ($)</label>
+            <input id="pjRate" oninput="calcPostJobCost()" type="number" step="0.05" min="0.05" value="0.20" class="vip-input w-full rounded-xl px-3 py-2.5" required />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[12px] text-amber-200 font-semibold block mb-1">Work Instructions</label>
+          <textarea id="pjDesc" rows="2" placeholder="Explain clearly what workers need to do..." class="vip-input w-full rounded-xl px-3.5 py-2" required></textarea>
+        </div>
+
+        <div class="bg-black/40 rounded-xl p-3 border border-amber-400/30 flex items-center justify-between">
+          <div>
+            <p class="text-[10.5px] text-gray-300">Estimated Total Budget</p>
+            <p id="pjBudgetNote" class="text-[10px] text-amber-300">Deducted from wallet (Admin Free)</p>
+          </div>
+          <p id="pjTotalCost" class="text-[20px] font-black gold-text">$10.00</p>
+        </div>
+      </div>
+
+      <button type="submit" id="postJobSubmitBtn" class="gold-pill-btn w-full py-3.5 rounded-2xl font-extrabold text-[15px]">
+        Publish Job Now
+      </button>
+    </form>
+  </div>
+
+  <!-- 4. FULL PAGE: ORDERS & SUBMISSIONS -->
+  <div id="ordersPage" class="full-page-screen px-3.5 pt-3.5 pb-8 flex flex-col">
+    <div class="header-waves">
+      <svg viewBox="0 0 430 160" class="w-full h-full" preserveAspectRatio="none">
+        <path d="M0 95 Q110 160 260 110 T430 120 L430 160 L0 160 Z" fill="url(#goldWave)" opacity="0.4" />
+        <path d="M0 0 L430 0 L430 105 Q310 140 190 95 T0 115 Z" fill="url(#purpleWave)" opacity="0.45" />
+      </svg>
+    </div>
+
+    <header class="relative z-10 flex items-center justify-between mb-4 flex-shrink-0">
+      <button type="button" onclick="closePage('ordersPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-arrow-left text-base"></i>
+      </button>
+      <h2 class="text-[20px] font-black italic tracking-wide connect-brand">MY ORDERS &amp; WORKS</h2>
+      <div class="w-10 h-10 rounded-full bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-sky-300">
+        <i class="fa-solid fa-box-open"></i>
+      </div>
+    </header>
+
+    <div class="relative z-10 grid grid-cols-4 gap-1.5 mb-4 flex-shrink-0">
+      <button type="button" onclick="filterOrders('all', this)" class="order-tab py-2 rounded-xl bg-purple-600 text-white text-[11px] font-bold">All</button>
+      <button type="button" onclick="filterOrders('job', this)" class="order-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Jobs</button>
+      <button type="button" onclick="filterOrders('posted', this)" class="order-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Posted</button>
+      <button type="button" onclick="filterOrders('product', this)" class="order-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold">Products</button>
+    </div>
+
+    <div id="ordersListContainer" class="relative z-10 space-y-2.5 flex-1"></div>
+  </div>
+
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+
+    const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
+    const CACHE_KEY = "connect_cached_profile_v1";
+
+    const ADMIN_API_CONFIG = {
+      apiEndpoint: '',
+      userShareRatio: 0.70
+    };
+
+    let currentProfile = null;
+    let taskIncome = 0.00;
+    let sellIncome = 0.00;
+    let completedCount = 0;
+    let soldCount = 0;
+    let selectedJobId = null;
+    let currentJobFilter = 'all';
+    let currentOrderFilter = 'all';
+    let jobsData = [];
+    let ordersData = [];
+
+    function formatMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getCategoryStyle(category) {
+      const cat = String(category || 'social').toLowerCase();
+      if (cat === 'video') return { icon: 'fa-solid fa-play', iconBg: 'bg-red-500/20 border-red-400/50 text-red-400' };
+      if (cat === 'app') return { icon: 'fa-solid fa-mobile-screen', iconBg: 'bg-emerald-500/20 border-emerald-400/50 text-emerald-400' };
+      return { icon: 'fa-solid fa-share-nodes', iconBg: 'bg-sky-500/20 border-sky-400/50 text-sky-400' };
+    }
+
+    function mapDbJob(row) {
+      const style = getCategoryStyle(row.category);
+      return {
+        id: row.id,
+        title: row.title,
+        category: row.category || 'social',
+        reward: Number(row.reward || 0),
+        slotsLeft: row.slots_left,
+        totalSlots: row.total_slots,
+        link: row.link,
+        desc: row.description,
+        image: row.image_url || '',
+        icon: style.icon,
+        iconBg: style.iconBg
+      };
+    }
+
+    async function loadLiveWorks() {
+      if (!isAndroidApp) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+        if (cached && cached.id) {
+          currentProfile = cached;
+          taskIncome = Number(cached.task_income || 0);
+          sellIncome = Number(cached.sell_income || 0);
+          document.getElementById('loadingScreen').style.display = 'none';
+          document.getElementById('worksShell').style.display = 'block';
+          updateSummaryUI();
+        }
+      } catch (e) {}
+
+      if (!sb) return;
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const { data: profile, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('auth_id', session.user.id)
+        .single();
+
+      document.getElementById('loadingScreen').style.display = 'none';
+
+      if (error || !profile) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      currentProfile = profile;
+      taskIncome = Number(profile.task_income || 0);
+      sellIncome = Number(profile.sell_income || 0);
+      localStorage.setItem(CACHE_KEY, JSON.stringify(profile));
+
+      if (profile.is_admin) {
+        document.getElementById('pjBudgetNote').innerText = 'Admin Mode: Free Job Posting';
+      }
+
+      // 1. Load Active Supabase Jobs
+      const { data: dbJobs } = await sb
+        .from('jobs')
+        .select('*')
+        .eq('status', 'active')
+        .gt('slots_left', 0)
+        .order('created_at', { ascending: false });
+
+      jobsData = (dbJobs || []).map(mapDbJob);
+
+      // 2. Load User's Submissions & Posted Campaigns
+      const { data: mySubs } = await sb
+        .from('job_submissions')
+        .select('*, jobs(title)')
+        .eq('worker_id', profile.id)
+        .order('created_at', { ascending: false });
+
+      const { data: myPosted } = await sb
+        .from('jobs')
+        .select('*')
+        .eq('creator_id', profile.id)
+        .order('created_at', { ascending: false });
+
+      const subList = (mySubs || []).map(s => {
+        const isApp = s.status === 'Approved';
+        if (isApp) completedCount += 1;
+        return {
+          type: 'job',
+          title: s.jobs?.title || `Job #${s.job_id}`,
+          meta: `Submitted • ${new Date(s.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`,
+          amount: `+${formatMoney(s.reward)}`,
+          status: s.status,
+          statusClass: isApp ? 'text-emerald-400' : (s.status === 'Rejected' ? 'text-red-400' : 'text-amber-300'),
+          iconBg: 'bg-green-500/20 border-green-400/50 text-green-300',
+          icon: isApp ? 'fa-check' : 'fa-clipboard-check'
+        };
+      });
+
+      completedCount = (mySubs || []).filter(s => s.status === 'Approved').length;
+
+      const postedList = (myPosted || []).map(j => {
+        const doneCount = Math.max(0, j.total_slots - j.slots_left);
+        const budget = j.total_slots * j.reward;
+        return {
+          type: 'posted',
+          title: `Campaign: ${j.title}`,
+          meta: `Budget: ${formatMoney(budget)} • ${doneCount}/${j.total_slots} Done`,
+          amount: formatMoney(budget),
+          status: j.status === 'active' ? 'Running' : 'Completed',
+          statusClass: 'text-sky-300',
+          iconBg: 'bg-amber-500/20 border-amber-400/50 text-amber-300',
+          icon: 'fa-bullhorn'
+        };
+      });
+
+      ordersData = [...subList, ...postedList];
+
+      document.getElementById('worksShell').style.display = 'block';
+      updateSummaryUI();
+    }
+
+    function updateSummaryUI() {
+      const total = taskIncome + sellIncome;
+      document.getElementById('totalWorksIncomeDisplay').innerText = formatMoney(total);
+      document.getElementById('taskIncomeDisplay').innerText = formatMoney(taskIncome);
+      document.getElementById('sellIncomeDisplay').innerText = formatMoney(sellIncome);
+      document.getElementById('completedJobsCount').innerText = `${completedCount} Jobs`;
+      document.getElementById('soldProductsCount').innerText = `${soldCount} Orders`;
+      document.getElementById('ordersBadgeCount').innerText = ordersData.length;
+
+      renderJobs(jobsData.slice(0, 3), 'homeJobsList');
+      renderFilteredJobs();
+      renderFilteredOrders();
+    }
+
+    function renderJobIcon(job) {
+      if (job.image) {
+        return `<img src="${job.image}" alt="icon" class="w-10 h-10 rounded-xl object-cover border border-purple-400/40 flex-shrink-0" />`;
+      }
+      return `
+        <div class="w-10 h-10 rounded-xl ${job.iconBg} border flex items-center justify-center text-lg flex-shrink-0">
+          <i class="${job.icon}"></i>
+        </div>`;
+    }
+
+    function renderJobs(list, containerId) {
+      const container = document.getElementById(containerId);
+      if (list.length === 0) {
+        container.innerHTML = '<div class="glass-box rounded-2xl p-6 text-center text-gray-400 text-xs">No active microjobs right now. Check back soon!</div>';
+        return;
+      }
+      container.innerHTML = list.map(job => {
+        const slotText = job.totalSlots ? `${job.slotsLeft}/${job.totalSlots} Left` : job.slotsLeft;
+        return `
+        <div class="job-item-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${renderJobIcon(job)}
+            <div class="min-w-0">
+              <p class="text-[12.5px] font-bold text-white truncate">${job.title}</p>
+              <div class="flex items-center gap-2 text-[10px] text-gray-400 mt-0.5">
+                <span class="text-green-400 font-extrabold">+${formatMoney(job.reward)}</span>
+                <span>•</span>
+                <span class="text-purple-200">${slotText}</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="openDoJob(${job.id})" class="gold-pill-btn flex-shrink-0 text-[10.5px] font-extrabold px-3 py-1.5 rounded-full cursor-pointer">
+            Do Job
+          </button>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function renderFilteredJobs() {
+      const list = currentJobFilter === 'all'
+        ? jobsData
+        : jobsData.filter(j => j.category === currentJobFilter);
+      renderJobs(list, 'allJobsList');
+    }
+
+    function filterJobs(cat, btn) {
+      currentJobFilter = cat;
+      document.querySelectorAll('.job-cat-tab').forEach(el => {
+        el.className = 'job-cat-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold';
+      });
+      btn.className = 'job-cat-tab py-2 rounded-xl bg-purple-600 text-white text-[11px] font-bold';
+      renderFilteredJobs();
+    }
+
+    function openDoJob(jobId) {
+      const job = jobsData.find(j => j.id === jobId);
+      if (!job) return;
+      selectedJobId = jobId;
+
+      const slotInfo = job.totalSlots ? `${job.slotsLeft} of ${job.totalSlots} slots remaining` : 'Verified Live Task';
+
+      document.getElementById('doJobDetailsCard').innerHTML = `
+        <div class="flex items-start justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2.5">
+            ${renderJobIcon(job)}
+            <div>
+              <h3 class="text-[15px] font-extrabold text-white leading-tight">${job.title}</h3>
+              <p class="text-[10.5px] text-purple-200 mt-0.5">${slotInfo}</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-green-500/20 border border-green-400/60 text-green-300 text-[12px] font-black flex-shrink-0">
+            +${formatMoney(job.reward)}
+          </span>
+        </div>
+        <div class="bg-black/40 rounded-xl p-2.5 border border-white/10">
+          <p class="text-[11px] font-bold text-amber-300 mb-0.5">Instructions:</p>
+          <p class="text-[11.5px] text-gray-200 leading-snug">${job.desc}</p>
+        </div>
+      `;
+
+      document.getElementById('doJobExternalLink').href = job.link;
+      document.getElementById('doJobLinkText').innerText = job.link;
+      openPage('doJobPage');
+    }
+
+    async function submitJobProof(e) {
+      e.preventDefault();
+      if (!sb || !selectedJobId) return;
+
+      const proof = document.getElementById('jobProofText').value.trim();
+      const btn = document.getElementById('submitProofBtn');
+      btn.disabled = true;
+      btn.innerText = 'Submitting...';
+
+      const { error } = await sb.rpc('submit_job_proof', {
+        p_job_id: selectedJobId,
+        p_proof: proof
+      });
+
+      btn.disabled = false;
+      btn.innerText = 'Submit Work Proof';
+
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      e.target.reset();
+      closePage('doJobPage');
+      await loadLiveWorks();
+      showToast('Work submitted! Pending Admin review.');
+    }
+
+    function calcPostJobCost() {
+      const workers = parseFloat(document.getElementById('pjWorkers').value) || 0;
+      const rate = parseFloat(document.getElementById('pjRate').value) || 0;
+      document.getElementById('pjTotalCost').innerText = formatMoney(workers * rate);
+    }
+
+    async function handlePostJob(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const title = document.getElementById('pjTitle').value.trim();
+      const category = document.getElementById('pjCategory').value;
+      const link = document.getElementById('pjLink').value.trim();
+      const workers = parseInt(document.getElementById('pjWorkers').value, 10);
+      const rate = parseFloat(document.getElementById('pjRate').value);
+      const desc = document.getElementById('pjDesc').value.trim();
+
+      const btn = document.getElementById('postJobSubmitBtn');
+      btn.disabled = true;
+      btn.innerText = 'Publishing...';
+
+      const { error } = await sb.rpc('post_new_job', {
+        p_title: title,
+        p_category: category,
+        p_link: link,
+        p_workers: workers,
+        p_rate: rate,
+        p_desc: desc
+      });
+
+      btn.disabled = false;
+      btn.innerText = 'Publish Job Now';
+
+      if (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      e.target.reset();
+      calcPostJobCost();
+      closePage('postJobPage');
+      await loadLiveWorks();
+      showToast(`Job "${title}" published!`);
+    }
+
+    function renderFilteredOrders() {
+      const container = document.getElementById('ordersListContainer');
+      const list = currentOrderFilter === 'all'
+        ? ordersData
+        : ordersData.filter(o => o.type === currentOrderFilter);
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="glass-box rounded-2xl p-6 text-center text-gray-400 text-xs">No orders found.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(o => `
+        <div class="job-item-card rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-full ${o.iconBg} border flex items-center justify-center text-sm flex-shrink-0">
+              <i class="fa-solid ${o.icon}"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[12.5px] font-bold text-white leading-tight truncate">${o.title}</p>
+              <p class="text-[10px] text-gray-400 truncate">${o.meta}</p>
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <p class="text-[13px] font-extrabold text-green-400 leading-tight">${o.amount}</p>
+            <span class="text-[9.5px] font-bold ${o.statusClass}">${o.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterOrders(type, btn) {
+      currentOrderFilter = type;
+      document.querySelectorAll('.order-tab').forEach(el => {
+        el.className = 'order-tab py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px] font-semibold';
+      });
+      btn.className = 'order-tab py-2 rounded-xl bg-purple-600 text-white text-[11px] font-bold';
+      renderFilteredOrders();
+    }
+
+    function openPage(id) {
+      const el = document.getElementById(id);
+      el.scrollTop = 0;
+      el.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePage(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastText').innerText = msg;
+
+      if (type === 'error') {
+        icon.className = 'w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+      } else {
+        icon.className = 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0';
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      }
+
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    calcPostJobCost();
+    loadLiveWorks();
+  </script>
+
+</body>
+</html>
