@@ -3,83 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>CONNECT Global — Work, Resell & Matrix Platform</title>
+  <title>CONNECT Global — Work, Resell &amp; Matrix Platform</title>
 
+  <link rel="prefetch" href="index.html" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
   <style>
-    * {
-      font-family: 'Outfit', sans-serif;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { font-family: 'Outfit', sans-serif; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      touch-action: pan-y;
-      -webkit-text-size-adjust: 100%;
-      overscroll-behavior-y: none;
-      user-select: none;
-      -webkit-user-select: none;
-      background-color: #030108;
-      color: #ffffff;
-      margin: 0;
-      padding: 0;
+      touch-action: pan-y; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none;
+      user-select: none; -webkit-user-select: none; background-color: #030108; color: #ffffff; margin: 0; padding: 0;
     }
-
-    body {
-      display: flex;
-      justify-content: center;
-    }
-
-    input, select, textarea {
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
+    body { display: flex; justify-content: center; }
+    input, select, textarea { user-select: text; -webkit-user-select: text; }
     .app-container {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
+      width: 100%; max-width: 430px; min-height: 100vh;
       background:
         radial-gradient(ellipse 90% 35% at 50% 0%, rgba(124, 34, 245, 0.25) 0%, transparent 70%),
         radial-gradient(circle at 88% 22%, rgba(251, 191, 36, 0.14) 0%, transparent 40%),
         radial-gradient(circle at 10% 75%, rgba(109, 40, 217, 0.16) 0%, transparent 45%),
         linear-gradient(180deg, #070312 0%, #030108 60%, #060210 100%);
-      position: relative;
-      padding-bottom: 32px;
-      overflow-x: hidden;
+      position: relative; padding-bottom: 32px; overflow-x: hidden;
     }
-
-    .connect-brand {
-      background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .gold-text {
-      background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .enterprise-topbar {
-      background: rgba(10, 5, 22, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
-    }
-
-    @keyframes orbitSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .orbit-ring {
-      animation: orbitSpin 30s linear infinite;
-    }
-
+    .connect-brand { background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gold-text { background: linear-gradient(180deg, #fff3a1 0%, #ffc928 55%, #e69500 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .enterprise-topbar { background: rgba(10, 5, 22, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(168, 85, 247, 0.25); }
+    @keyframes orbitSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .orbit-ring { animation: orbitSpin 30s linear infinite; }
     .vip-auth-card {
       border: 1.2px solid transparent;
       background-image:
@@ -90,137 +43,49 @@
       background-clip: padding-box, padding-box, border-box;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 36px rgba(124, 58, 237, 0.16);
     }
-
-    .tab-shell {
-      background: rgba(5, 2, 12, 0.9);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-    }
-    .auth-tab-btn {
-      color: #94a3b8;
-      transition: all 0.22s ease;
-    }
+    .tab-shell { background: rgba(5, 2, 12, 0.9); border: 1px solid rgba(168, 85, 247, 0.28); }
+    .auth-tab-btn { color: #94a3b8; transition: all 0.22s ease; }
     .auth-tab-btn.active {
       background: linear-gradient(180deg, #9333ea 0%, #581c87 100%);
-      color: #ffffff;
-      border: 1px solid rgba(233, 213, 255, 0.5);
+      color: #ffffff; border: 1px solid rgba(233, 213, 255, 0.5);
       box-shadow: 0 4px 16px rgba(147, 51, 234, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
-
-    .vip-input-wrap {
-      background: rgba(7, 3, 16, 0.92);
-      border: 1.2px solid rgba(168, 85, 247, 0.32);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .vip-input-wrap:focus-within {
-      border-color: #fbbf24;
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.2);
-    }
-    .vip-field {
-      background: transparent;
-      color: #ffffff;
-      outline: none;
-      font-size: 14.5px;
-      width: 100%;
-    }
-    .vip-field::placeholder {
-      color: #64748b;
-    }
-
-    .cf-box {
-      background: rgba(14, 10, 26, 0.9);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .vip-input-wrap { background: rgba(7, 3, 16, 0.92); border: 1.2px solid rgba(168, 85, 247, 0.32); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .vip-input-wrap:focus-within { border-color: #fbbf24; box-shadow: 0 0 14px rgba(251, 191, 36, 0.2); }
+    .vip-field { background: transparent; color: #ffffff; outline: none; font-size: 14.5px; width: 100%; }
+    .vip-field::placeholder { color: #64748b; }
+    .cf-box { background: rgba(14, 10, 26, 0.9); border: 1px solid rgba(168, 85, 247, 0.28); min-height: 76px; display: flex; align-items: center; justify-content: center; }
     .gold-cta-btn {
       background: linear-gradient(180deg, #fff078 0%, #ffc414 52%, #e69500 100%);
-      color: #140c00;
-      border: 1px solid #fff6b3;
+      color: #140c00; border: 1px solid #fff6b3;
       box-shadow: 0 6px 22px rgba(250, 204, 21, 0.4), inset 0 1px 1px #ffffff;
       transition: transform 0.15s ease;
     }
-    .gold-cta-btn:active {
-      transform: scale(0.98);
-    }
-    .gold-cta-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
-    .video-guide-btn {
-      background: linear-gradient(90deg, rgba(147, 51, 234, 0.18), rgba(251, 191, 36, 0.15));
-      border: 1px solid rgba(251, 191, 36, 0.45);
-    }
-
-    .stat-box-gold {
-      background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.22) 0%, transparent 65%), linear-gradient(180deg, #291802 0%, #0d0701 100%);
-      border: 1.2px solid rgba(251, 191, 36, 0.6);
-    }
-    .stat-box-green {
-      background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.22) 0%, transparent 65%), linear-gradient(180deg, #052e16 0%, #021208 100%);
-      border: 1.2px solid rgba(34, 197, 94, 0.6);
-    }
-    .stat-box-purple {
-      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 65%), linear-gradient(180deg, #1b0a38 0%, #080412 100%);
-      border: 1.2px solid rgba(168, 85, 247, 0.6);
-    }
-
-    .benefit-card {
-      background: linear-gradient(180deg, rgba(25, 13, 48, 0.7) 0%, rgba(10, 5, 20, 0.9) 100%);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-    }
-
-    .header-icon-btn {
-      background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
-      border: 1.5px solid rgba(139, 92, 246, 0.65);
-      box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
-    }
-
-    .glass-box {
-      background: linear-gradient(180deg, rgba(24, 12, 48, 0.82) 0%, rgba(10, 5, 20, 0.96) 100%);
-      border: 1.2px solid rgba(168, 85, 247, 0.38);
-    }
-
+    .gold-cta-btn:active { transform: scale(0.98); }
+    .gold-cta-btn:disabled { opacity: 0.65; cursor: wait; }
+    .video-guide-btn { background: linear-gradient(90deg, rgba(147, 51, 234, 0.18), rgba(251, 191, 36, 0.15)); border: 1px solid rgba(251, 191, 36, 0.45); }
+    .stat-box-gold { background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.22) 0%, transparent 65%), linear-gradient(180deg, #291802 0%, #0d0701 100%); border: 1.2px solid rgba(251, 191, 36, 0.6); }
+    .stat-box-green { background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.22) 0%, transparent 65%), linear-gradient(180deg, #052e16 0%, #021208 100%); border: 1.2px solid rgba(34, 197, 94, 0.6); }
+    .stat-box-purple { background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 65%), linear-gradient(180deg, #1b0a38 0%, #080412 100%); border: 1.2px solid rgba(168, 85, 247, 0.6); }
+    .benefit-card { background: linear-gradient(180deg, rgba(25, 13, 48, 0.7) 0%, rgba(10, 5, 20, 0.9) 100%); border: 1px solid rgba(168, 85, 247, 0.28); }
+    .header-icon-btn { background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%); border: 1.5px solid rgba(139, 92, 246, 0.65); box-shadow: 0 0 14px rgba(124, 58, 237, 0.35); }
+    .glass-box { background: linear-gradient(180deg, rgba(24, 12, 48, 0.82) 0%, rgba(10, 5, 20, 0.96) 100%); border: 1.2px solid rgba(168, 85, 247, 0.38); }
     .full-page-screen {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      margin: 0 auto;
-      width: 100%;
-      max-width: 430px;
-      z-index: 80;
+      position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: 100%; max-width: 430px; z-index: 80;
       background:
         radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%),
         radial-gradient(circle at 10% 35%, rgba(109, 40, 217, 0.14) 0%, transparent 45%),
         linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
-      overflow-y: auto;
-      overflow-x: hidden;
-      transform: translateX(100%);
-      visibility: hidden;
+      overflow-y: auto; overflow-x: hidden; transform: translateX(100%); visibility: hidden;
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
     }
-    .full-page-screen.active {
-      transform: translateX(0);
-      visibility: visible;
-    }
-
-    .toast-box {
-      transform: translate(-50%, -140%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .toast-box.show {
-      transform: translate(-50%, 0);
-    }
+    .full-page-screen.active { transform: translateX(0); visibility: visible; }
+    .toast-box { transform: translate(-50%, -140%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .toast-box.show { transform: translate(-50%, 0); }
   </style>
 </head>
 <body>
 
-  <!-- Toast Message -->
   <div id="toastBox" class="toast-box fixed top-4 left-1/2 z-[100] w-[90%] max-w-[390px] rounded-2xl px-4 py-3 bg-[#170b30] border border-amber-400/70 shadow-[0_8px_25px_rgba(0,0,0,0.8)] flex items-center gap-3 pointer-events-none">
     <span id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
       <i class="fa-solid fa-check"></i>
@@ -229,8 +94,6 @@
   </div>
 
   <div class="app-container flex flex-col justify-between">
-
-    <!-- ১. টপ বার -->
     <header class="enterprise-topbar sticky top-0 z-40 px-3.5 py-2.5 flex items-center justify-between mb-4">
       <div class="flex items-center gap-2">
         <svg viewBox="0 0 100 100" class="w-9 h-9 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]">
@@ -266,7 +129,6 @@
     </header>
 
     <div class="px-3.5 relative z-10 flex-1">
-      <!-- ২. হিরো ব্র্যান্ড হেডার -->
       <div class="relative text-center mb-4">
         <svg viewBox="0 0 200 200" class="orbit-ring w-32 h-32 absolute -top-6 left-1/2 -translate-x-1/2 opacity-15 pointer-events-none">
           <circle cx="100" cy="100" r="88" fill="none" stroke="#fbbf24" stroke-width="1" stroke-dasharray="6 6" />
@@ -285,7 +147,6 @@
         </p>
       </div>
 
-      <!-- ৩. মেইন লগইন ও রেজিস্ট্রেশন কার্ড -->
       <section class="vip-auth-card rounded-[24px] p-4 mb-5">
         <div class="tab-shell rounded-2xl p-1 grid grid-cols-2 gap-1 mb-4">
           <button type="button" id="tabSignIn" onclick="switchAuthTab('signin')" class="auth-tab-btn active py-2.5 rounded-xl text-[13px] font-bold cursor-pointer">
@@ -296,7 +157,6 @@
           </button>
         </div>
 
-        <!-- SIGN IN -->
         <form id="signInForm" onsubmit="handleSignIn(event)" class="space-y-3.5">
           <div class="flex items-center justify-between">
             <div>
@@ -347,12 +207,11 @@
           </button>
         </form>
 
-        <!-- CREATE ACCOUNT -->
         <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-[19px] font-extrabold text-white leading-tight">Create Free Account</h3>
-              <p class="text-[11px] text-gray-400 mt-0.5">Join free & get your sequential ID.</p>
+              <p class="text-[11px] text-gray-400 mt-0.5">Join free &amp; get your sequential ID.</p>
             </div>
             <button type="button" onclick="openVideoGuide()" class="video-guide-btn px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-amber-300 flex items-center gap-1 flex-shrink-0 cursor-pointer">
               <i class="fa-solid fa-circle-play text-xs"></i> Watch Video
@@ -405,12 +264,11 @@
           </button>
 
           <p class="text-[10px] text-center text-gray-400 pt-0.5">
-            By creating an account, you agree to our <span class="text-purple-300 underline">Terms</span> & <span class="text-purple-300 underline">Privacy Policy</span>.
+            By creating an account, you agree to our <span class="text-purple-300 underline">Terms</span> &amp; <span class="text-purple-300 underline">Privacy Policy</span>.
           </p>
         </form>
       </section>
 
-      <!-- ৪. নিচের গ্লোবাল স্ট্যাটস ও সুবিধা -->
       <section class="space-y-3.5">
         <div>
           <p class="text-[10.5px] uppercase tracking-widest text-amber-300 font-bold text-center mb-2">
@@ -422,13 +280,11 @@
               <p class="text-[15px] font-black gold-text leading-tight">$2.45M+</p>
               <p class="text-[9.5px] text-gray-300 font-medium mt-0.5">Total Earned</p>
             </div>
-
             <div class="stat-box-green rounded-2xl py-2.5 px-1.5">
               <i class="fa-solid fa-money-bill-transfer text-emerald-400 text-base mb-1"></i>
               <p class="text-[15px] font-black text-green-400 leading-tight">$1.89M+</p>
               <p class="text-[9.5px] text-gray-300 font-medium mt-0.5">Total Withdrawn</p>
             </div>
-
             <div class="stat-box-purple rounded-2xl py-2.5 px-1.5">
               <i class="fa-solid fa-earth-americas text-purple-300 text-base mb-1"></i>
               <p class="text-[15px] font-black text-white leading-tight">120+</p>
@@ -447,31 +303,26 @@
               <span class="text-white">Free Jobs</span>
               <span class="text-[9px] text-gray-400 font-normal">Daily Microjobs</span>
             </div>
-
             <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
               <i class="fa-solid fa-plug text-cyan-400 text-sm"></i>
               <span class="text-white">Job API</span>
               <span class="text-[9px] text-gray-400 font-normal">24/7 Live Tasks</span>
             </div>
-
             <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
               <i class="fa-solid fa-store text-amber-400 text-sm"></i>
               <span class="text-white">Resell Shop</span>
               <span class="text-[9px] text-gray-400 font-normal">Own Profit</span>
             </div>
-
             <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
               <i class="fa-solid fa-sitemap text-purple-400 text-sm"></i>
               <span class="text-white">VIP Matrix</span>
               <span class="text-[9px] text-gray-400 font-normal">Auto Recycle</span>
             </div>
-
             <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
               <i class="fa-solid fa-bolt text-emerald-400 text-sm"></i>
               <span class="text-white">Instant Withdraw</span>
               <span class="text-[9px] text-gray-400 font-normal">Fast Cashout</span>
             </div>
-
             <div class="benefit-card rounded-xl py-2.5 px-1 flex flex-col items-center gap-1">
               <i class="fa-solid fa-users text-pink-400 text-sm"></i>
               <span class="text-white">50K+ Earners</span>
@@ -481,7 +332,7 @@
         </div>
 
         <p class="text-[11px] text-purple-200 font-medium text-center px-2 leading-relaxed pt-1">
-          "Start with Zero Investment — Earn, Withdraw Instantly & Grow Across 120+ Countries."
+          "Start with Zero Investment — Earn, Withdraw Instantly &amp; Grow Across 120+ Countries."
         </p>
 
         <p class="text-[10px] text-gray-500 text-center">
@@ -489,10 +340,9 @@
         </p>
       </section>
     </div>
-
   </div>
 
-  <!-- FULL PAGE 1: ACCOUNT OPENING VIDEO TUTORIAL -->
+  <!-- VIDEO TUTORIAL -->
   <div id="videoGuidePage" class="full-page-screen px-3.5 pt-3.5 pb-8">
     <header class="relative z-10 flex items-center justify-between mb-5">
       <button type="button" onclick="closeVideoGuide()" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
@@ -514,7 +364,7 @@
             <i class="fa-solid fa-play ml-1"></i>
           </button>
           <p class="text-[14px] font-extrabold text-white">Official Account Opening Guide</p>
-          <p class="text-[11px] text-purple-200 mt-1">Tap Play to watch how to register & earn</p>
+          <p class="text-[11px] text-purple-200 mt-1">Tap Play to watch how to register &amp; earn</p>
         </div>
       </div>
     </div>
@@ -523,7 +373,6 @@
       <h3 class="text-[14px] font-bold text-amber-300 flex items-center gap-1.5">
         <i class="fa-solid fa-list-ol"></i> Quick 4-Step Guide
       </h3>
-
       <div class="space-y-2.5 text-[12px] text-gray-200">
         <div class="flex items-start gap-2.5 bg-white/5 rounded-xl p-2.5 border border-white/10">
           <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">1</span>
@@ -542,14 +391,13 @@
           <p>Tap <strong class="text-amber-300">Create Free Account</strong> to get your sequential ID!</p>
         </div>
       </div>
-
       <button type="button" onclick="closeVideoGuide(); switchAuthTab('register');" class="gold-cta-btn w-full py-3 rounded-xl font-extrabold text-[14px]">
         Got It! Create Account Now
       </button>
     </div>
   </div>
 
-  <!-- FULL PAGE 2: FORGOT PASSWORD -->
+  <!-- FORGOT PASSWORD -->
   <div id="forgotPassPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
     <header class="relative z-10 flex items-center justify-between mb-6">
       <button type="button" onclick="closePage('forgotPassPage')" class="header-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white">
@@ -566,7 +414,6 @@
         <h3 class="text-[18px] font-extrabold text-white">Forgot Your Password?</h3>
         <p class="text-[12px] text-gray-300 mt-1">Enter your registered email address and we will send a password reset link.</p>
       </div>
-
       <div>
         <label class="text-[11.5px] text-purple-200 font-semibold block mb-1.5">Registered Email</label>
         <div class="vip-input-wrap rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
@@ -574,17 +421,14 @@
           <input id="resetEmail" type="email" placeholder="example@gmail.com" class="vip-field" required />
         </div>
       </div>
-
       <div class="cf-box rounded-xl px-2 py-1.5">
         <div id="cf-reset"></div>
       </div>
-
       <button type="submit" id="resetSubmitBtn" class="gold-cta-btn w-full py-3.5 rounded-2xl font-extrabold text-[14.5px]">
         Send Reset Link
       </button>
     </form>
 
-    <!-- NEW PASSWORD FORM -->
     <form id="newPassForm" onsubmit="handleUpdatePassword(event)" class="hidden relative z-10 vip-auth-card rounded-2xl p-4 space-y-4 mt-4">
       <div>
         <h3 class="text-[18px] font-extrabold text-amber-300">Set New Password</h3>
@@ -610,7 +454,7 @@
     document.addEventListener('gestureend', function (e) { e.preventDefault(); });
 
     const TUTORIAL_VIDEO_URL = '';
-    const TURNSTILE_SITE_KEY = "0x4AAAAAAHCn2uSQ89GImlU4";
+    const TURNSTILE_SITE_KEY = "0x4AAAAAAG3gXatXKRQHs2uZ";
     const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
 
     let loginToken = "";
@@ -620,34 +464,22 @@
     let regWidgetId = null;
     let resetWidgetId = null;
 
-    function getDeviceId() {
-      try {
-        if (window.ConnectApp && typeof window.ConnectApp.getDeviceId === 'function') {
-          return window.ConnectApp.getDeviceId() || '';
-        }
-      } catch (e) {}
-      return '';
-    }
-
     window.initTurnstile = function () {
       if (!window.turnstile) return;
       loginWidgetId = turnstile.render('#cf-login', {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: 'dark',
+        sitekey: TURNSTILE_SITE_KEY, theme: 'dark',
         callback: (token) => { loginToken = token; },
         'expired-callback': () => { loginToken = ''; },
         'error-callback': () => { loginToken = ''; }
       });
       regWidgetId = turnstile.render('#cf-reg', {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: 'dark',
+        sitekey: TURNSTILE_SITE_KEY, theme: 'dark',
         callback: (token) => { regToken = token; },
         'expired-callback': () => { regToken = ''; },
         'error-callback': () => { regToken = ''; }
       });
       resetWidgetId = turnstile.render('#cf-reset', {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: 'dark',
+        sitekey: TURNSTILE_SITE_KEY, theme: 'dark',
         callback: (token) => { resetToken = token; },
         'expired-callback': () => { resetToken = ''; },
         'error-callback': () => { resetToken = ''; }
@@ -661,15 +493,11 @@
       const tabRegister = document.getElementById('tabRegister');
 
       if (tab === 'signin') {
-        signInForm.classList.remove('hidden');
-        registerForm.classList.add('hidden');
-        tabSignIn.classList.add('active');
-        tabRegister.classList.remove('active');
+        signInForm.classList.remove('hidden'); registerForm.classList.add('hidden');
+        tabSignIn.classList.add('active'); tabRegister.classList.remove('active');
       } else {
-        signInForm.classList.add('hidden');
-        registerForm.classList.remove('hidden');
-        tabRegister.classList.add('active');
-        tabSignIn.classList.remove('active');
+        signInForm.classList.add('hidden'); registerForm.classList.remove('hidden');
+        tabRegister.classList.add('active'); tabSignIn.classList.remove('active');
       }
     }
 
@@ -677,51 +505,27 @@
       const input = document.getElementById(inputId);
       const icon = btn.querySelector('i');
       if (input.type === 'password') {
-        input.type = 'text';
-        icon.className = 'fa-regular fa-eye-slash text-amber-300';
+        input.type = 'text'; icon.className = 'fa-regular fa-eye-slash text-amber-300';
       } else {
-        input.type = 'password';
-        icon.className = 'fa-regular fa-eye';
+        input.type = 'password'; icon.className = 'fa-regular fa-eye';
       }
     }
 
-    function openPage(id) {
-      const page = document.getElementById(id);
-      page.scrollTop = 0;
-      page.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-    function closePage(id) {
-      document.getElementById(id).classList.remove('active');
-      document.body.style.overflow = '';
-    }
+    function openPage(id) { const p = document.getElementById(id); p.scrollTop = 0; p.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closePage(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; }
 
-    function openVideoGuide() {
-      openPage('videoGuidePage');
-      if (TUTORIAL_VIDEO_URL) loadConfiguredVideo();
-    }
-
-    function closeVideoGuide() {
-      closePage('videoGuidePage');
-      document.getElementById('tutorialIframe').src = '';
-      document.getElementById('tutorialVideoTag').pause();
-    }
+    function openVideoGuide() { openPage('videoGuidePage'); if (TUTORIAL_VIDEO_URL) loadConfiguredVideo(); }
+    function closeVideoGuide() { closePage('videoGuidePage'); document.getElementById('tutorialIframe').src = ''; document.getElementById('tutorialVideoTag').pause(); }
 
     function loadConfiguredVideo() {
       const placeholder = document.getElementById('demoVideoPlaceholder');
       const iframe = document.getElementById('tutorialIframe');
       const videoTag = document.getElementById('tutorialVideoTag');
-
       placeholder.classList.add('hidden');
       if (TUTORIAL_VIDEO_URL.includes('youtube.com') || TUTORIAL_VIDEO_URL.includes('youtu.be') || TUTORIAL_VIDEO_URL.includes('vimeo.com')) {
-        videoTag.classList.add('hidden');
-        iframe.classList.remove('hidden');
-        iframe.src = TUTORIAL_VIDEO_URL;
+        videoTag.classList.add('hidden'); iframe.classList.remove('hidden'); iframe.src = TUTORIAL_VIDEO_URL;
       } else {
-        iframe.classList.add('hidden');
-        videoTag.classList.remove('hidden');
-        videoTag.src = TUTORIAL_VIDEO_URL;
-        videoTag.play();
+        iframe.classList.add('hidden'); videoTag.classList.remove('hidden'); videoTag.src = TUTORIAL_VIDEO_URL; videoTag.play();
       }
     }
 
@@ -737,32 +541,17 @@
 
       const btn = document.getElementById('loginSubmitBtn');
       const oldHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<span>Signing in...</span>';
+      btn.disabled = true; btn.innerHTML = '<span>Signing in...</span>';
 
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
 
-      const { error } = await sb.auth.signInWithPassword({
-        email,
-        password,
-        options: { captchaToken: loginToken }
-      });
-
+      const { error } = await sb.auth.signInWithPassword({ email, password, options: { captchaToken: loginToken } });
       if (error) {
-        btn.disabled = false;
-        btn.innerHTML = oldHtml;
-        loginToken = '';
+        btn.disabled = false; btn.innerHTML = oldHtml; loginToken = '';
         if (window.turnstile && loginWidgetId !== null) turnstile.reset(loginWidgetId);
-        showToast(error.message, 'error');
-        return;
+        showToast(error.message, 'error'); return;
       }
-
-      const deviceId = getDeviceId();
-      if (deviceId) {
-        await sb.rpc('bind_device_id', { p_device_id: deviceId });
-      }
-
       showToast('Signed in! Loading CONNECT Dashboard...');
       window.location.href = 'index.html';
     }
@@ -774,21 +563,7 @@
 
       const btn = document.getElementById('regSubmitBtn');
       const oldHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<span>Checking device...</span>';
-
-      const deviceId = getDeviceId();
-      if (deviceId) {
-        const { data: canRegister } = await sb.rpc('check_device_available', { p_device_id: deviceId });
-        if (canRegister === false) {
-          btn.disabled = false;
-          btn.innerHTML = oldHtml;
-          showToast('এই ফোনে ইতিমধ্যেই একটি অ্যাকাউন্ট খোলা আছে!', 'error');
-          return;
-        }
-      }
-
-      btn.innerHTML = '<span>Creating Account...</span>';
+      btn.disabled = true; btn.innerHTML = '<span>Creating Account...</span>';
 
       const full_name = document.getElementById('regName').value.trim();
       const email = document.getElementById('regEmail').value.trim();
@@ -796,34 +571,18 @@
       const upline_id = parseInt(document.getElementById('regUpline').value.trim() || '0', 10);
 
       const { data, error } = await sb.auth.signUp({
-        email,
-        password,
-        options: {
-          captchaToken: regToken,
-          data: { full_name, upline_id }
-        }
+        email, password, options: { captchaToken: regToken, data: { full_name, upline_id } }
       });
 
       if (error) {
-        btn.disabled = false;
-        btn.innerHTML = oldHtml;
-        regToken = '';
+        btn.disabled = false; btn.innerHTML = oldHtml; regToken = '';
         if (window.turnstile && regWidgetId !== null) turnstile.reset(regWidgetId);
-        showToast(error.message, 'error');
-        return;
+        showToast(error.message, 'error'); return;
       }
-
       if (!data.session) {
-        btn.disabled = false;
-        btn.innerHTML = oldHtml;
-        showToast('Please turn OFF Confirm Email in Supabase.', 'error');
-        return;
+        btn.disabled = false; btn.innerHTML = oldHtml;
+        showToast('Please turn OFF Confirm Email in Supabase.', 'error'); return;
       }
-
-      if (deviceId) {
-        await sb.rpc('bind_device_id', { p_device_id: deviceId });
-      }
-
       showToast(`Account created for ${full_name}! Welcome to CONNECT.`);
       window.location.href = 'index.html';
     }
@@ -834,27 +593,18 @@
       if (!resetToken) return showToast('Please complete Cloudflare security check!', 'error');
 
       const btn = document.getElementById('resetSubmitBtn');
-      btn.disabled = true;
-      btn.innerText = 'Sending...';
-
+      btn.disabled = true; btn.innerText = 'Sending...';
       const email = document.getElementById('resetEmail').value.trim();
       const { error } = await sb.auth.resetPasswordForEmail(email, {
         captchaToken: resetToken,
         redirectTo: 'https://connect-earn.pages.dev/login'
       });
 
-      btn.disabled = false;
-      btn.innerText = 'Send Reset Link';
-      resetToken = '';
+      btn.disabled = false; btn.innerText = 'Send Reset Link'; resetToken = '';
       if (window.turnstile && resetWidgetId !== null) turnstile.reset(resetWidgetId);
+      if (error) return showToast(error.message, 'error');
 
-      if (error) {
-        showToast(error.message, 'error');
-        return;
-      }
-
-      e.target.reset();
-      closePage('forgotPassPage');
+      e.target.reset(); closePage('forgotPassPage');
       showToast(`Password reset link sent to ${email}!`);
     }
 
@@ -863,25 +613,18 @@
       if (!sb) return;
       const newPassword = document.getElementById('newPasswordInput').value;
       const { error } = await sb.auth.updateUser({ password: newPassword });
-      if (error) {
-        showToast(error.message, 'error');
-        return;
-      }
+      if (error) return showToast(error.message, 'error');
       showToast('Password updated successfully!');
       window.location.href = 'index.html';
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      if (isAndroidApp) {
-        document.getElementById('topDownloadBtn').style.display = 'none';
-      }
-
+      if (isAndroidApp) document.getElementById('topDownloadBtn').style.display = 'none';
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.has('ref')) {
         document.getElementById('regUpline').value = urlParams.get('ref');
         switchAuthTab('register');
       }
-
       if (sb) {
         sb.auth.onAuthStateChange((event) => {
           if (event === 'PASSWORD_RECOVERY') {
@@ -890,7 +633,6 @@
             document.getElementById('newPassForm').classList.remove('hidden');
           }
         });
-
         if (!window.location.hash.includes('type=recovery')) {
           const { data: { session } } = await sb.auth.getSession();
           if (session) window.location.href = 'index.html';
@@ -903,7 +645,6 @@
       const box = document.getElementById('toastBox');
       const icon = document.getElementById('toastIcon');
       document.getElementById('toastText').innerText = msg;
-
       if (type === 'error') {
         icon.className = 'w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center flex-shrink-0';
         icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
@@ -911,9 +652,7 @@
         icon.className = 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0';
         icon.innerHTML = '<i class="fa-solid fa-check"></i>';
       }
-
-      box.classList.add('show');
-      clearTimeout(toastTimer);
+      box.classList.add('show'); clearTimeout(toastTimer);
       toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
     }
   </script>
