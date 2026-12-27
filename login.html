@@ -258,7 +258,7 @@
           <i class="fa-solid fa-play ml-0.5"></i>
         </button>
 
-        <a id="topDownloadBtn" href="https://connect24hx.github.io/CONNECT/CONNECT.apk" download="CONNECT.apk" onclick="showToast('Downloading CONNECT Mobile App...')" class="gold-cta-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 shadow-[0_0_16px_rgba(251,191,36,0.5)]">
+        <a id="topDownloadBtn" href="https://connect-earn.pages.dev/CONNECT.apk" download="CONNECT.apk" onclick="showToast('Downloading CONNECT Mobile App...')" class="gold-cta-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 shadow-[0_0_16px_rgba(251,191,36,0.5)]">
           <i class="fa-solid fa-download text-[10px]"></i>
           <span>Download App</span>
         </a>
@@ -584,7 +584,7 @@
       </button>
     </form>
 
-    <!-- NEW PASSWORD FORM (Shown if user clicks Email Reset Link) -->
+    <!-- NEW PASSWORD FORM -->
     <form id="newPassForm" onsubmit="handleUpdatePassword(event)" class="hidden relative z-10 vip-auth-card rounded-2xl p-4 space-y-4 mt-4">
       <div>
         <h3 class="text-[18px] font-extrabold text-amber-300">Set New Password</h3>
@@ -610,7 +610,7 @@
     document.addEventListener('gestureend', function (e) { e.preventDefault(); });
 
     const TUTORIAL_VIDEO_URL = '';
-    const TURNSTILE_SITE_KEY = 0x4AAAAAAHCn2uSQ89GImlU4
+    const TURNSTILE_SITE_KEY = "0x4AAAAAAHCn2uSQ89GImlU4";
     const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
 
     let loginToken = "";
@@ -619,6 +619,15 @@
     let loginWidgetId = null;
     let regWidgetId = null;
     let resetWidgetId = null;
+
+    function getDeviceId() {
+      try {
+        if (window.ConnectApp && typeof window.ConnectApp.getDeviceId === 'function') {
+          return window.ConnectApp.getDeviceId() || '';
+        }
+      } catch (e) {}
+      return '';
+    }
 
     window.initTurnstile = function () {
       if (!window.turnstile) return;
@@ -749,6 +758,11 @@
         return;
       }
 
+      const deviceId = getDeviceId();
+      if (deviceId) {
+        await sb.rpc('bind_device_id', { p_device_id: deviceId });
+      }
+
       showToast('Signed in! Loading CONNECT Dashboard...');
       window.location.href = 'index.html';
     }
@@ -761,6 +775,19 @@
       const btn = document.getElementById('regSubmitBtn');
       const oldHtml = btn.innerHTML;
       btn.disabled = true;
+      btn.innerHTML = '<span>Checking device...</span>';
+
+      const deviceId = getDeviceId();
+      if (deviceId) {
+        const { data: canRegister } = await sb.rpc('check_device_available', { p_device_id: deviceId });
+        if (canRegister === false) {
+          btn.disabled = false;
+          btn.innerHTML = oldHtml;
+          showToast('এই ফোনে ইতিমধ্যেই একটি অ্যাকাউন্ট খোলা আছে!', 'error');
+          return;
+        }
+      }
+
       btn.innerHTML = '<span>Creating Account...</span>';
 
       const full_name = document.getElementById('regName').value.trim();
@@ -793,6 +820,10 @@
         return;
       }
 
+      if (deviceId) {
+        await sb.rpc('bind_device_id', { p_device_id: deviceId });
+      }
+
       showToast(`Account created for ${full_name}! Welcome to CONNECT.`);
       window.location.href = 'index.html';
     }
@@ -809,7 +840,7 @@
       const email = document.getElementById('resetEmail').value.trim();
       const { error } = await sb.auth.resetPasswordForEmail(email, {
         captchaToken: resetToken,
-        redirectTo: 'https://connect24hx.github.io/CONNECT/login.html'
+        redirectTo: 'https://connect-earn.pages.dev/login'
       });
 
       btn.disabled = false;
