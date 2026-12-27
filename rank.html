@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CONNECT - Rank System (Top 100)</title>
+
+  <link rel="prefetch" href="index.html" />
+  <link rel="prefetch" href="account.html" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Outfit', sans-serif; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      touch-action: pan-y; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none;
+      user-select: none; -webkit-user-select: none; background-color: #05020d; color: #ffffff; margin: 0; padding: 0;
+    }
+    body { display: flex; justify-content: center; }
+    input { user-select: text; -webkit-user-select: text; }
+    .app-container {
+      width: 100%; max-width: 430px; min-height: 100vh;
+      background:
+        radial-gradient(ellipse 95% 28% at 75% 12%, rgba(88, 28, 235, 0.35) 0%, transparent 65%),
+        radial-gradient(circle at 12% 20%, rgba(255, 136, 0, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 50% 58%, rgba(124, 58, 237, 0.22) 0%, transparent 55%),
+        linear-gradient(180deg, #090418 0%, #060212 55%, #0c0420 100%);
+      position: relative; padding-bottom: 24px; overflow-x: hidden;
+    }
+    .connect-brand { background: linear-gradient(90deg, #ffffff 0%, #fff7d6 45%, #ffd952 78%, #f5b300 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gold-rank-title { background: linear-gradient(180deg, #fff5a8 0%, #ffd038 50%, #e68a00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px rgba(251, 191, 36, 0.35)); }
+    .header-circle-btn { background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.5) 0%, rgba(17, 8, 38, 0.92) 100%); border: 1.4px solid rgba(168, 85, 247, 0.65); box-shadow: 0 0 12px rgba(139, 92, 246, 0.35); }
+
+    @keyframes floatCrown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .crown-float { animation: floatCrown 2.2s ease-in-out infinite; }
+
+    .rank-tab-btn {
+      background: linear-gradient(180deg, rgba(40, 20, 82, 0.85) 0%, rgba(18, 8, 42, 0.95) 100%);
+      border: 1.2px solid rgba(168, 85, 247, 0.45); color: #e9d5ff; position: relative; transition: all 0.2s ease;
+    }
+    .rank-tab-btn.active {
+      background: linear-gradient(180deg, #ffb703 0%, #fb8500 55%, #c95100 100%);
+      border: 1.4px solid #fff3b0; color: #ffffff; box-shadow: 0 0 18px rgba(255, 145, 0, 0.65);
+    }
+    .rank-tab-btn.active::after {
+      content: ""; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+      border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid #e66b00;
+    }
+
+    .podium-card {
+      border: 1.4px solid rgba(168, 85, 247, 0.55);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(251, 191, 36, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 50% 55%, rgba(147, 51, 234, 0.32) 0%, transparent 62%),
+        linear-gradient(180deg, #1b0b3d 0%, #0d0521 100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), inset 0 0 24px rgba(168, 85, 247, 0.15);
+    }
+    .view-full-btn { background: linear-gradient(90deg, #7e22ce 0%, #a855f7 100%); border: 1px solid rgba(233, 213, 255, 0.6); box-shadow: 0 0 12px rgba(168, 85, 247, 0.5); }
+
+    .pedestal-gold { background: linear-gradient(180deg, #ffd038 0%, #b4690e 55%, #5c3103 100%); border-top: 3px solid #fff5b8; box-shadow: 0 -6px 24px rgba(251, 191, 36, 0.55); }
+    .pedestal-silver { background: linear-gradient(180deg, #7e22ce 0%, #3b0764 60%, #1c0533 100%); border-top: 3px solid #e2e8f0; box-shadow: 0 -4px 18px rgba(192, 132, 252, 0.45); }
+    .pedestal-bronze { background: linear-gradient(180deg, #c2410c 0%, #7c2d12 60%, #361206 100%); border-top: 3px solid #fdba74; box-shadow: 0 -4px 18px rgba(249, 115, 22, 0.45); }
+
+    .table-card { background: linear-gradient(180deg, rgba(22, 10, 48, 0.92) 0%, rgba(11, 5, 26, 0.98) 100%); border: 1.3px solid rgba(168, 85, 247, 0.5); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7); }
+    .my-highlight-row { background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(168, 85, 247, 0.18)); border-left: 3px solid #fbbf24; }
+
+    .badge-gold-pill { background: linear-gradient(180deg, #422b04 0%, #1c1101 100%); border: 1.2px solid #fbbf24; color: #fde047; }
+    .badge-silver-pill { background: linear-gradient(180deg, #27273a 0%, #11111c 100%); border: 1.2px solid #cbd5e1; color: #f1f5f9; }
+    .badge-bronze-pill { background: linear-gradient(180deg, #3b1c0a 0%, #1a0b04 100%); border: 1.2px solid #fb923c; color: #fed7aa; }
+    .badge-normal-pill { background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(168, 85, 247, 0.45); color: #e9d5ff; }
+
+    .current-rank-bar {
+      border: 1.4px solid rgba(168, 85, 247, 0.65);
+      background:
+        radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(251, 191, 36, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #1b0a3b 0%, #0d0520 100%);
+      box-shadow: 0 0 24px rgba(147, 51, 234, 0.35);
+    }
+
+    .full-page-screen {
+      position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: 100%; max-width: 430px; z-index: 80;
+      background: radial-gradient(circle at 80% 10%, rgba(124, 34, 245, 0.24) 0%, transparent 45%), linear-gradient(180deg, #070312 0%, #04020a 55%, #080414 100%);
+      overflow-y: auto; overflow-x: hidden; transform: translateX(100%); visibility: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s;
+    }
+    .full-page-screen.active { transform: translateX(0); visibility: visible; }
+    .glass-box { background: linear-gradient(180deg, rgba(24, 12, 48, 0.85) 0%, rgba(10, 5, 20, 0.96) 100%); border: 1.2px solid rgba(168, 85, 247, 0.4); }
+    .vip-input { background: rgba(255, 255, 255, 0.06); border: 1.2px solid rgba(168, 85, 247, 0.45); color: #ffffff; outline: none; font-size: 14px; }
+    .vip-input:focus { border-color: #fbbf24; }
+  </style>
+</head>
+<body>
+
+  <div class="app-container px-2.5 pt-3">
+
+    <header class="relative z-10 flex items-center justify-between mb-2">
+      <a href="index.html" class="header-circle-btn w-9 h-9 rounded-full flex items-center justify-center text-white text-sm">
+        <i class="fa-solid fa-chevron-left"></i>
+      </a>
+
+      <div class="text-center leading-none">
+        <div class="flex items-center justify-center gap-1.5">
+          <svg viewBox="0 0 100 100" class="w-8 h-8 drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]">
+            <defs>
+              <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff5a8" />
+                <stop offset="45%" stop-color="#ffc114" />
+                <stop offset="100%" stop-color="#cc7700" />
+              </linearGradient>
+            </defs>
+            <path d="M78 24 C64 12, 34 15, 20 38 C9 56, 15 80, 36 88 C56 95, 76 83, 82 65 L66 60 C62 70, 50 75, 40 71 C29 67, 25 54, 32 42 C39 30, 56 26, 67 34 L82 22 Z" fill="url(#wingGold)" />
+            <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
+          </svg>
+          <span class="text-[23px] font-black italic tracking-wide connect-brand">CONNECT</span>
+        </div>
+        <p class="text-[9.5px] text-purple-200 tracking-wider mt-0.5 flex items-center justify-center gap-1.5">
+          <span class="w-4 h-[1px] bg-purple-400/60"></span><span>Grow Together</span><span class="w-4 h-[1px] bg-purple-400/60"></span>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="header-circle-btn relative w-9 h-9 rounded-full flex items-center justify-center text-white text-sm">
+          <i class="fa-solid fa-bell"></i>
+          <span class="absolute -top-1 -right-0.5 bg-red-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-red-300/60">1</span>
+        </a>
+
+        <a href="account.html" class="relative w-9 h-9 rounded-full p-[1.5px] bg-gradient-to-b from-amber-300 to-purple-500">
+          <div id="topMiniAvatar" class="w-full h-full rounded-full overflow-hidden bg-[#140829]"></div>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-[#090418]"></span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative z-10 flex items-center justify-between gap-1 py-2 mb-3 overflow-hidden">
+      <svg viewBox="0 0 200 200" class="w-44 h-44 absolute -right-4 -top-2 opacity-30 pointer-events-none">
+        <defs><radialGradient id="globeG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#818cf8" stop-opacity="0.8" /><stop offset="100%" stop-color="#4c1d95" stop-opacity="0" /></radialGradient></defs>
+        <circle cx="100" cy="100" r="85" fill="url(#globeG)" />
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#a855f7" stroke-width="1" stroke-dasharray="3 4" />
+        <ellipse cx="100" cy="100" rx="78" ry="28" fill="none" stroke="#818cf8" stroke-width="0.9" stroke-dasharray="2 3" />
+        <ellipse cx="100" cy="100" rx="35" ry="78" fill="none" stroke="#818cf8" stroke-width="0.9" stroke-dasharray="2 3" />
+      </svg>
+
+      <div class="w-full h-1 bg-gradient-to-r from-amber-500/80 via-purple-500/60 to-amber-500/80 absolute bottom-2 left-0 blur-[1px] pointer-events-none"></div>
+
+      <div class="w-[128px] flex-shrink-0 flex justify-center relative z-10">
+        <svg viewBox="0 0 140 130" class="w-[124px] h-[116px] drop-shadow-[0_0_18px_rgba(251,191,36,0.65)]">
+          <defs><linearGradient id="cupGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff7b8" /><stop offset="45%" stop-color="#ffc114" /><stop offset="100%" stop-color="#b45309" /></linearGradient></defs>
+          <path d="M36 98 C12 84, 10 48, 28 24" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+          <g fill="#ffe066"><ellipse cx="20" cy="84" rx="6" ry="3" transform="rotate(-35 20 84)" /><ellipse cx="15" cy="69" rx="6" ry="3" transform="rotate(-20 15 69)" /><ellipse cx="14" cy="53" rx="6" ry="3" transform="rotate(0 14 53)" /><ellipse cx="18" cy="37" rx="6" ry="3" transform="rotate(20 18 37)" /><ellipse cx="26" cy="25" rx="5.5" ry="2.8" transform="rotate(40 26 25)" /></g>
+          <path d="M104 98 C128 84, 130 48, 112 24" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+          <g fill="#ffe066"><ellipse cx="120" cy="84" rx="6" ry="3" transform="rotate(35 120 84)" /><ellipse cx="125" cy="69" rx="6" ry="3" transform="rotate(20 125 69)" /><ellipse cx="126" cy="53" rx="6" ry="3" transform="rotate(0 126 53)" /><ellipse cx="122" cy="37" rx="6" ry="3" transform="rotate(-20 122 37)" /><ellipse cx="114" cy="25" rx="5.5" ry="2.8" transform="rotate(-40 114 25)" /></g>
+          <path d="M52 24 L48 11 L61 17 L70 7 L79 17 L92 11 L88 24 Z" fill="url(#cupGold)" stroke="#fff7c2" stroke-width="1" />
+          <path d="M44 33 C27 33, 27 63, 47 64" fill="none" stroke="#fbbf24" stroke-width="4.5" />
+          <path d="M96 33 C113 33, 113 63, 93 64" fill="none" stroke="#fbbf24" stroke-width="4.5" />
+          <path d="M42 26 L98 26 L91 66 C87 82, 53 82, 49 66 Z" fill="url(#cupGold)" stroke="#fff5b8" stroke-width="1" />
+          <path d="M81 40 C75 35, 65 36, 60 44 C56 51, 59 60, 67 62 C73 64, 79 60, 81 55 L75 53 C73 56, 69 57, 66 55 C63 53, 62 49, 65 45 C67 41, 73 40, 77 43 Z" fill="#451a03" opacity="0.88" />
+          <rect x="64" y="77" width="12" height="17" fill="#d97706" />
+          <path d="M45 106 L95 106 L90 94 L50 94 Z" fill="url(#cupGold)" />
+          <rect x="38" y="106" width="64" height="7" rx="2" fill="#92400e" stroke="#fbbf24" stroke-width="1" />
+        </svg>
+      </div>
+
+      <div class="flex-1 text-center relative z-10 pr-1">
+        <i class="fa-solid fa-crown text-amber-300 text-2xl drop-shadow-[0_0_10px_rgba(251,191,36,0.85)] mb-0.5 crown-float inline-block"></i>
+        <p class="text-[15px] font-black italic tracking-widest connect-brand leading-none">CONNECT</p>
+        <h1 class="text-[28px] font-black italic tracking-tight gold-rank-title leading-none mt-1">RANK SYSTEM</h1>
+        <p class="text-[10.5px] italic text-gray-200 font-medium mt-1">Be the Best • Earn More • Grow Bigger</p>
+      </div>
+    </section>
+
+    <!-- 6 Category Tabs -->
+    <section class="relative z-10 grid grid-cols-6 gap-1 mb-3.5">
+      <button type="button" onclick="switchRankCategory('earners', this)" class="rank-tab-btn active rounded-xl py-2 px-0.5 flex flex-col items-center justify-center text-center cursor-pointer">
+        <i class="fa-solid fa-chart-line text-sm mb-1"></i>
+        <span class="text-[8.5px] font-bold leading-tight">Top<br>Earners</span>
+      </button>
+      <button type="button" onclick="switchRankCategory('teams', this)" class="rank-tab-btn rounded-xl py-2 px-0.5 flex flex-col items-center justify-center text-center cursor-pointer">
+        <i class="fa-solid fa-users text-sm mb-1 text-purple-300"></i>
+        <span class="text-[8.5px] font-bold leading-tight">Top<br>Teams</span>
+      </button>
+      <button type="button" onclick="switchRankCategory('partners', this)" class="rank-tab-btn rounded-xl py-2 px-0.5 flex flex-col items-center justify-center text-center cursor-pointer">
+        <i class="fa-solid fa-handshake text-sm mb-1 text-sky-300"></i>
+        <span class="text-[8.5px] font-bold leading-tight">Top<br>Partners</span>
+      </button>
+      <button type="button" onclick="switchRankCategory('workers', this)" class="rank-tab-btn rounded-xl py-2 px-0.5 flex flex-col items-center justify-center text-center cursor-pointer">
+        <i class="fa-solid fa-briefcase text-sm mb-1 text-indigo-300"></i>
+        <span class="text-[8.5px] font-bold leading-tight">Top<br>Workers</span>
+      </button>
+      <button type="button" onclick="switchRankCategory('sellers', this)" class="rank-tab-btn rounded-xl py-2 px-0.5 flex flex-col items-center justify-center text-center cursor-pointer">
+        <i class="fa-solid fa-cart-shopping text-sm mb-1 text-emerald-300"></i>
+        <span class="text-[8.5px] font-bold leading-tight">Top<br>Sellers</span>
+      </button>
+      <button type="button" onclick="switchRankCategory('global', this)" class="rank-tab-btn rounded-xl py-2 px-0.5 flex flex-col items-center justify-center text-center cursor-pointer">
+        <i class="fa-solid fa-globe text-sm mb-1 text-cyan-300"></i>
+        <span class="text-[8.5px] font-bold leading-tight">Top<br>Global</span>
+      </button>
+    </section>
+
+    <!-- Main Top 3 Winners Podium Card -->
+    <section class="relative z-10 podium-card rounded-[22px] p-3 pb-0 mb-3 overflow-hidden">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <div class="flex items-center gap-2">
+          <i id="podiumHeaderIcon" class="fa-solid fa-chart-simple text-amber-400 text-xl"></i>
+          <div>
+            <h2 id="podiumCatTitle" class="text-[16px] font-extrabold text-amber-300 leading-none">Top Earners</h2>
+            <p id="podiumCatSub" class="text-[10px] text-gray-200 mt-0.5">Live Top 100 Highest Income</p>
+          </div>
+        </div>
+        <button type="button" onclick="openPage('fullListPage')" class="view-full-btn px-3 py-1.5 rounded-full text-[10.5px] font-bold text-white flex items-center gap-1 cursor-pointer">
+          <span>View Full 100</span>
+          <i class="fa-solid fa-arrow-right text-[9px]"></i>
+        </button>
+      </div>
+      <div id="podiumStage" class="grid grid-cols-3 items-end gap-1.5 pt-2"></div>
+    </section>
+
+    <!-- Leaderboard Table Card -->
+    <section class="relative z-10 table-card rounded-2xl overflow-hidden mb-3">
+      <div class="grid grid-cols-12 items-center px-2.5 py-2 bg-purple-950/60 border-b border-purple-400/30 text-[10px] font-bold text-purple-200">
+        <div class="col-span-1 text-center">#</div>
+        <div class="col-span-4 pl-1">Member (100)</div>
+        <div id="colMetric1" class="col-span-3 text-center">Income</div>
+        <div id="colMetric2" class="col-span-2 text-center">Team</div>
+        <div class="col-span-2 text-right pr-1">Badge</div>
+      </div>
+      <div id="rankTableRows" class="divide-y divide-purple-500/20 max-h-[290px] overflow-y-auto"></div>
+    </section>
+
+    <!-- Bottom Card: Your Current Live Standing -->
+    <section onclick="openPage('myStatsPage')" class="relative z-10 current-rank-bar rounded-2xl px-3 py-2.5 grid grid-cols-3 items-center gap-1 cursor-pointer">
+      <div class="flex items-center gap-2 pr-1">
+        <i class="fa-solid fa-star text-2xl text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)] flex-shrink-0"></i>
+        <div class="min-w-0">
+          <p class="text-[9.5px] text-gray-300 leading-none">Your Position</p>
+          <p id="myRankPosText" class="text-[13px] font-black text-amber-300 truncate mt-1">#--</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 border-x border-purple-400/30 px-2 justify-center">
+        <i class="fa-solid fa-wallet text-lg text-amber-400 flex-shrink-0"></i>
+        <div class="min-w-0">
+          <p class="text-[9.5px] text-gray-300 leading-none">Total Income</p>
+          <p id="myRankIncomeText" class="text-[13.5px] font-extrabold text-white truncate mt-1">$0.00</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 pl-1 justify-end">
+        <i class="fa-solid fa-users text-lg text-purple-300 flex-shrink-0"></i>
+        <div class="min-w-0">
+          <p class="text-[9.5px] text-gray-300 leading-none">Your Team</p>
+          <p id="myRankTeamText" class="text-[12.5px] font-extrabold text-white truncate mt-1">0 Members</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FULL PAGE 1: FULL 100 WITH SEARCH -->
+  <div id="fullListPage" class="full-page-screen px-3.5 pt-3.5 pb-8 flex flex-col">
+    <header class="relative z-10 flex items-center justify-between mb-3.5 flex-shrink-0">
+      <button type="button" onclick="closePage('fullListPage')" class="header-circle-btn w-10 h-10 rounded-full flex items-center justify-center text-white"><i class="fa-solid fa-arrow-left text-base"></i></button>
+      <h2 id="fullListTitle" class="text-[18px] font-black italic tracking-wide gold-rank-title">TOP 100 LIST</h2>
+      <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300"><i class="fa-solid fa-trophy"></i></div>
+    </header>
+    <div class="relative z-10 mb-3.5 flex-shrink-0">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-300 text-xs"></i>
+      <input id="rankSearchInput" oninput="renderFull100List()" type="text" placeholder="Search out of 100 by Name or ID..." class="vip-input w-full rounded-xl pl-9 pr-3 py-2.5" />
+    </div>
+    <div id="fullLeaderboardContainer" class="relative z-10 space-y-2 flex-1"></div>
+  </div>
+
+  <!-- FULL PAGE 2: YOUR STANDING ACROSS ALL 6 CATEGORIES -->
+  <div id="myStatsPage" class="full-page-screen px-3.5 pt-3.5 pb-8">
+    <header class="relative z-10 flex items-center justify-between mb-4">
+      <button type="button" onclick="closePage('myStatsPage')" class="header-circle-btn w-10 h-10 rounded-full flex items-center justify-center text-white"><i class="fa-solid fa-arrow-left text-base"></i></button>
+      <h2 class="text-[19px] font-black italic tracking-wide gold-rank-title">YOUR STANDING</h2>
+      <div class="w-10 h-10 rounded-full bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300"><i class="fa-solid fa-star"></i></div>
+    </header>
+    <div class="glass-box rounded-2xl p-4 mb-4 text-center">
+      <p id="myStandingHeader" class="text-[12px] text-amber-300 font-bold">Loading...</p>
+      <p class="text-[11px] text-gray-300 mt-1">Your live positions across all 6 categories:</p>
+    </div>
+    <div id="myStandingsList" class="space-y-2.5 text-[12.5px]"></div>
+  </div>
+
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+    document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+    const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
+    const CACHE_KEY = "connect_cached_profile_v1";
+    const RANK_CACHE_KEY = "connect_cached_rank_v1";
+
+    const CAT_META = {
+      earners:  { title: 'Top Earners',  subtitle: 'Top 100 Highest Income',    icon: 'fa-chart-simple',   col1: 'Income',    col2: 'Team' },
+      teams:    { title: 'Top Teams',    subtitle: 'Top 100 Largest Teams',     icon: 'fa-users',          col1: 'Team Size', col2: 'Partners' },
+      partners: { title: 'Top Partners', subtitle: 'Top 100 Direct Referrals',  icon: 'fa-handshake',      col1: 'Partners',  col2: 'Team' },
+      workers:  { title: 'Top Workers',  subtitle: 'Top 100 Task Earners',      icon: 'fa-briefcase',      col1: 'Task Inc.', col2: 'Total' },
+      sellers:  { title: 'Top Sellers',  subtitle: 'Top 100 Product Resellers', icon: 'fa-cart-shopping',  col1: 'Sell Inc.', col2: 'Total' },
+      global:   { title: 'Top Global',   subtitle: 'Top 100 Matrix Recycles',   icon: 'fa-globe',          col1: 'Recycles',  col2: 'Income' }
+    };
+
+    const AVATAR_PALETTES = [
+      ['#111827', '#fde047', '#b45309'],
+      ['#1d4ed8', '#cbd5e1', '#475569'],
+      ['#15803d', '#fdba74', '#9a3412'],
+      ['#6d28d9', '#c084fc', '#3b0764'],
+      ['#be185d', '#f472b6', '#500724']
+    ];
+
+    let currentProfile = null;
+    let activeCatKey = 'earners';
+    let cachedLists = {};
+    let myRanks = {};
+
+    function makePortraitSVG(shirtColor, bgGrad1, bgGrad2) {
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+          <defs><linearGradient id="av-${shirtColor.replace('#','')}-${bgGrad1.replace('#','')}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${bgGrad1}" /><stop offset="100%" stop-color="${bgGrad2}" /></linearGradient></defs>
+          <rect width="100" height="100" fill="url(#av-${shirtColor.replace('#','')}-${bgGrad1.replace('#','')})" />
+          <path d="M18 100 C20 75, 40 70, 50 70 C60 70, 80 75, 82 100 Z" fill="${shirtColor}" />
+          <rect x="43" y="60" width="14" height="16" fill="#f3c6a5" />
+          <ellipse cx="50" cy="45" rx="16" ry="19" fill="#f7cfb0" />
+          <path d="M33 42 C31 24, 42 15, 52 15 C64 15, 70 25, 67 42 C64 33, 58 29, 50 29 C41 29, 36 34, 33 42 Z" fill="#141418" />
+          <rect x="37" y="40" width="11" height="7" rx="2" fill="#09090b" />
+          <rect x="52" y="40" width="11" height="7" rx="2" fill="#09090b" />
+          <line x1="48" y1="43" x2="52" y2="43" stroke="#09090b" stroke-width="1.8" />
+          <path d="M44 56 Q50 59 56 56" fill="none" stroke="#9a644b" stroke-width="1.6" stroke-linecap="round" />
+        </svg>`;
+    }
+
+    function getUserAvatarHtml(u, index) {
+      if (u.avatar_url) return `<img src="${u.avatar_url}" class="w-full h-full object-cover" />`;
+      const pal = AVATAR_PALETTES[index % AVATAR_PALETTES.length];
+      return makePortraitSVG(pal[0], pal[1], pal[2]);
+    }
+
+    function formatMetrics(cat, r) {
+      const m1Num = Number(r.metric_1 || 0);
+      const m2Num = Number(r.metric_2 || 0);
+      if (cat === 'teams') return { m1: `${m1Num} Team`, m2: String(m2Num) };
+      if (cat === 'partners') return { m1: `${m1Num} Partners`, m2: String(m2Num) };
+      if (cat === 'global') return { m1: `${m1Num} Cycles`, m2: `$${m2Num.toFixed(2)}` };
+      if (cat === 'workers' || cat === 'sellers') return { m1: `$${m1Num.toFixed(2)}`, m2: `$${m2Num.toFixed(0)}` };
+      return { m1: `$${m1Num.toFixed(2)}`, m2: String(m2Num) };
+    }
+
+    function getBadgeForRank(pos, cat) {
+      if (pos === 1) return { badge: 'Gold #1', tier: 'gold' };
+      if (pos === 2) return { badge: 'Silver #2', tier: 'silver' };
+      if (pos === 3) return { badge: 'Bronze #3', tier: 'bronze' };
+      if (pos <= 10) return { badge: 'Top 10', tier: 'gold' };
+      if (pos <= 30) return { badge: 'Pro', tier: 'silver' };
+      return { badge: cat === 'global' ? 'Global' : 'Member', tier: 'normal' };
+    }
+
+    function renderPodiumSlot(user, rankNum) {
+      const cfg = {
+        1: { ring: 'border-amber-300 shadow-[0_0_24px_rgba(251,191,36,0.75)]', size: 'w-20 h-20', crown: 'text-amber-300 text-2xl crown-float', badgeBg: 'bg-amber-400 text-black', ped: 'pedestal-gold h-[90px]' },
+        2: { ring: 'border-slate-200 shadow-[0_0_18px_rgba(203,213,225,0.55)]', size: 'w-16 h-16', crown: 'text-slate-200 text-lg', badgeBg: 'bg-slate-200 text-slate-900', ped: 'pedestal-silver h-[72px]' },
+        3: { ring: 'border-orange-300 shadow-[0_0_18px_rgba(251,146,60,0.55)]', size: 'w-16 h-16', crown: 'text-amber-400 text-lg', badgeBg: 'bg-orange-400 text-black', ped: 'pedestal-bronze h-[66px]' }
+      }[rankNum];
+
+      if (!user) {
+        return `
+          <div class="flex flex-col items-center opacity-70">
+            <div class="relative flex flex-col items-center mb-1.5">
+              <i class="fa-solid fa-crown ${cfg.crown} -mb-1 z-20 opacity-40"></i>
+              <div class="relative ${cfg.size} rounded-full border-2 border-dashed border-purple-400/50 bg-[#0b0518] flex items-center justify-center">
+                <i class="fa-solid fa-user-plus text-purple-300/60 text-lg"></i>
+                <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full ${cfg.badgeBg} border-2 border-[#0b0518] font-black text-[11px] flex items-center justify-center">${rankNum}</span>
+              </div>
+            </div>
+            <div class="${cfg.ped} w-full rounded-t-2xl px-1.5 pt-2.5 pb-2 text-center flex flex-col justify-center">
+              <p class="text-[11px] font-bold text-white/80">Open Spot</p>
+              <p class="text-[10px] font-semibold text-amber-200/70 mt-0.5">Claim #${rankNum}</p>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="flex flex-col items-center">
+          <div class="relative flex flex-col items-center mb-1.5">
+            <i class="fa-solid fa-crown ${cfg.crown} -mb-1 z-20 drop-shadow"></i>
+            <div class="relative ${cfg.size} rounded-full p-[2.5px] border-2 ${cfg.ring} bg-[#0b0518]">
+              <div class="w-full h-full rounded-full overflow-hidden">${getUserAvatarHtml(user, rankNum - 1)}</div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full ${cfg.badgeBg} border-2 border-[#0b0518] font-black text-[11px] flex items-center justify-center shadow">${rankNum}</span>
+            </div>
+          </div>
+          <div class="${cfg.ped} w-full rounded-t-2xl px-1.5 pt-2.5 pb-2 text-center flex flex-col justify-center">
+            <p class="text-[11px] font-bold text-white truncate">${user.name}</p>
+            <p class="text-[11.5px] font-black text-amber-200 mt-0.5 truncate">${user.m1}</p>
+          </div>
+        </div>`;
+    }
+
+    function renderRankPage() {
+      const meta = CAT_META[activeCatKey];
+      const list = cachedLists[activeCatKey] || [];
+
+      document.getElementById('podiumCatTitle').innerText = meta.title;
+      document.getElementById('podiumCatSub').innerText = meta.subtitle;
+      document.getElementById('podiumHeaderIcon').className = `fa-solid ${meta.icon} text-amber-400 text-xl`;
+      document.getElementById('colMetric1').innerText = meta.col1;
+      document.getElementById('colMetric2').innerText = meta.col2;
+      document.getElementById('fullListTitle').innerText = `TOP 100 • ${meta.title.toUpperCase()}`;
+
+      document.getElementById('podiumStage').innerHTML =
+        renderPodiumSlot(list[1], 2) +
+        renderPodiumSlot(list[0], 1) +
+        renderPodiumSlot(list[2], 3);
+
+      const rowsEl = document.getElementById('rankTableRows');
+      if (list.length === 0) {
+        rowsEl.innerHTML = '<div class="p-6 text-center text-xs text-gray-400">Loading live rankings...</div>';
+      } else {
+        rowsEl.innerHTML = list.map((u, idx) => {
+          const pos = idx + 1;
+          const isMe = currentProfile && u.id === currentProfile.id;
+          let posColor = 'text-purple-200 border-purple-400/35 bg-purple-950/50';
+          if (pos === 1) posColor = 'text-amber-300 border-amber-400/60 bg-amber-500/15';
+          else if (pos === 2) posColor = 'text-slate-200 border-slate-300/60 bg-slate-400/15';
+          else if (pos === 3) posColor = 'text-orange-300 border-orange-400/60 bg-orange-500/15';
+          const pillCls = u.tier === 'gold' ? 'badge-gold-pill' : (u.tier === 'silver' ? 'badge-silver-pill' : (u.tier === 'bronze' ? 'badge-bronze-pill' : 'badge-normal-pill'));
+
+          return `
+            <div class="grid grid-cols-12 items-center px-2 py-2 text-[11px] ${isMe ? 'my-highlight-row' : ''}">
+              <div class="col-span-1 flex justify-center"><span class="w-6 h-6 rounded-full border ${posColor} font-black text-[10px] flex items-center justify-center">${pos}</span></div>
+              <div class="col-span-4 flex items-center gap-1.5 pl-1 min-w-0">
+                <div class="w-7 h-7 rounded-full overflow-hidden border border-purple-400/60 flex-shrink-0">${getUserAvatarHtml(u, idx)}</div>
+                <div class="min-w-0">
+                  <p class="font-bold text-white truncate leading-tight text-[11px]">${u.name}${isMe ? ' (You)' : ''}</p>
+                  <p class="text-[9px] text-purple-300">ID: ${u.id}</p>
+                </div>
+              </div>
+              <div class="col-span-3 text-center font-extrabold text-amber-200 text-[11px] truncate">${u.m1}</div>
+              <div class="col-span-2 text-center font-bold text-purple-200 text-[11px] truncate">${u.m2}</div>
+              <div class="col-span-2 flex justify-end"><span class="${pillCls} px-1.5 py-0.5 rounded-full text-[8.5px] font-bold truncate flex items-center gap-1"><i class="fa-solid fa-crown text-[7.5px]"></i><span>${u.badge.split(' ')[0]}</span></span></div>
+            </div>`;
+        }).join('');
+      }
+
+      if (currentProfile) {
+        const rNum = myRanks[activeCatKey] || '--';
+        document.getElementById('myRankPosText').innerText = `#${rNum}`;
+        document.getElementById('myRankIncomeText').innerText = `$${Number(currentProfile.total_income || 0).toFixed(2)}`;
+        document.getElementById('myRankTeamText').innerText = `${currentProfile.team_count || 0} Members`;
+      }
+
+      renderFull100List();
+    }
+
+    function renderFull100List() {
+      const meta = CAT_META[activeCatKey];
+      const list = cachedLists[activeCatKey] || [];
+      const q = (document.getElementById('rankSearchInput')?.value || '').toLowerCase().trim();
+      const filtered = list.map((u, idx) => ({ ...u, pos: idx + 1 })).filter(u => u.name.toLowerCase().includes(q) || String(u.id) === q);
+
+      const box = document.getElementById('fullLeaderboardContainer');
+      if (filtered.length === 0) {
+        box.innerHTML = '<div class="glass-box rounded-2xl p-6 text-center text-gray-400 text-xs">No member found in Top 100.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map((u, idx) => `
+        <div class="glass-box rounded-2xl p-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-full bg-purple-600/30 border border-purple-400/50 text-xs font-black flex items-center justify-center flex-shrink-0">#${u.pos}</span>
+            <div class="w-9 h-9 rounded-full overflow-hidden border border-amber-400/60 flex-shrink-0">${getUserAvatarHtml(u, idx)}</div>
+            <div class="min-w-0">
+              <p class="text-[13px] font-bold text-white leading-tight truncate">${u.name}</p>
+              <p class="text-[10px] text-purple-300">ID: ${u.id} • ${meta.col2}: ${u.m2}</p>
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0 pl-2">
+            <p class="text-[13px] font-extrabold text-amber-300">${u.m1}</p>
+            <span class="text-[9.5px] font-bold text-purple-200">${u.badge}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderMyStandingsPage() {
+      if (!currentProfile) return;
+      const p = currentProfile;
+      document.getElementById('myStandingHeader').innerText = `${p.full_name} • ID: ${p.id}`;
+      document.getElementById('myStandingsList').innerHTML = `
+        <div class="glass-box rounded-xl p-3 flex justify-between items-center"><span><i class="fa-solid fa-chart-line text-amber-400 mr-2"></i>Top Earners</span><strong class="text-amber-300">#${myRanks.earners || '--'} ($${Number(p.total_income || 0).toFixed(2)})</strong></div>
+        <div class="glass-box rounded-xl p-3 flex justify-between items-center"><span><i class="fa-solid fa-users text-purple-300 mr-2"></i>Top Teams</span><strong class="text-white">#${myRanks.teams || '--'} (${p.team_count || 0} Team)</strong></div>
+        <div class="glass-box rounded-xl p-3 flex justify-between items-center"><span><i class="fa-solid fa-handshake text-sky-300 mr-2"></i>Top Partners</span><strong class="text-sky-300">#${myRanks.partners || '--'} (${p.partners_count || 0} Partners)</strong></div>
+        <div class="glass-box rounded-xl p-3 flex justify-between items-center"><span><i class="fa-solid fa-briefcase text-indigo-300 mr-2"></i>Top Workers</span><strong class="text-indigo-300">#${myRanks.workers || '--'} ($${Number(p.task_income || 0).toFixed(2)})</strong></div>
+        <div class="glass-box rounded-xl p-3 flex justify-between items-center"><span><i class="fa-solid fa-cart-shopping text-emerald-300 mr-2"></i>Top Sellers</span><strong class="text-emerald-300">#${myRanks.sellers || '--'} ($${Number(p.sell_income || 0).toFixed(2)})</strong></div>
+        <div class="glass-box rounded-xl p-3 flex justify-between items-center"><span><i class="fa-solid fa-globe text-cyan-300 mr-2"></i>Top Global</span><strong class="text-cyan-300">#${myRanks.global || '--'} (${p.cycles_count || 0} Recycles)</strong></div>
+      `;
+    }
+
+    async function fetchCategory(catKey) {
+      if (!sb) return;
+      const { data } = await sb.rpc('get_leaderboard', { p_category: catKey });
+      if (data) {
+        cachedLists[catKey] = data.map((r, i) => {
+          const fmt = formatMetrics(catKey, r);
+          const bg = getBadgeForRank(Number(r.rank_pos || i + 1), catKey);
+          return { id: r.user_id, name: r.full_name, avatar_url: r.avatar_url, m1: fmt.m1, m2: fmt.m2, badge: bg.badge, tier: bg.tier };
+        });
+        localStorage.setItem(RANK_CACHE_KEY, JSON.stringify({ lists: cachedLists, ranks: myRanks }));
+        if (activeCatKey === catKey) renderRankPage();
+      }
+    }
+
+    async function switchRankCategory(key, btn) {
+      activeCatKey = key;
+      document.querySelectorAll('.rank-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderRankPage();
+      fetchCategory(key);
+    }
+
+    function openPage(id) { const el = document.getElementById(id); el.scrollTop = 0; el.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closePage(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; }
+
+    async function initRankSystem() {
+      if (!isAndroidApp) { window.location.href = 'index.html'; return; }
+
+      try {
+        const cachedP = JSON.parse(localStorage.getItem(CACHE_KEY));
+        const cachedR = JSON.parse(localStorage.getItem(RANK_CACHE_KEY));
+        if (cachedP && cachedP.id) {
+          currentProfile = cachedP;
+          document.getElementById('topMiniAvatar').innerHTML = cachedP.avatar_url
+            ? `<img src="${cachedP.avatar_url}" class="w-full h-full object-cover" />`
+            : makePortraitSVG('#111827', '#fbbf24', '#b45309');
+        }
+        if (cachedR) {
+          cachedLists = cachedR.lists || {};
+          myRanks = cachedR.ranks || {};
+        }
+        renderRankPage();
+        renderMyStandingsPage();
+      } catch (e) {}
+
+      if (!sb) return;
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { window.location.href = 'login.html'; return; }
+
+      const { data: profile } = await sb.from('profiles').select('*').eq('auth_id', session.user.id).single();
+      if (profile) {
+        currentProfile = profile;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(profile));
+        document.getElementById('topMiniAvatar').innerHTML = profile.avatar_url
+          ? `<img src="${profile.avatar_url}" class="w-full h-full object-cover" />`
+          : makePortraitSVG('#111827', '#fbbf24', '#b45309');
+      }
+
+      const { data: rData } = await sb.rpc('get_my_all_ranks');
+      if (rData) myRanks = rData;
+
+      await fetchCategory(activeCatKey);
+      renderMyStandingsPage();
+    }
+
+    initRankSystem();
+  </script>
+
+</body>
+</html>
