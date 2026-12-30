@@ -5,21 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>CONNECT - VIP Dashboard</title>
 
-  <link rel="prefetch" href="rank.html" />
-  <link rel="prefetch" href="works.html" />
-  <link rel="prefetch" href="team.html" />
-  <link rel="prefetch" href="wallet.html" />
-  <link rel="prefetch" href="account.html" />
-  <link rel="prefetch" href="sell.html" />
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Outfit:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     * {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -66,19 +59,14 @@
 
     .header-icon-btn {
       background: radial-gradient(circle at 30% 30%, rgba(88, 28, 185, 0.45) 0%, rgba(15, 8, 34, 0.9) 100%);
-      border: 1.5px solid rgba(139, 92, 246, 0.65); box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+      border: 1.5px solid rgba(139, 92, 246, 0.65); box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
     }
 
-    /* Eye-Catching Glowing RANK Button */
-    @keyframes rankGlow {
-      0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.55), 0 0 22px rgba(168, 85, 247, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.85); }
-      50% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.9), 0 0 32px rgba(168, 85, 247, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.95); }
-    }
     .rank-hero-btn {
       background: linear-gradient(135deg, #fff5a8 0%, #ffc414 48%, #e69500 100%);
       border: 1.5px solid #fff8cc;
       color: #1c0f00;
-      animation: rankGlow 2.4s ease-in-out infinite;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.9);
       transition: transform 0.15s ease;
     }
     .rank-hero-btn:active { transform: scale(0.94); }
@@ -93,21 +81,22 @@
         linear-gradient(135deg, #a855f7 0%, #ffe066 28%, #6d28d9 65%, #f59e0b 100%);
       background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
       background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
-      box-shadow: 0 10px 30px rgba(88, 28, 135, 0.35);
+      box-shadow: 0 8px 20px rgba(88, 28, 135, 0.3);
+      contain: layout style;
     }
 
-    .vip-pill { background: linear-gradient(180deg, #fff085 0%, #ffc414 55%, #d98200 100%); color: #291500; border: 1.2px solid #fff7c2; box-shadow: 0 3px 12px rgba(255, 196, 20, 0.65); }
-    .verify-now-btn { background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%); color: #1a0f00; border: 1px solid #fff6b3; box-shadow: 0 0 12px rgba(250, 204, 21, 0.55), inset 0 1px 1px #ffffff; }
-    .gold-verified-tick { background: linear-gradient(180deg, #fff3a1 0%, #ffc414 55%, #c97800 100%); color: #1c1000; box-shadow: 0 0 10px rgba(251, 191, 36, 0.85); border: 1px solid #fff7c2; }
-    .gold-verified-label { background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.12)); border: 1px solid rgba(251, 191, 36, 0.7); color: #fde047; text-shadow: 0 0 6px rgba(251, 191, 36, 0.5); }
+    .vip-pill { background: linear-gradient(180deg, #fff085 0%, #ffc414 55%, #d98200 100%); color: #291500; border: 1.2px solid #fff7c2; box-shadow: 0 2px 8px rgba(255, 196, 20, 0.5); }
+    .verify-now-btn { background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%); color: #1a0f00; border: 1px solid #fff6b3; box-shadow: 0 0 8px rgba(250, 204, 21, 0.45); }
+    .gold-verified-tick { background: linear-gradient(180deg, #fff3a1 0%, #ffc414 55%, #c97800 100%); color: #1c1000; border: 1px solid #fff7c2; }
+    .gold-verified-label { background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.12)); border: 1px solid rgba(251, 191, 36, 0.7); color: #fde047; }
 
     #vipProfileCard .verified-only { display: none; }
     #vipProfileCard .unverified-only { display: inline-flex; }
     #vipProfileCard.is-verified .verified-only { display: inline-flex; }
     #vipProfileCard.is-verified .unverified-only { display: none; }
 
-    .ref-input-box { background: rgba(24, 14, 48, 0.85); border: 1px solid rgba(168, 85, 247, 0.4); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5); user-select: text; -webkit-user-select: text; }
-    .copy-btn-purple { background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); border: 1px solid rgba(216, 180, 254, 0.65); box-shadow: 0 0 14px rgba(168, 85, 247, 0.6); }
+    .ref-input-box { background: rgba(24, 14, 48, 0.85); border: 1px solid rgba(168, 85, 247, 0.4); user-select: text; -webkit-user-select: text; }
+    .copy-btn-purple { background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); border: 1px solid rgba(216, 180, 254, 0.65); }
 
     .income-gold-card {
       border: 1.5px solid transparent;
@@ -118,7 +107,7 @@
         linear-gradient(125deg, #ffe066 0%, #f59e0b 55%, #ffcf33 100%);
       background-origin: padding-box, padding-box, padding-box, border-box;
       background-clip: padding-box, padding-box, padding-box, border-box;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.22);
+      contain: layout style;
     }
 
     .today-earning-card {
@@ -129,16 +118,16 @@
         linear-gradient(145deg, #fbbf24 0%, #d97706 50%, #fde047 100%);
       background-origin: padding-box, padding-box, border-box;
       background-clip: padding-box, padding-box, border-box;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
+      contain: layout style;
     }
 
-    .partners-card { background: radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.26) 0%, transparent 55%), linear-gradient(135deg, #1a0a38 0%, #070412 100%); border: 1.4px solid #9333ea; box-shadow: 0 0 16px rgba(147, 51, 234, 0.28); }
-    .total-team-card { background: radial-gradient(circle at 85% 65%, rgba(34, 197, 94, 0.28) 0%, transparent 60%), linear-gradient(135deg, #052e16 0%, #03150b 100%); border: 1.4px solid #22c55e; box-shadow: 0 0 16px rgba(34, 197, 94, 0.28); }
+    .partners-card { background: radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.26) 0%, transparent 55%), linear-gradient(135deg, #1a0a38 0%, #070412 100%); border: 1.4px solid #9333ea; contain: layout style; }
+    .total-team-card { background: radial-gradient(circle at 85% 65%, rgba(34, 197, 94, 0.28) 0%, transparent 60%), linear-gradient(135deg, #052e16 0%, #03150b 100%); border: 1.4px solid #22c55e; contain: layout style; }
 
-    .card-team { background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 60%), linear-gradient(180deg, #071940 0%, #03091a 100%); border: 1.4px solid #2563eb; box-shadow: 0 0 14px rgba(37, 99, 235, 0.25), inset 0 0 12px rgba(56, 189, 248, 0.12); }
-    .card-pool { background: radial-gradient(circle at 50% 15%, rgba(192, 132, 252, 0.24) 0%, transparent 60%), linear-gradient(180deg, #230945 0%, #0b031a 100%); border: 1.4px solid #9333ea; box-shadow: 0 0 14px rgba(147, 51, 234, 0.25), inset 0 0 12px rgba(192, 132, 252, 0.12); }
-    .card-sell { background: radial-gradient(circle at 50% 15%, rgba(74, 222, 128, 0.24) 0%, transparent 60%), linear-gradient(180deg, #042e16 0%, #021208 100%); border: 1.4px solid #16a34a; box-shadow: 0 0 14px rgba(22, 163, 74, 0.25), inset 0 0 12px rgba(74, 222, 128, 0.12); }
-    .card-task { background: radial-gradient(circle at 50% 15%, rgba(251, 146, 60, 0.26) 0%, transparent 60%), linear-gradient(180deg, #3b1702 0%, #140701 100%); border: 1.4px solid #ea580c; box-shadow: 0 0 14px rgba(234, 88, 12, 0.25), inset 0 0 12px rgba(251, 146, 60, 0.12); }
+    .card-team { background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 60%), linear-gradient(180deg, #071940 0%, #03091a 100%); border: 1.4px solid #2563eb; contain: layout style; }
+    .card-pool { background: radial-gradient(circle at 50% 15%, rgba(192, 132, 252, 0.24) 0%, transparent 60%), linear-gradient(180deg, #230945 0%, #0b031a 100%); border: 1.4px solid #9333ea; contain: layout style; }
+    .card-sell { background: radial-gradient(circle at 50% 15%, rgba(74, 222, 128, 0.24) 0%, transparent 60%), linear-gradient(180deg, #042e16 0%, #021208 100%); border: 1.4px solid #16a34a; contain: layout style; }
+    .card-task { background: radial-gradient(circle at 50% 15%, rgba(251, 146, 60, 0.26) 0%, transparent 60%), linear-gradient(180deg, #3b1702 0%, #140701 100%); border: 1.4px solid #ea580c; contain: layout style; }
 
     .works-banner {
       border: 1.5px solid transparent;
@@ -149,10 +138,10 @@
         linear-gradient(95deg, #c084fc 0%, #7e22ce 45%, #facc15 100%);
       background-origin: padding-box, padding-box, padding-box, border-box;
       background-clip: padding-box, padding-box, padding-box, border-box;
-      box-shadow: 0 6px 20px rgba(88, 28, 135, 0.25);
+      contain: layout style;
     }
 
-    .go-now-btn { background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%); color: #140c00; box-shadow: 0 0 16px rgba(250, 204, 21, 0.55), inset 0 1px 1px #ffffff; border: 1px solid #fff6b3; }
+    .go-now-btn { background: linear-gradient(180deg, #fff078 0%, #ffc414 55%, #e69500 100%); color: #140c00; border: 1px solid #fff6b3; }
 
     .grow-banner {
       border: 1.5px solid transparent;
@@ -163,15 +152,15 @@
         linear-gradient(95deg, #c084fc 0%, #9333ea 42%, #fbbf24 100%);
       background-origin: padding-box, padding-box, padding-box, border-box;
       background-clip: padding-box, padding-box, padding-box, border-box;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      contain: layout style;
     }
 
-    .notice-bar { background: linear-gradient(90deg, rgba(88, 28, 135, 0.35) 0%, rgba(20, 10, 40, 0.9) 55%, rgba(146, 64, 14, 0.28) 100%); border: 1px solid rgba(168, 85, 247, 0.45); box-shadow: 0 4px 14px rgba(88, 28, 135, 0.2); }
+    .notice-bar { background: linear-gradient(90deg, rgba(88, 28, 135, 0.35) 0%, rgba(20, 10, 40, 0.9) 55%, rgba(146, 64, 14, 0.28) 100%); border: 1px solid rgba(168, 85, 247, 0.45); }
     .support-mini-card { background: linear-gradient(145deg, rgba(24, 12, 48, 0.85) 0%, rgba(10, 6, 20, 0.95) 100%); border: 1px solid rgba(139, 92, 246, 0.4); }
     .channel-mini-card { background: linear-gradient(145deg, rgba(38, 24, 6, 0.85) 0%, rgba(15, 10, 4, 0.95) 100%); border: 1px solid rgba(251, 191, 36, 0.4); }
 
-    .bottom-nav { background: linear-gradient(180deg, #140c26 0%, #07040d 100%); border-top: 1.5px solid rgba(168, 85, 247, 0.4); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.9); border-radius: 22px 22px 0 0; }
-    .nav-active-pill { background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%); border: 1.2px solid rgba(233, 213, 255, 0.65); box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.5); }
+    .bottom-nav { background: linear-gradient(180deg, #140c26 0%, #07040d 100%); border-top: 1.5px solid rgba(168, 85, 247, 0.4); box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.85); border-radius: 22px 22px 0 0; }
+    .nav-active-pill { background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%); border: 1.2px solid rgba(233, 213, 255, 0.65); }
 
     .center-screen {
       width: 100%; max-width: 430px; min-height: 100vh;
@@ -185,11 +174,11 @@
       position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
       background: linear-gradient(90deg, #9333ea, #f59e0b); color: #fff; font-weight: 700;
       padding: 9px 18px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none;
-      transition: opacity 0.22s; z-index: 150; white-space: nowrap; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.2s; z-index: 150; white-space: nowrap;
     }
     .toast-pill.show { opacity: 1; }
 
-    /* ==================== ক্লিন ব্যানার নোটিশ পপআপ (ব্যাকগ্রাউন্ডবিহীন + No Zoom) ==================== */
+    /* ==================== ক্লিন ব্যানার নোটিশ পপআপ (লাইটওয়েট + No Zoom) ==================== */
     .cn-pop-overlay, .cn-pop-overlay * {
       box-sizing: border-box;
       font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -207,7 +196,7 @@
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
     }
     .cn-pop-overlay.cn-show {
       opacity: 1;
@@ -224,12 +213,12 @@
       border-radius: 22px;
       background: #120826;
       border: 1.5px solid rgba(251, 191, 36, 0.65);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.92);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.85);
       padding: 12px 12px 14px;
       position: relative;
       color: #ffffff;
-      transform: translateY(12px);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+      transform: translateY(10px);
+      transition: transform 0.2s ease-out, opacity 0.14s ease;
     }
     .cn-pop-overlay.cn-show .cn-pop-card {
       transform: translateY(0);
@@ -384,7 +373,7 @@
   <!-- BROWSER DOWNLOAD GATE -->
   <div id="downloadGate" class="center-screen" style="display:none;">
     <div class="vip-card w-full rounded-[24px] p-6 text-center">
-      <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-purple-600 to-amber-500 shadow-[0_0_24px_rgba(251,191,36,0.45)]">
+      <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-purple-600 to-amber-500">
         <i class="fa-solid fa-download text-2xl text-white"></i>
       </div>
       <div id="gateUserId" class="inline-block mb-3 px-3.5 py-1 rounded-full text-xs font-extrabold vip-pill">
@@ -428,10 +417,10 @@
       </svg>
     </div>
 
-    <!-- Top App Bar (Bell + Eye-Catching RANK Button Linked to rank.html) -->
+    <!-- Top App Bar -->
     <header class="relative z-10 flex items-center justify-between mb-3.5 px-1">
       <div class="flex items-center gap-2.5">
-        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_14px_rgba(251,191,36,0.75)]">
+        <svg viewBox="0 0 100 100" class="w-11 h-11">
           <defs>
             <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#fff5a8" />
@@ -443,19 +432,19 @@
           <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
         </svg>
 
-        <h1 class="text-[28px] font-black italic tracking-wide connect-brand drop-shadow-[0_2px_10px_rgba(255,200,40,0.3)] leading-none">CONNECT</h1>
+        <h1 class="text-[28px] font-black italic tracking-wide connect-brand leading-none">CONNECT</h1>
       </div>
 
       <div class="flex items-center gap-2">
         <a href="rank.html" class="rank-hero-btn relative h-9 px-3 rounded-full flex items-center gap-1.5 cursor-pointer">
           <i class="fa-solid fa-trophy text-[13px] text-amber-950"></i>
           <span class="text-[11.5px] font-black tracking-wider">RANK</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
         </a>
 
         <button type="button" onclick="openNoticeModal()" class="header-icon-btn relative w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer">
           <i class="fa-solid fa-bell text-[17px]"></i>
-          <span id="bellBadge" class="absolute -top-1 -right-0.5 bg-red-600 text-white text-[10px] font-bold w-[17px] h-[17px] rounded-full flex items-center justify-center border border-red-300/60 shadow-[0_0_8px_rgba(239,68,68,0.85)]">1</span>
+          <span id="bellBadge" class="absolute -top-1 -right-0.5 bg-red-600 text-white text-[10px] font-bold w-[17px] h-[17px] rounded-full flex items-center justify-center border border-red-300/60">1</span>
         </button>
       </div>
     </header>
@@ -486,7 +475,7 @@
 
       <div class="relative z-10 flex items-start gap-2.5">
         <div class="relative flex-shrink-0 w-[90px] pt-2 pb-2 flex flex-col items-center">
-          <svg viewBox="0 0 64 38" class="w-10 h-6 absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_2px_8px_rgba(255,204,25,0.85)]">
+          <svg viewBox="0 0 64 38" class="w-10 h-6 absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
             <defs>
               <linearGradient id="vipCrown" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#fff6b3" />
@@ -518,9 +507,9 @@
               <ellipse cx="94" cy="27" rx="4.5" ry="2" transform="rotate(-35 94 27)" fill="#ffd23f" />
             </svg>
 
-            <div class="w-[74px] h-[74px] rounded-full p-[3px] bg-gradient-to-b from-yellow-200 via-amber-400 to-amber-700 shadow-[0_0_20px_rgba(255,196,20,0.55)]">
+            <div class="w-[74px] h-[74px] rounded-full p-[3px] bg-gradient-to-b from-yellow-200 via-amber-400 to-amber-700">
               <div id="dashAvatarInner" class="w-full h-full rounded-full bg-[#090412] flex items-center justify-center relative overflow-hidden">
-                <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_10px_rgba(251,191,36,0.75)]">
+                <svg viewBox="0 0 100 100" class="w-10 h-10">
                   <path d="M78 24 A34 34 0 1 0 78 76 L64 62 A17 17 0 1 1 64 38 Z" fill="url(#wingGold)" />
                   <path d="M40 44 C46 37, 58 36, 65 42 L58 49 C54 46, 48 47, 45 51 C42 56, 44 62, 50 64 C55 66, 60 63, 62 59 L69 62 C65 70, 55 73, 46 70 C36 66, 33 53, 40 44 Z" fill="#ffe77a" />
                 </svg>
@@ -561,7 +550,7 @@
             </div>
 
             <div class="flex flex-col items-end flex-shrink-0 text-right">
-              <p class="script-font text-[13.5px] leading-tight gold-text -rotate-6 drop-shadow-[0_2px_6px_rgba(255,190,25,0.45)]">
+              <p class="script-font text-[13.5px] leading-tight gold-text -rotate-6">
                 Dream Big...<br>Earn More...
               </p>
               <svg viewBox="0 0 90 12" class="w-16 h-2 -mt-0.5 -rotate-6 mb-1.5">
@@ -602,7 +591,7 @@
         </svg>
 
         <div class="flex items-center gap-2 z-10">
-          <svg viewBox="0 0 54 54" class="w-10 h-10 flex-shrink-0 drop-shadow-[0_3px_8px_rgba(255,190,20,0.6)]">
+          <svg viewBox="0 0 54 54" class="w-10 h-10 flex-shrink-0">
             <defs>
               <linearGradient id="walletBody" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#ffe77a" />
@@ -626,7 +615,7 @@
           </div>
         </div>
 
-        <svg viewBox="0 0 65 55" class="w-14 h-12 flex-shrink-0 -mr-1 -mb-2 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]">
+        <svg viewBox="0 0 65 55" class="w-14 h-12 flex-shrink-0 -mr-1 -mb-2">
           <defs>
             <linearGradient id="barGold" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#fde047" />
@@ -665,7 +654,7 @@
         </svg>
 
         <div class="flex items-center gap-2.5 z-10">
-          <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300 text-lg shadow-[0_0_12px_rgba(168,85,247,0.4)]">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300 text-lg">
             <i class="fa-solid fa-handshake"></i>
           </div>
           <div>
@@ -689,7 +678,7 @@
         </svg>
 
         <div class="flex items-center gap-2.5 z-10">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-lg shadow-[0_0_12px_rgba(34,197,94,0.4)]">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-lg">
             <i class="fa-solid fa-sitemap"></i>
           </div>
           <div>
@@ -707,25 +696,25 @@
     <!-- Row 4: 4 Income Stat Cards ($) -->
     <section class="relative z-10 grid grid-cols-4 gap-2 mb-3">
       <a href="team.html" class="card-team rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
-        <i class="fa-solid fa-users text-sky-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(56,189,248,0.65)]"></i>
+        <i class="fa-solid fa-users text-sky-400 text-xl mb-1.5"></i>
         <p class="text-[10px] font-semibold text-white leading-tight mb-1">Team Income</p>
         <p id="statTeamIncome" class="text-[13px] font-extrabold text-sky-400">$0.00</p>
       </a>
 
       <a href="team.html" class="card-pool rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
-        <i class="fa-solid fa-globe text-purple-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(192,132,252,0.65)]"></i>
+        <i class="fa-solid fa-globe text-purple-400 text-xl mb-1.5"></i>
         <p class="text-[10px] font-semibold text-white leading-tight mb-1">Global Pool<br>Income</p>
         <p id="statPoolIncome" class="text-[13px] font-extrabold text-fuchsia-400">$0.00</p>
       </a>
 
       <a href="sell.html" class="card-sell rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
-        <i class="fa-solid fa-cart-shopping text-green-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(74,222,128,0.65)]"></i>
+        <i class="fa-solid fa-cart-shopping text-green-400 text-xl mb-1.5"></i>
         <p class="text-[10px] font-semibold text-white leading-tight mb-1">Product Sell<br>Income</p>
         <p id="statSellIncome" class="text-[13px] font-extrabold text-green-400">$0.00</p>
       </a>
 
       <a href="works.html" class="card-task rounded-2xl py-2.5 px-1 text-center flex flex-col items-center justify-between">
-        <i class="fa-solid fa-clipboard-list text-amber-400 text-xl mb-1.5 drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]"></i>
+        <i class="fa-solid fa-clipboard-list text-amber-400 text-xl mb-1.5"></i>
         <p class="text-[10px] font-semibold text-white leading-tight mb-1">Task Income</p>
         <p id="statTaskIncome" class="text-[13px] font-extrabold text-amber-400">$0.00</p>
       </a>
@@ -735,7 +724,7 @@
     <section class="relative z-10 works-banner rounded-2xl px-3 py-2.5 mb-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center">
-          <i class="fa-solid fa-briefcase text-3xl text-purple-400 drop-shadow-[0_0_10px_rgba(168,85,247,0.75)]"></i>
+          <i class="fa-solid fa-briefcase text-3xl text-purple-400"></i>
         </div>
         <div class="min-w-0">
           <h2 class="text-[15px] font-bold text-white leading-tight">Works / Job Options</h2>
@@ -767,7 +756,7 @@
         </g>
       </svg>
 
-      <svg viewBox="0 0 90 80" class="w-16 h-14 flex-shrink-0 drop-shadow-[0_0_12px_rgba(255,204,25,0.65)] z-10">
+      <svg viewBox="0 0 90 80" class="w-16 h-14 flex-shrink-0 z-10">
         <path d="M22 62 C10 52, 9 32, 19 18" fill="none" stroke="#d97706" stroke-width="2" />
         <ellipse cx="14" cy="52" rx="3.5" ry="1.8" transform="rotate(-30 14 52)" fill="#fbbf24" opacity="0.7" />
         <ellipse cx="12" cy="40" rx="3.5" ry="1.8" transform="rotate(-15 12 40)" fill="#fbbf24" opacity="0.7" />
@@ -832,7 +821,7 @@
       </div>
     </section>
 
-    <!-- Bottom Navigation Bar (All 5 Pages Linked) -->
+    <!-- Bottom Navigation Bar -->
     <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[72px] px-2 flex items-center justify-around z-50">
       <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="nav-active-pill flex flex-col items-center justify-center w-[76px] h-[58px] rounded-2xl text-white cursor-pointer">
         <i class="fa-solid fa-house text-[19px] mb-0.5"></i>
@@ -874,7 +863,7 @@
     </div>
   </div>
 
-  <!-- Fallback Notice Modal (যখন কোনো অ্যানাউন্সমেন্ট চালু না থাকে) -->
+  <!-- Fallback Notice Modal -->
   <div id="noticeModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
     <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
       <h3 class="text-base font-extrabold text-amber-300 mb-2"><i class="fa-solid fa-bullhorn mr-1"></i> Official Notice</h3>
@@ -885,23 +874,19 @@
     </div>
   </div>
 
-  <!-- ক্লিন ব্যানার নোটিশ পপআপ (Admin Panel Announcement Live) -->
+  <!-- ক্লিন ব্যানার নোটিশ পপআপ -->
   <div id="cnNoticePopup" class="cn-pop-overlay">
     <div class="cn-pop-card">
-
       <div class="cn-pop-banner-box">
         <span id="cnPopCounter" class="cn-pop-counter" style="display:none;">1 / 1</span>
-
         <button type="button" class="cn-pop-close" onclick="nextOrCloseNotice(false)" aria-label="Close">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
-
-        <img id="cnPopBannerImg" src="" alt="Notice Banner" style="display:none;"
+        <img id="cnPopBannerImg" src="" alt="Notice Banner" decoding="async" style="display:none;"
              onerror="this.style.display='none'; document.getElementById('cnPopDefaultBanner').style.display='flex';" />
-
         <div id="cnPopDefaultBanner" class="cn-pop-default-banner">
           <div style="font-size:17px; font-weight:900; letter-spacing:1px; color:#fbbf24;">CONNECT</div>
           <div id="cnPopBannerSub" style="font-size:11px; color:#d1d5db; font-weight:600; margin-top:4px;">Official Announcement</div>
@@ -910,19 +895,15 @@
 
       <div class="cn-pop-content">
         <h3 id="cnPopTitle" class="cn-pop-title"></h3>
-
         <div id="cnPopBody" class="cn-pop-body"></div>
-
         <button id="cnPopCtaBtn" type="button" class="cn-pop-cta" onclick="handleCurrentNoticeBtn()">
           <span id="cnPopBtnText"></span>
         </button>
-
         <div class="cn-pop-footer">
           <button type="button" class="cn-pop-sec-btn cn-pop-btn-muted" onclick="nextOrCloseNotice(true)">Don't show again</button>
           <button type="button" id="cnPopLaterBtn" class="cn-pop-sec-btn cn-pop-btn-later" onclick="nextOrCloseNotice(false)">Not Now</button>
         </div>
       </div>
-
     </div>
   </div>
 
@@ -930,9 +911,9 @@
 
   <script>
     document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
-    document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
-    document.addEventListener('gestureend', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+    document.addEventListener('gestureend', e => e.preventDefault(), { passive: false });
     document.addEventListener('touchmove', function (e) {
       if (e.touches && e.touches.length > 1) e.preventDefault();
     }, { passive: false });
@@ -948,23 +929,26 @@
     let cnNoticeBooted = false;
 
     function escapeNoticeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     async function loadLiveNoticesFromSupabase() {
       if (typeof sb === 'undefined' || !sb) return [];
       try {
-        const { data, error } = await sb
+        let res = await sb
           .from('app_banners')
           .select('id, image_url, title, message, btn_text, btn_link, is_active')
           .eq('is_active', true)
-          .order('id', { ascending: false });
+          .order('id', { ascending: false })
+          .limit(5);
 
-        if (error || !Array.isArray(data)) return [];
-        return data.map(b => ({
+        if (res.error) {
+          res = await sb.rpc('get_active_banners');
+        }
+
+        const data = res.data;
+        if (!Array.isArray(data)) return [];
+        return data.slice(0, 5).map(b => ({
           id: 'bnr_' + b.id,
           bannerUrl: b.image_url || '',
           bannerSubtitle: 'Official Announcement',
@@ -988,9 +972,7 @@
         let formatted = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
         const match = formatted.match(bulletRegex);
         if (match && !formatted.startsWith('**')) {
-          const icon = match[1];
-          const rest = formatted.slice(match[0].length);
-          return `<div class="cn-pop-bullet"><span>${icon}</span><span>${rest}</span></div>`;
+          return `<div class="cn-pop-bullet"><span>${match[1]}</span><span>${formatted.slice(match[0].length)}</span></div>`;
         }
         return `<p class="cn-pop-p">${formatted}</p>`;
       }).join('');
@@ -1066,7 +1048,7 @@
 
       currentNoticeIdx = 0;
       renderCurrentNotice();
-      setTimeout(() => pop.classList.add('cn-show'), 140);
+      setTimeout(() => pop.classList.add('cn-show'), forceShowAll ? 60 : 320);
       return true;
     }
 
@@ -1083,10 +1065,9 @@
         setTimeout(() => {
           renderCurrentNotice();
           card.style.opacity = '1';
-        }, 140);
+        }, 120);
       } else {
-        const pop = document.getElementById('cnNoticePopup');
-        pop.classList.remove('cn-show');
+        document.getElementById('cnNoticePopup').classList.remove('cn-show');
       }
     }
 
@@ -1160,7 +1141,7 @@
 
       if (!cnNoticeBooted) {
         cnNoticeBooted = true;
-        startCnNotices(false);
+        setTimeout(() => startCnNotices(false), 350);
       }
     }
 
@@ -1172,7 +1153,7 @@
       setAccountVerified(Boolean(p.is_verified));
 
       if (p.avatar_url) {
-        document.getElementById('dashAvatarInner').innerHTML = `<img src="${p.avatar_url}" class="w-full h-full object-cover" />`;
+        document.getElementById('dashAvatarInner').innerHTML = `<img src="${p.avatar_url}" decoding="async" class="w-full h-full object-cover" />`;
       }
 
       const refUrl = `https://connect-earn.pages.dev/login?ref=${p.id}`;
