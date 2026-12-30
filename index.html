@@ -188,6 +188,187 @@
       transition: opacity 0.22s; z-index: 150; white-space: nowrap; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
     }
     .toast-pill.show { opacity: 1; }
+
+    /* ==================== ক্লিন ব্যানার নোটিশ পপআপ (ব্যাকগ্রাউন্ডবিহীন + No Zoom) ==================== */
+    .cn-pop-overlay, .cn-pop-overlay * {
+      box-sizing: border-box;
+      font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .cn-pop-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      touch-action: none;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .cn-pop-overlay.cn-show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .cn-pop-card {
+      width: 92%;
+      max-width: 336px;
+      max-height: 86vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      touch-action: pan-y;
+      border-radius: 22px;
+      background: #120826;
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.92);
+      padding: 12px 12px 14px;
+      position: relative;
+      color: #ffffff;
+      transform: translateY(12px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+    }
+    .cn-pop-overlay.cn-show .cn-pop-card {
+      transform: translateY(0);
+    }
+    .cn-pop-banner-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      background: #0a0416;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .cn-pop-banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cn-pop-default-banner {
+      width: 100%;
+      height: 100%;
+      background: #0a0416;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+    }
+    .cn-pop-counter {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(10, 4, 22, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fde047;
+      font-size: 10px;
+      font-weight: 800;
+      z-index: 6;
+    }
+    .cn-pop-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(10, 4, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      z-index: 6;
+    }
+    .cn-pop-content {
+      padding: 14px 6px 2px;
+      text-align: center;
+    }
+    .cn-pop-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+    .cn-pop-body {
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #d1d5db;
+      max-height: 185px;
+      overflow-y: auto;
+      margin: 0 0 16px;
+      padding: 0 2px;
+    }
+    .cn-pop-p {
+      margin: 0 0 8px;
+      text-align: center;
+    }
+    .cn-pop-p:last-child {
+      margin-bottom: 0;
+    }
+    .cn-pop-body strong {
+      color: #ffd43b;
+      font-weight: 700;
+    }
+    .cn-pop-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cn-pop-bullet:last-child {
+      margin-bottom: 0;
+    }
+    .cn-pop-cta {
+      width: 100%;
+      padding: 12.5px 16px;
+      border-radius: 14px;
+      border: 1px solid #fff5b8;
+      background: linear-gradient(180deg, #ffea75 0%, #ffc114 55%, #e08e00 100%);
+      color: #160e00;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .cn-pop-cta:active {
+      transform: scale(0.98);
+    }
+    .cn-pop-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .cn-pop-sec-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .cn-pop-btn-muted { color: #9ca3af; }
+    .cn-pop-btn-later { color: #e9d5ff; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -274,7 +455,7 @@
 
         <button type="button" onclick="openNoticeModal()" class="header-icon-btn relative w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer">
           <i class="fa-solid fa-bell text-[17px]"></i>
-          <span class="absolute -top-1 -right-0.5 bg-red-600 text-white text-[10px] font-bold w-[17px] h-[17px] rounded-full flex items-center justify-center border border-red-300/60 shadow-[0_0_8px_rgba(239,68,68,0.85)]">1</span>
+          <span id="bellBadge" class="absolute -top-1 -right-0.5 bg-red-600 text-white text-[10px] font-bold w-[17px] h-[17px] rounded-full flex items-center justify-center border border-red-300/60 shadow-[0_0_8px_rgba(239,68,68,0.85)]">1</span>
         </button>
       </div>
     </header>
@@ -616,7 +797,7 @@
           <i class="fa-solid fa-bullhorn"></i>
         </span>
         <div class="min-w-0 flex-1">
-          <p class="text-[11px] text-gray-100 font-medium truncate">
+          <p id="noticeBarText" class="text-[11px] text-gray-100 font-medium truncate">
             <span class="text-amber-300 font-bold">Notice:</span> Build your free team now! Microjobs &amp; Resell Shop live.
           </p>
         </div>
@@ -693,7 +874,7 @@
     </div>
   </div>
 
-  <!-- Notice Modal -->
+  <!-- Fallback Notice Modal (যখন কোনো অ্যানাউন্সমেন্ট চালু না থাকে) -->
   <div id="noticeModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-5 z-[110]" onclick="closeModals()">
     <div class="vip-card w-full max-w-[350px] rounded-2xl p-5 text-center" onclick="event.stopPropagation()">
       <h3 class="text-base font-extrabold text-amber-300 mb-2"><i class="fa-solid fa-bullhorn mr-1"></i> Official Notice</h3>
@@ -704,18 +885,223 @@
     </div>
   </div>
 
+  <!-- ক্লিন ব্যানার নোটিশ পপআপ (Admin Panel Announcement Live) -->
+  <div id="cnNoticePopup" class="cn-pop-overlay">
+    <div class="cn-pop-card">
+
+      <div class="cn-pop-banner-box">
+        <span id="cnPopCounter" class="cn-pop-counter" style="display:none;">1 / 1</span>
+
+        <button type="button" class="cn-pop-close" onclick="nextOrCloseNotice(false)" aria-label="Close">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <img id="cnPopBannerImg" src="" alt="Notice Banner" style="display:none;"
+             onerror="this.style.display='none'; document.getElementById('cnPopDefaultBanner').style.display='flex';" />
+
+        <div id="cnPopDefaultBanner" class="cn-pop-default-banner">
+          <div style="font-size:17px; font-weight:900; letter-spacing:1px; color:#fbbf24;">CONNECT</div>
+          <div id="cnPopBannerSub" style="font-size:11px; color:#d1d5db; font-weight:600; margin-top:4px;">Official Announcement</div>
+        </div>
+      </div>
+
+      <div class="cn-pop-content">
+        <h3 id="cnPopTitle" class="cn-pop-title"></h3>
+
+        <div id="cnPopBody" class="cn-pop-body"></div>
+
+        <button id="cnPopCtaBtn" type="button" class="cn-pop-cta" onclick="handleCurrentNoticeBtn()">
+          <span id="cnPopBtnText"></span>
+        </button>
+
+        <div class="cn-pop-footer">
+          <button type="button" class="cn-pop-sec-btn cn-pop-btn-muted" onclick="nextOrCloseNotice(true)">Don't show again</button>
+          <button type="button" id="cnPopLaterBtn" class="cn-pop-sec-btn cn-pop-btn-later" onclick="nextOrCloseNotice(false)">Not Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <div id="toast" class="toast-pill">Done!</div>
 
   <script>
     document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
-    document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
-    document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
 
     const isAndroidApp = navigator.userAgent.includes("CONNECT_APP");
     const CACHE_KEY = "connect_cached_profile_v1";
     let currentProfile = null;
     let copyValue = "";
+
+    let liveBannersCache = [];
+    let activeNotices = [];
+    let currentNoticeIdx = 0;
+    let cnNoticeBooted = false;
+
+    function escapeNoticeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    async function loadLiveNoticesFromSupabase() {
+      if (typeof sb === 'undefined' || !sb) return [];
+      try {
+        const { data, error } = await sb
+          .from('app_banners')
+          .select('id, image_url, title, message, btn_text, btn_link, is_active')
+          .eq('is_active', true)
+          .order('id', { ascending: false });
+
+        if (error || !Array.isArray(data)) return [];
+        return data.map(b => ({
+          id: 'bnr_' + b.id,
+          bannerUrl: b.image_url || '',
+          bannerSubtitle: 'Official Announcement',
+          title: b.title || '',
+          body: b.message || '',
+          buttonText: b.btn_text || 'Okay, Got It',
+          buttonUrl: b.btn_link || ''
+        }));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function formatNoticeBody(rawText) {
+      if (!rawText) return '';
+      const safe = escapeNoticeHtml(rawText);
+      const lines = safe.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const bulletRegex = /^(✅|🚀|⚡|🔥|📢|🎉|👉|•|-|\*|\d+\.)\s*/;
+
+      return lines.map(line => {
+        let formatted = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        const match = formatted.match(bulletRegex);
+        if (match && !formatted.startsWith('**')) {
+          const icon = match[1];
+          const rest = formatted.slice(match[0].length);
+          return `<div class="cn-pop-bullet"><span>${icon}</span><span>${rest}</span></div>`;
+        }
+        return `<p class="cn-pop-p">${formatted}</p>`;
+      }).join('');
+    }
+
+    function renderCurrentNotice() {
+      const n = activeNotices[currentNoticeIdx];
+      const pop = document.getElementById('cnNoticePopup');
+      if (!n || !pop) {
+        if (pop) pop.classList.remove('cn-show');
+        return;
+      }
+
+      const counterEl = document.getElementById('cnPopCounter');
+      if (activeNotices.length > 1) {
+        counterEl.style.display = 'inline-block';
+        counterEl.innerText = `${currentNoticeIdx + 1} / ${activeNotices.length}`;
+      } else {
+        counterEl.style.display = 'none';
+      }
+
+      const bannerImg = document.getElementById('cnPopBannerImg');
+      const defaultBanner = document.getElementById('cnPopDefaultBanner');
+
+      if (n.bannerUrl) {
+        bannerImg.src = n.bannerUrl;
+        bannerImg.style.display = 'block';
+        defaultBanner.style.display = 'none';
+      } else {
+        bannerImg.style.display = 'none';
+        defaultBanner.style.display = 'flex';
+        document.getElementById('cnPopBannerSub').innerText = n.bannerSubtitle || 'Official Announcement';
+      }
+
+      document.getElementById('cnPopTitle').innerText = n.title || '';
+      document.getElementById('cnPopBody').innerHTML = formatNoticeBody(n.body);
+
+      const ctaBtn = document.getElementById('cnPopCtaBtn');
+      if (n.buttonText) {
+        ctaBtn.style.display = 'flex';
+        document.getElementById('cnPopBtnText').innerText = n.buttonText;
+      } else {
+        ctaBtn.style.display = 'none';
+      }
+
+      document.getElementById('cnPopLaterBtn').innerText =
+        currentNoticeIdx < activeNotices.length - 1 ? 'Next Notice →' : 'Not Now';
+    }
+
+    async function startCnNotices(forceShowAll = false) {
+      const pop = document.getElementById('cnNoticePopup');
+      if (!pop) return false;
+
+      if (!liveBannersCache.length || forceShowAll) {
+        liveBannersCache = await loadLiveNoticesFromSupabase();
+      }
+
+      const bellBadge = document.getElementById('bellBadge');
+      if (bellBadge) {
+        bellBadge.innerText = liveBannersCache.length > 0 ? String(liveBannersCache.length) : '1';
+      }
+
+      const barText = document.getElementById('noticeBarText');
+      if (barText && liveBannersCache.length > 0 && liveBannersCache[0].title) {
+        barText.innerHTML = `<span class="text-amber-300 font-bold">Notice:</span> ${escapeNoticeHtml(liveBannersCache[0].title)}`;
+      }
+
+      activeNotices = forceShowAll
+        ? [...liveBannersCache]
+        : liveBannersCache.filter(n => localStorage.getItem('cn_hide_' + n.id) !== '1');
+
+      if (activeNotices.length === 0) return false;
+
+      currentNoticeIdx = 0;
+      renderCurrentNotice();
+      setTimeout(() => pop.classList.add('cn-show'), 140);
+      return true;
+    }
+
+    function nextOrCloseNotice(dontShowAgain) {
+      const current = activeNotices[currentNoticeIdx];
+      if (dontShowAgain && current) {
+        localStorage.setItem('cn_hide_' + current.id, '1');
+      }
+
+      currentNoticeIdx += 1;
+      if (currentNoticeIdx < activeNotices.length) {
+        const card = document.querySelector('.cn-pop-card');
+        card.style.opacity = '0.25';
+        setTimeout(() => {
+          renderCurrentNotice();
+          card.style.opacity = '1';
+        }, 140);
+      } else {
+        const pop = document.getElementById('cnNoticePopup');
+        pop.classList.remove('cn-show');
+      }
+    }
+
+    function handleCurrentNoticeBtn() {
+      const current = activeNotices[currentNoticeIdx];
+      if (current && current.buttonUrl) {
+        if (current.buttonUrl.startsWith('http')) {
+          window.open(current.buttonUrl, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = current.buttonUrl;
+        }
+      } else {
+        nextOrCloseNotice(false);
+      }
+    }
 
     function setAccountVerified(isVerified) {
       const card = document.getElementById('vipProfileCard');
@@ -771,6 +1157,11 @@
       localStorage.setItem(CACHE_KEY, JSON.stringify(data));
       document.getElementById('appShell').style.display = 'block';
       renderDashboard();
+
+      if (!cnNoticeBooted) {
+        cnNoticeBooted = true;
+        startCnNotices(false);
+      }
     }
 
     function renderDashboard() {
@@ -816,11 +1207,14 @@
       });
     }
 
-    function openNoticeModal() {
+    async function openNoticeModal() {
       closeModals();
-      const el = document.getElementById('noticeModal');
-      el.classList.remove('hidden');
-      el.classList.add('flex');
+      const shown = await startCnNotices(true);
+      if (!shown) {
+        const el = document.getElementById('noticeModal');
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
     }
 
     function openNameModal() {
